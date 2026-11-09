@@ -1,0 +1,37 @@
+---
+interface Step {
+  from: string;
+  to: string;
+  text: string;
+  tone?: string;
+}
+
+interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+
+const toneClass: Record<string, string> = {
+  default: "text-accent",
+  accent: "text-accent",
+  warn: "text-warn",
+  terminal: "text-terminal",
+};
+---
+
+<ol class="min-w-0 divide-y divide-line">
+  {
+    steps.map((step, index) => (
+      <li class="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[2.25rem_11rem_1fr] sm:items-baseline sm:gap-4">
+        <span class:list={["font-mono text-[0.7rem]", toneClass[step.tone ?? "default"]]}>
+          0{index + 1}
+        </span>
+        <span class="font-mono text-[0.62rem] leading-snug tracking-[0.04em] text-subtle">
+          {step.from} <span class="text-subtle">→</span> {step.to}
+        </span>
+        <span class="max-w-[58ch] text-small text-muted">{step.text}</span>
+      </li>
+    ))
+  }
+</ol>

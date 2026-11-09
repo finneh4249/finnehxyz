@@ -17,22 +17,28 @@ discipline: "Systems"
 evidence:
   - "Live public tool"
   - "Public repository"
-  - "Published methodology"
+  - "Published methodology (v1.0.0, 788 suburbs, GTFS 2026-07-12)"
 ---
+
+import TransportPipeline from "../../components/case/TransportPipeline.astro";
+import TransportAccessModel from "../../components/case/TransportAccessModel.astro";
+import TransportPrivacyBoundary from "../../components/case/TransportPrivacyBoundary.astro";
 
 ## Problem
 
 Melbourne transport arguments run on averages. A suburb can look adequately served while most of its residents live nowhere near the stop that makes the average look acceptable. The useful unit is the stop a person actually walks to, not the council area drawn around it.
 
-The tool scores every stop from 0 to 100 on frequency, coverage and reliability, then rolls those scores up to suburbs and routes. A resident can look up an address, see the number, and read how it was produced.
+The tool scores every stop from 0 to 100 on frequency and coverage, with penalties for weak links, then rolls those scores up to suburbs and routes. A resident can look up an address, see the number, and read how it was produced.
 
 ## Constraints
 
-The full PTV GTFS corpus is large, inconsistent at the edges, and changes between releases. Census population data is stale and coarse. The scores are politically load-bearing, so the methodology has to survive people who disagree with the conclusion. Address lookups cannot become a privacy problem. The output has to run as a static site with no server holding user data.
+The full PTV GTFS corpus is large, inconsistent at the edges, and changes between releases. Census population data is stale and coarse, so the published methodology divides each suburb into 250m grid cells and weights them by real population. The scores are politically load-bearing, so the methodology has to survive people who disagree with the conclusion. Address lookups cannot become a privacy problem. The output has to run as a static site with no server holding user data.
 
 ## My contribution
 
 I conceived, architected and built the system independently. It is deployed under Fusion Party branding as Transport Score. The public repository contains the scoring toolkit; the branded deployment and its content are separate.
+
+<TransportPipeline />
 
 ## Architecture and decisions
 
@@ -44,9 +50,11 @@ The rejected alternative was a suburb-level model that treated the suburb as one
 
 ### Weight population by where people live
 
-Naive averaging treats every stop as equally representative of a suburb. A suburb with one excellent stop at its edge can average well while most residents have no service. The fix is dasymetric weighting: redistribute census population to the land people actually occupy, then weight stops against that distribution.
+Naive averaging treats every stop as equally representative of a suburb. A suburb with one excellent stop at its edge can average well while most residents have no service. The published model divides the suburb's real Vicmap boundary into 250m grid cells, scores each cell like an address, and averages by real population. A suburb therefore scores well only when high-quality transit is accessible to most of its residents.
 
 The alternative, raw population per suburb, is easier to explain and wrong in the places that matter most.
+
+<TransportAccessModel />
 
 ### Keep geocoding in the browser
 
@@ -54,21 +62,23 @@ Address lookups use OpenStreetMap Nominatim from the browser. No address is sent
 
 This constrains the UX: there is no server-side geocoding fallback, and rate limits are visible to the user. It is the correct trade for a public tool asking people to type where they live.
 
+<TransportPrivacyBoundary />
+
 ### Publish the methodology, not just the number
 
-Every score decomposes into frequency, coverage and reliability components. Every published number traces to a versioned GTFS snapshot and a methodology version. If the timetable changes, the score can change, and the record says which inputs produced it.
+Frequency and coverage are weighted 50/50 at the stop level. Frequency includes headway, service span and a reliability component; coverage includes network and local coverage. Every published number traces to a versioned GTFS snapshot and a methodology version. If the timetable changes, the score can change, and the record says which inputs produced it.
 
 The alternative was a single opaque index with a marketing label. That would have been faster to build and impossible to defend.
 
 ## Implementation
 
-A Rust pipeline ingests the GTFS feed, scores each stop, aggregates to suburbs and routes, and exports a static dataset. A TypeScript frontend reads the precomputed data, renders the lookup and exposes the methodology. Address geocoding runs client-side against Nominatim.
+A Rust pipeline ingests the GTFS feed, scores each stop, scores 250m grid cells, aggregates population-weighted suburbs and routes, and exports a static dataset. A TypeScript frontend reads the precomputed data, renders the lookup and exposes the methodology. Address geocoding runs client-side against Nominatim.
 
 The static output keeps hosting cheap and removes a class of runtime failure. There is no API to fall over, no database to tune and no user session to secure.
 
 ## Verification and limits
 
-The live tool and its methodology are public. The repository is public. The scores are reproducible from a versioned GTFS snapshot.
+The live tool and its methodology are public. The repository is public. The published run covers 788 suburbs, uses the PTV GTFS feed processed 2026-07-12, and is reproducible from the methodology at version 1.0.0.
 
 Not proven: official adoption, causal impact on policy, or usage numbers. The tool is advocacy infrastructure, not a government dataset. The methodology page states its assumptions and the version of the data it used.
 

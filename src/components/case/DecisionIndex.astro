@@ -1,0 +1,33 @@
+---
+interface Decision {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  items: Decision[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="not-prose my-8 border-y border-line" aria-label="Architecture decisions">
+  <p class="py-3 font-mono text-label tracking-[0.05em] text-subtle">Decision log</p>
+  <ol class="grid gap-px bg-line sm:grid-cols-2">
+    {
+      items.map((item, index) => (
+        <li class="bg-bg">
+          <a
+            href={item.href}
+            class="group flex h-full items-start gap-3 py-4 transition-colors duration-[var(--duration-fast)] hover:bg-surface sm:px-4"
+          >
+            <span class="mt-0.5 font-mono text-[0.62rem] text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <span class="text-small leading-snug text-muted transition-colors duration-[var(--duration-fast)] group-hover:text-text">
+              {item.title}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

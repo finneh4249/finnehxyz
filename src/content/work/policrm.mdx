@@ -14,11 +14,16 @@ evidence:
   - "Architecture described without personal information"
 ---
 
+import PolicrmVerificationFlow from "../../components/case/PolicrmVerificationFlow.astro";
+import PolicrmSecurityModel from "../../components/case/PolicrmSecurityModel.astro";
+
 ## Problem
 
 A political campaign needed to verify a large membership list against the Australian Electoral Commission roll before a compliance deadline. The work was previously manual, inconsistent and slow. The data is some of the most sensitive a campaign holds: names, addresses and enrolment status.
 
 PoliCRM started as an emergency script and became a local-first member management system. It provides two verification paths: Electoral Roll Access file matching for instant local checks, and a Selenium fallback against the AEC's public check page.
+
+<PolicrmVerificationFlow />
 
 ## Constraints
 
@@ -41,6 +46,8 @@ The rejected alternative was to make the web check the default. It is slower, ra
 ### Encrypt PII at rest, keep it queryable
 
 Sensitive fields are encrypted with AES-256-GCM. Email lookup uses a SHA-256 blind index, so the system can find a record without storing a cleartext searchable value. The encryption model is part of the schema, not a middleware afterthought.
+
+<PolicrmSecurityModel />
 
 ### Give operators two interfaces
 

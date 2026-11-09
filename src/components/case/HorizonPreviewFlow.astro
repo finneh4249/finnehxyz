@@ -1,0 +1,43 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import FlowDiagram from "./FlowDiagram.astro";
+
+const steps = [
+  {
+    from: "Editor",
+    to: "Wagtail preview",
+    text: "The native preview flow checks that the current user can edit or publish the page.",
+  },
+  {
+    from: "Preview mixin",
+    to: "Cache",
+    text: "The selected unpublished revision is serialized behind a 120-second one-time token.",
+  },
+  {
+    from: "Editor",
+    to: "Astro",
+    text: "The browser is redirected to /draft-preview/<token>/ on the Astro origin.",
+  },
+  {
+    from: "Astro",
+    to: "Cache",
+    text: "The token is consumed once, including under concurrent requests. HEAD does not consume it.",
+    tone: "accent",
+  },
+  {
+    from: "Expired or used",
+    to: "Private 404",
+    text: "The draft is no longer readable. Published pages are unchanged.",
+    tone: "warn",
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Draft preview"
+  title="A separate, permission-checked path"
+  description="Preview is a security boundary, not a publishing shortcut."
+  caption="Wagtail's native preview checks editor permission first. The Horizon mixin stores the selected revision behind a short-lived one-time token. Astro renders the draft with no-store, noindex and no-referrer headers. An expired or already-used token returns a private 404, and the published content API remains unchanged."
+>
+  <FlowDiagram steps={steps} />
+</CaseFigure>

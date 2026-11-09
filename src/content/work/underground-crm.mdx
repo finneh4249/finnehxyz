@@ -14,11 +14,16 @@ evidence:
   - "Public and private API boundary"
 ---
 
+import UndergroundBoundary from "../../components/case/UndergroundBoundary.astro";
+import UndergroundContribution from "../../components/case/UndergroundContribution.astro";
+
 ## Problem
 
 Membership organisations need a CRM and a public website. Those two systems want different things. The website needs pages, policy and media. The CRM needs people, tags, membership state and private history. Putting both in one Django project is convenient until the public site starts leaking assumptions about private records.
 
 Underground CRM is the shared CRM layer. Horizon is a theme and content system built on top of it, so a party site can use CRM models without turning member records into public content.
+
+<UndergroundBoundary />
 
 ## Constraints
 
@@ -27,6 +32,8 @@ Multiple organisations and deployments share the library. Themes must be replace
 ## My contribution
 
 I contribute to the CRM layer and the Horizon integration. I am not the original architect. The repositories are private, so this page describes the boundaries and the tests rather than republishing code.
+
+<UndergroundContribution />
 
 ## Architecture and decisions
 

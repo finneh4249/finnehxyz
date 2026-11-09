@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
+import ServiceList from "../components/ServiceList.astro";
+import ProcessTimeline from "../components/ProcessTimeline.astro";
 import { services } from "../data/site";
 
 const schema = [
@@ -26,6 +28,13 @@ const schema = [
     url: `https://finneh.xyz/services/#${service.id}`,
   })),
 ];
+
+const steps = [
+  { title: "A short call or written brief.", body: "No discovery workshop unless the problem needs one." },
+  { title: "A written scope.", body: "What is included, what is not, what it costs, when it lands." },
+  { title: "Working software each week.", body: "You can see progress without a status meeting." },
+  { title: "Handover.", body: "Repository, deployment access and documentation. You own the code." },
+];
 ---
 
 <BaseLayout
@@ -38,85 +47,58 @@ const schema = [
   </div>
 
   <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
-    <h1 class="text-h1 text-text">What I build</h1>
-    <p class="mt-4 max-w-[62ch] text-body-lg text-muted">
-      Four kinds of work. All of them end with something running and someone able to maintain it.
-    </p>
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="eyebrow mb-4">Services</p>
+        <h1 class="text-h1 text-text">What I build</h1>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="max-w-[46ch] text-body-lg text-muted lg:text-right">
+          Four kinds of work. All of them end with something running and someone able to maintain it.
+        </p>
+      </div>
+    </div>
 
-    <div class="mt-12 space-y-4">
-      {
-        services.map((service, index) => (
-          <section id={service.id} class="scroll-mt-24 rounded-card border border-line bg-surface p-6 md:p-8">
-            <div class="grid gap-6 lg:grid-cols-[160px_minmax(0,1fr)] lg:gap-10">
-              <div>
-                <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">0{index + 1}</p>
-                <p class="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">{service.typical}</p>
-              </div>
-              <div>
-                <h2 class="text-h2 text-text">{service.title}</h2>
-                <p class="mt-3 max-w-[58ch] text-body text-muted">{service.summary}</p>
-                <div class="mt-5 border-t border-line pt-5">
-                  <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">You get</p>
-                  <p class="mt-1.5 max-w-[58ch] text-small text-text">{service.youGet}</p>
-                </div>
-                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Proof</span>
-                  {service.proof.map((item) => (
-                    <a href={item.href} class="text-small text-accent hover:text-accent-hover">
-                      {item.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        ))
-      }
+    <div class="reveal mt-12">
+      <ServiceList detailed />
     </div>
   </section>
 
   <section class="border-y border-line bg-surface" aria-labelledby="how-engagements-run">
     <div class="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
-      <h2 id="how-engagements-run" class="text-h2 text-text">How engagements run</h2>
-      <ol class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {
-          [
-            ["A short call or written brief.", "No discovery workshop unless the problem needs one."],
-            ["A written scope.", "What is included, what is not, what it costs, when it lands."],
-            ["Working software each week.", "You can see progress without a status meeting."],
-            ["Handover.", "Repository, deployment access and documentation. You own the code."],
-          ].map(([title, body], index) => (
-            <li class="border-t border-line pt-4">
-              <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">0{index + 1}</span>
-              <p class="mt-2 text-h3 text-text">{title}</p>
-              <p class="mt-1.5 text-small text-muted">{body}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="reveal">
+        <p class="eyebrow mb-4">Method</p>
+        <h2 id="how-engagements-run" class="text-h2 text-text">How engagements run</h2>
+      </div>
+      <div class="reveal reveal-late mt-9">
+        <ProcessTimeline steps={steps} />
+      </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
-    <div class="grid gap-10 lg:grid-cols-2">
-      <div>
-        <h2 class="text-h2 text-text">What this is not</h2>
-        <p class="mt-4 max-w-[54ch] text-body text-muted">
+    <div class="grid gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-14">
+      <div class="reveal lg:col-span-5">
+        <p class="eyebrow mb-4">Boundaries</p>
+        <h2 class="max-w-[12ch] text-h2 text-text">What this is not</h2>
+      </div>
+      <div class="reveal reveal-late lg:col-span-7">
+        <p class="max-w-[54ch] text-body-lg text-muted">
           It is not an agency with account managers, a body shop, a 24/7 support desk or a design
           studio. If a project needs a team, I will say so and help you find one.
         </p>
-      </div>
-      <div class="rounded-card border border-line bg-surface p-6">
-        <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Next step</p>
-        <p class="mt-3 text-body text-text">See the rate and the engagement models, or send a short brief.</p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <Button href="/pricing/" analytics="See pricing" analyticsLocation="services">
-            See pricing
-            <Icon name="arrow-right" class="size-4" />
-          </Button>
-          <Button href="/contact/" variant="secondary" analytics="Start a conversation" analyticsLocation="services">
-            Start a conversation
-          </Button>
+        <div class="mt-9 border-t border-line pt-6">
+          <p class="font-mono text-[0.68rem] tracking-[0.05em] text-subtle">Next step</p>
+          <p class="mt-2 max-w-[44ch] text-body text-text">See the rate and the engagement models, or send a short brief.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <Button href="/pricing/" analytics="See pricing" analyticsLocation="services">
+              See pricing
+              <Icon name="arrow-right" class="size-4" />
+            </Button>
+            <Button href="/contact/" variant="secondary" analytics="Start a conversation" analyticsLocation="services">
+              Start a conversation
+            </Button>
+          </div>
         </div>
       </div>
     </div>

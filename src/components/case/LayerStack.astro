@@ -1,0 +1,63 @@
+---
+interface Layer {
+  label: string;
+  title: string;
+  items: string[];
+  tone?: "default" | "accent" | "warn" | "terminal";
+  note?: string;
+}
+
+interface Props {
+  layers: Layer[];
+}
+
+const { layers } = Astro.props;
+
+const borderClass = {
+  default: "border-line",
+  accent: "border-accent/50",
+  warn: "border-warn/50",
+  terminal: "border-terminal/50",
+};
+
+const labelClass = {
+  default: "text-subtle",
+  accent: "text-accent",
+  warn: "text-warn",
+  terminal: "text-terminal",
+};
+---
+
+<ol class="min-w-0 space-y-2">
+  {
+    layers.map((layer, index) => (
+      <li>
+        <div class:list={["rounded-control border bg-bg p-4", borderClass[layer.tone ?? "default"]]}>
+          <div class="flex items-baseline justify-between gap-3">
+            <p class:list={["font-mono text-[0.62rem] tracking-[0.04em]", labelClass[layer.tone ?? "default"]]}>
+              {layer.label}
+            </p>
+            <span class="font-mono text-[0.6rem] tracking-[0.04em] text-subtle">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          </div>
+          <p class="mt-2 text-h3 text-text">{layer.title}</p>
+          <ul class="mt-3 space-y-1.5">
+            {layer.items.map((item) => (
+              <li class="flex gap-2 text-small text-muted">
+                <span class="mt-2 size-1 shrink-0 rounded-full bg-subtle" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          {layer.note && <p class="mt-3 text-small text-subtle">{layer.note}</p>}
+        </div>
+        {index < layers.length - 1 && (
+          <p class="py-1 text-center font-mono text-small text-subtle" aria-hidden="true">
+            ↓
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>

@@ -1,0 +1,39 @@
+---
+// Progressive enhancement only. Content and navigation never depend on this script.
+---
+
+<script>
+  const fields = Array.from(document.querySelectorAll<HTMLElement>(".topology"));
+  const header = document.querySelector<HTMLElement>(".site-header");
+
+  function setPaused(paused: boolean) {
+    for (const field of fields) field.dataset.paused = String(paused);
+  }
+
+  if (fields.length > 0) {
+    const visible = new Set<Element>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setPaused(visible.size === 0 || document.hidden);
+      },
+      { rootMargin: "120px 0px" },
+    );
+
+    for (const field of fields) observer.observe(field);
+
+    document.addEventListener("visibilitychange", () => {
+      setPaused(document.hidden || visible.size === 0);
+    });
+  }
+
+  if (header) {
+    const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+</script>

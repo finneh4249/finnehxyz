@@ -1,0 +1,137 @@
+---
+interface Props {
+  title?: string;
+  caption?: string;
+}
+
+const {
+  title = "System map",
+  caption = "Approval writes a durable intent. The queue carries work; PostgreSQL keeps the truth.",
+} = Astro.props;
+
+const desktopNodes = [
+  { x: 24, y: 56, w: 154, h: 58, label: "Editor", detail: "revision approval" },
+  { x: 222, y: 56, w: 154, h: 58, label: "API", detail: "Hono service" },
+  { x: 420, y: 56, w: 154, h: 58, label: "PostgreSQL", detail: "posts + outbox", tone: "accent" },
+  { x: 618, y: 56, w: 154, h: 58, label: "Dispatcher", detail: "claim due rows" },
+  { x: 816, y: 56, w: 154, h: 58, label: "Worker", detail: "BullMQ consumer" },
+  { x: 618, y: 242, w: 154, h: 58, label: "Queue", detail: "envelope, not truth" },
+  { x: 420, y: 242, w: 154, h: 58, label: "Receipt / hold", detail: "ambiguous result", tone: "accent" },
+  { x: 222, y: 242, w: 154, h: 58, label: "Operator", detail: "reconcile" },
+  { x: 816, y: 242, w: 154, h: 58, label: "Platform", detail: "external API" },
+];
+
+const mobileSteps = [
+  { label: "Editor", detail: "Revision-bound approval" },
+  { label: "API", detail: "Durable intent and outbox row" },
+  { label: "PostgreSQL", detail: "Source of truth", tone: "accent" },
+  { label: "Dispatcher / queue", detail: "Claim, enqueue, recover" },
+  { label: "Worker", detail: "Call the platform adapter" },
+  { label: "Receipt / hold", detail: "Record, or hold for review", tone: "accent" },
+  { label: "Platform", detail: "External API" },
+];
+---
+
+<figure class="not-prose my-8 overflow-hidden rounded-card border border-line bg-surface">
+  <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-4">
+    <p class="font-mono text-label tracking-[0.05em] text-muted">{title}</p>
+    <p class="font-mono text-[0.6rem] tracking-[0.04em] text-muted">Signal 2.0</p>
+  </div>
+
+  <div class="hidden p-5 md:block">
+    <svg
+      class="topology w-full"
+      viewBox="0 0 994 340"
+      fill="none"
+      role="img"
+      aria-labelledby="arch-title arch-desc"
+      data-paused="false"
+    >
+      <title id="arch-title">Signal 2.0 architecture map</title>
+      <desc id="arch-desc">
+        The editor approves a revision through the API. PostgreSQL holds post and outbox state.
+        The dispatcher claims rows, the queue carries jobs, the worker calls the external platform,
+        and results return as receipts or holds for operator reconciliation.
+      </desc>
+
+      <defs>
+        <marker id="arch-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 8 4 0 8Z" fill="currentColor" opacity="0.6" />
+        </marker>
+        <linearGradient id="arch-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.18" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0.62" />
+        </linearGradient>
+      </defs>
+
+      <g class="text-[11px]" font-family="JetBrains Mono, monospace">
+        {/* main path */}
+        <path d="M178 85H222" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" />
+        <path d="M376 85H420" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" />
+        <path d="M574 85H618" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" />
+        <path d="M772 85H816" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" />
+        <path d="M695 114V242" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" class="topology-line" />
+        <path d="M772 271H816" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" />
+        <path d="M816 242C816 190 730 168 695 160" stroke="url(#arch-line)" stroke-width="1" stroke-dasharray="3 5" marker-end="url(#arch-arrow)" />
+        <path d="M618 271H574" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" />
+        <path d="M420 271H376" stroke="url(#arch-line)" stroke-width="1" marker-end="url(#arch-arrow)" />
+        <path d="M300 242C300 190 376 168 420 160" stroke="url(#arch-line)" stroke-width="1" stroke-dasharray="3 5" marker-end="url(#arch-arrow)" />
+
+        {/* edge labels */}
+        <text x="596" y="132" fill="var(--color-muted)" font-size="9">claim</text>
+        <text x="607" y="226" fill="var(--color-muted)" font-size="9">enqueue</text>
+        <text x="728" y="160" fill="var(--color-muted)" font-size="9">publish</text>
+        <text x="485" y="210" fill="var(--color-muted)" font-size="9">receipt</text>
+        <text x="320" y="210" fill="var(--color-muted)" font-size="9">reconcile</text>
+        <text x="468" y="45" fill="var(--color-muted)" font-size="9">intent + outbox</text>
+
+        {
+          desktopNodes.map((node) => (
+            <g>
+              <rect
+                x={node.x}
+                y={node.y}
+                width={node.w}
+                height={node.h}
+                rx="8"
+                fill="var(--color-bg)"
+                fill-opacity="0.68"
+                stroke={node.tone === "accent" ? "var(--color-accent)" : node.tone === "terminal" ? "var(--color-terminal)" : "var(--color-line)"}
+                stroke-opacity={node.tone ? "0.64" : "0.9"}
+              />
+              <circle
+                cx={node.x + 13}
+                cy={node.y + 17}
+                r="2.5"
+                fill={node.tone === "accent" ? "var(--color-accent)" : node.tone === "terminal" ? "var(--color-terminal)" : "var(--color-muted)"}
+              />
+              <text x={node.x + 24} y={node.y + 21} fill="var(--color-text)" font-size="11.5" font-weight="500">
+                {node.label}
+              </text>
+              <text x={node.x + 13} y={node.y + 42} fill="var(--color-muted)" font-size="9.5">
+                {node.detail}
+              </text>
+            </g>
+          ))
+        }
+      </g>
+    </svg>
+  </div>
+
+  <ol class="divide-y divide-line md:hidden">
+    {
+      mobileSteps.map((step, index) => (
+        <li class="flex items-start gap-3 px-4 py-3.5">
+          <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+          <div class="min-w-0">
+            <p class="font-mono text-[0.62rem] text-muted">{String(index + 1).padStart(2, "0")}</p>
+            <p class="text-small font-medium text-text">{step.label}</p>
+            <p class="text-small text-muted">{step.detail}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <figcaption class="border-t border-line px-5 py-3 text-small text-muted">{caption}</figcaption>
+</figure>

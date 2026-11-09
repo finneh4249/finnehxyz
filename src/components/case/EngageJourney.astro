@@ -1,0 +1,37 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import StateTrack from "./StateTrack.astro";
+
+const stages = [
+  {
+    label: "Propose",
+    description: "A member puts forward an idea, the commitments it implies and the supporting evidence.",
+    detail: "Public page · draft ideas",
+  },
+  {
+    label: "Deliberate",
+    description: "Members and the public inspect the wording. Verified members comment and propose amendments.",
+    detail: "Public visibility · member action",
+  },
+  {
+    label: "Decide",
+    description: "Eligible branch members vote on a frozen revision. The ballot closes on a recorded deadline.",
+    detail: "Active branch membership required",
+    tone: "accent" as const,
+  },
+  {
+    label: "Implement",
+    description: "An administrator records the result. Ratification includes accepted amendments; publication adds the policy to the registry.",
+    detail: "Admin authority · audit event",
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Participation journey"
+  title="From idea to adopted policy"
+  description="The four stages are explicit data states, not labels on a generic page."
+  caption="Engage models propose, deliberate, decide and implement as separate stages. Moving a proposal changes who can act, which records are locked and what the public can see. Voting requires active membership in the exact branch the ballot is scoped to; following a branch does not qualify."
+>
+  <StateTrack stages={stages} />
+</CaseFigure>

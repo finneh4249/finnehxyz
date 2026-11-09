@@ -1,0 +1,48 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import FlowDiagram from "./FlowDiagram.astro";
+
+const steps = [
+  {
+    from: "Learner",
+    to: "Expo client",
+    text: "Tap the microphone. The web build captures audio with the Web Audio API; native capture is platform-specific.",
+  },
+  {
+    from: "Expo client",
+    to: "Gemini Live",
+    text: "PCM audio chunks are sent over a persistent WebSocket to the Gemini Live endpoint.",
+  },
+  {
+    from: "Gemini Live",
+    to: "Client",
+    text: "Text and audio chunks arrive on the same socket. Audio is queued for playback.",
+  },
+  {
+    from: "Client",
+    to: "Learner",
+    text: "The transcript renders one active sentence. Word-level translation and struggle tracking are designed but not fully wired.",
+  },
+  {
+    from: "Session",
+    to: "Latency display",
+    text: "The client measures the gap between prompt and response with Date.now() and colours the result.",
+    tone: "accent",
+  },
+  {
+    from: "Session",
+    to: "Weekly audit",
+    text: "A coaching screen asks for an effort rating. Persistence into a full calibration model is still partial.",
+    tone: "warn",
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Voice loop"
+  title="From microphone to coaching signal"
+  description="The current implementation is an Expo client talking to Gemini Live over a WebSocket."
+  caption="The implemented loop is an Expo client, a Gemini Live WebSocket, web audio capture and playback, a single-sentence transcript and a latency display. The README describes per-word mastery, furigana decay, JIT translation and a Cloudflare KV or Supabase skill map; those are designed next steps, not all wired in the current source."
+>
+  <FlowDiagram steps={steps} />
+</CaseFigure>

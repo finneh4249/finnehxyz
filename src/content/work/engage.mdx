@@ -8,6 +8,7 @@ stack: ["Astro", "TypeScript", "MongoDB", "Better Auth", "React", "Docker"]
 cover: "../../assets/images/work/engage.png"
 coverAlt: "The Engage homepage, headed 'Help shape what Fusion does next.'"
 live: "https://engage.fusionparty.org.au"
+featured: true
 order: 3
 year: 2026
 discipline: "Product"
@@ -18,11 +19,17 @@ evidence:
   - "Governance API, ballot binding, revision and branch-participation documentation"
 ---
 
+import EngageJourney from "../../components/case/EngageJourney.astro";
+import EngageBallotIntegrity from "../../components/case/EngageBallotIntegrity.astro";
+import EngageAuthority from "../../components/case/EngageAuthority.astro";
+
 ## Problem
 
 A political party needs a member platform where an idea can become policy without the process becoming a black box. Members propose ideas, argue about wording, amend a proposal and vote on a frozen version. The public needs to see that the process exists. Members need a private space to deliberate. Administrators need to record outcomes without silently changing the question.
 
 Engage is that platform. It is a live application with public proposal pages, member authentication, branch participation, ballots, amendments, policy publication and an administrative workspace.
+
+<EngageJourney />
 
 ## Constraints
 
@@ -52,6 +59,8 @@ Every substantive proposal edit appends a snapshot to `proposal_revisions` with 
 
 The alternative was to treat a proposal as a document and snapshot it only when exporting a result. That loses the link between the question and the vote, which is the one link a ballot cannot afford to lose.
 
+<EngageBallotIntegrity />
+
 ### One vote per member per ballot, enforced in the database
 
 The current vote collection is `proposal_votes`, with a unique index named `one_current_proposal_vote_per_member_ballot` on `(ballotId, memberId)`. `src/lib/vote-storage.ts` also contains a restartable migration from the legacy `votes` collection. The migration is read-only by default, refuses to guess between duplicate or conflicting records, installs the uniqueness protection before copying, and fails startup if the protection cannot be installed.
@@ -75,6 +84,8 @@ This is deliberate. The organisation's constitutional rules are not software con
 Global roles remain authoritative, with explicit branch-level delegation. A branch administrator can manage membership and proposal or ballot workflow only where the proposal's governance authority and jurisdiction both match their branch. They cannot create branches, change authority or jurisdiction, ratify policy, publish policy or manage another branch. National administrators retain ratification and publication authority until branch ratification is explicitly decided.
 
 `src/lib/auth.ts` also enforces disabled-account checks, secure cookies in production, trusted origins and database-backed rate limiting. A legal acceptance gate sits in front of participation.
+
+<EngageAuthority />
 
 ## Implementation
 

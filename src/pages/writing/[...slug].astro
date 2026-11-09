@@ -81,7 +81,7 @@ const schema = [
   <article class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
     <header class="max-w-[68ch]">
       <div class="flex flex-wrap items-center gap-3">
-        <time datetime={data.pubDate.toISOString()} class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+        <time datetime={data.pubDate.toISOString()} class="font-mono text-[0.64rem] tracking-[0.04em] text-subtle">
           {isoDate}
         </time>
         {data.tags.slice(0, 3).map((tag) => <Tag label={tag} />)}
@@ -102,14 +102,14 @@ const schema = [
 
     {
       related && (
-        <div class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
-          <a href={related.work} class="rounded-card border border-line bg-surface p-5 hover:border-accent">
-            <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Related work</p>
-            <p class="mt-2 text-h3 text-text">{related.workLabel}</p>
+        <div class="mt-12 grid gap-px border-y border-line bg-line sm:grid-cols-2">
+          <a href={related.work} class="group bg-bg p-5 transition-colors hover:bg-surface">
+            <p class="font-mono text-[0.62rem] tracking-[0.04em] text-subtle">Related work</p>
+            <p class="mt-2 text-h3 text-text transition-colors group-hover:text-accent-hover">{related.workLabel}</p>
           </a>
-          <a href={related.service} class="rounded-card border border-line bg-surface p-5 hover:border-accent">
-            <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Related service</p>
-            <p class="mt-2 text-h3 text-text">{related.serviceLabel}</p>
+          <a href={related.service} class="group bg-bg p-5 transition-colors hover:bg-surface">
+            <p class="font-mono text-[0.62rem] tracking-[0.04em] text-subtle">Related service</p>
+            <p class="mt-2 text-h3 text-text transition-colors group-hover:text-accent-hover">{related.serviceLabel}</p>
           </a>
         </div>
       )

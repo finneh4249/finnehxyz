@@ -6,7 +6,7 @@ Quick reference:
 
 - Stack: Astro 7, Tailwind 4, Astro-native components, MDX collections, Cloudflare Pages.
 - Package manager: npm. Node 24. Committed `package-lock.json`.
-- Verify: `npm run verify` (check, build, links, SEO, redirects).
+- Verify: `npm run verify` (check, build, links, SEO, redirects, visuals).
 - Content: `src/content/work`, `src/content/writing`, `src/content/notes`, `src/content/architecture`.
 - Tokens: `src/styles/global.css`.
 - Current status: Phase 2 implementation on `phase-2/human-systems`; production is not deployed.

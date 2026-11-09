@@ -1,0 +1,130 @@
+---
+interface Props {
+  variant?: "hero" | "wide" | "card";
+  class?: string;
+  muted?: boolean;
+}
+
+const { variant = "hero", class: className, muted = false } = Astro.props;
+const uid = `topo-${Math.random().toString(36).slice(2, 8)}`;
+
+const viewBox = variant === "wide" ? "0 0 1200 360" : variant === "card" ? "0 0 640 400" : "0 0 720 900";
+
+const nodes =
+  variant === "wide"
+    ? [
+        { x: 80, y: 264, r: 3 },
+        { x: 214, y: 166, r: 2.5 },
+        { x: 334, y: 228, r: 4 },
+        { x: 466, y: 112, r: 2.5 },
+        { x: 582, y: 196, r: 3.5 },
+        { x: 716, y: 128, r: 2.5 },
+        { x: 848, y: 238, r: 4 },
+        { x: 986, y: 156, r: 2.5 },
+        { x: 1120, y: 206, r: 3 },
+      ]
+    : variant === "card"
+      ? [
+          { x: 78, y: 300, r: 3 },
+          { x: 172, y: 208, r: 2.5 },
+          { x: 268, y: 256, r: 4 },
+          { x: 366, y: 132, r: 2.5 },
+          { x: 454, y: 200, r: 3.5 },
+          { x: 552, y: 118, r: 2.5 },
+          { x: 574, y: 296, r: 3 },
+        ]
+      : [
+          { x: 104, y: 724, r: 3 },
+          { x: 178, y: 592, r: 2.5 },
+          { x: 256, y: 646, r: 4 },
+          { x: 322, y: 488, r: 2.5 },
+          { x: 412, y: 552, r: 3.5 },
+          { x: 486, y: 394, r: 2.5 },
+          { x: 556, y: 460, r: 4 },
+          { x: 624, y: 306, r: 2.5 },
+          { x: 128, y: 366, r: 2.5 },
+          { x: 206, y: 282, r: 3 },
+          { x: 332, y: 196, r: 2.5 },
+        ];
+
+const paths =
+  variant === "wide"
+    ? [
+        "M-20 286 C 118 286, 146 148, 300 212 S 466 250, 590 178 S 780 74, 916 202 S 1086 270, 1240 150",
+        "M-20 322 C 132 322, 190 220, 330 268 S 510 324, 650 218 S 844 116, 980 214 S 1108 286, 1240 242",
+        "M-20 232 C 152 232, 240 106, 398 158 S 600 234, 742 142 S 954 46, 1240 194",
+      ]
+    : variant === "card"
+      ? [
+          "M-10 318 C 84 318, 118 196, 240 236 S 384 292, 474 180 S 576 74, 660 152",
+          "M-10 356 C 110 356, 164 270, 286 300 S 420 328, 512 236 S 604 164, 660 204",
+          "M-10 244 C 110 244, 186 124, 320 168 S 498 218, 660 106",
+        ]
+      : [
+          "M-20 760 C 74 760, 118 632, 230 660 S 352 696, 430 560 S 552 430, 642 348 S 756 182, 760 20",
+          "M-20 838 C 108 838, 168 726, 288 736 S 416 762, 492 620 S 580 476, 678 400 S 748 256, 760 130",
+          "M-20 612 C 96 612, 202 520, 288 476 S 420 386, 498 318 S 620 196, 760 -40",
+          "M-20 404 C 92 404, 172 352, 262 290 S 386 208, 468 140 S 596 54, 720 -30",
+          "M-20 264 C 92 264, 178 214, 282 170 S 456 112, 620 24",
+        ];
+
+const accentPath = variant === "hero" ? 0 : 0;
+const gridSize = variant === "hero" ? 72 : 56;
+---
+
+<svg
+  class:list={["topology pointer-events-none", className]}
+  viewBox={viewBox}
+  fill="none"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMid slice"
+  data-paused="false"
+>
+  <defs>
+    <linearGradient id={`${uid}-line`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="currentColor" stop-opacity="0" />
+      <stop offset="0.26" stop-color="currentColor" stop-opacity={muted ? "0.18" : "0.34"} />
+      <stop offset="0.72" stop-color="currentColor" stop-opacity={muted ? "0.34" : "0.62"} />
+      <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id={`${uid}-node`}>
+      <stop offset="0" stop-color="currentColor" stop-opacity="0.95" />
+      <stop offset="0.45" stop-color="currentColor" stop-opacity="0.28" />
+      <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+    </radialGradient>
+    <pattern id={`${uid}-grid`} width={gridSize} height={gridSize} patternUnits="userSpaceOnUse">
+      <path d={`M${gridSize} 0H0V${gridSize}`} stroke="currentColor" stroke-opacity="0.09" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill={`url(#${uid}-grid)`} />
+
+  <g class="topology-drift">
+    {
+      paths.map((path, index) => (
+        <path
+          d={path}
+          stroke={`url(#${uid}-line)`}
+          stroke-width={index === accentPath ? "1.15" : "0.8"}
+          class:list={[
+            index % 2 === 0 ? "topology-line" : "topology-line-slow",
+            index === accentPath && !muted ? "opacity-90" : "opacity-60",
+          ]}
+          style={`animation-delay: -${index * 3.2}s`}
+        />
+      ))
+    }
+  </g>
+
+  {
+    nodes.map((node, index) => (
+      <g class="topology-node" style={`animation-delay: -${index * 0.9}s`}>
+        <circle cx={node.x} cy={node.y} r={node.r * 5.5} fill={`url(#${uid}-node)`} opacity="0.55" />
+        <circle cx={node.x} cy={node.y} r={node.r} fill="currentColor" />
+        {index % 3 === 0 && (
+          <circle cx={node.x} cy={node.y} r={node.r * 3.2} stroke="currentColor" stroke-opacity="0.42" stroke-width="0.6" />
+        )}
+      </g>
+    ))
+  }
+</svg>

@@ -48,6 +48,7 @@ const schema = [
   <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
+        <p class="eyebrow mb-4">Engineering notes</p>
         <h1 class="text-h1 text-text">Writing</h1>
         <p class="mt-4 max-w-[62ch] text-body-lg text-muted">
           Notes on architecture, AI systems and production software.
@@ -65,16 +66,16 @@ const schema = [
           <article class="py-6">
             <a href={`/writing/${post.id}/`} class="group block">
               <div class="flex flex-wrap items-center gap-3">
-                <time datetime={post.data.pubDate.toISOString()} class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+                <time datetime={post.data.pubDate.toISOString()} class="font-mono text-[0.64rem] tracking-[0.04em] text-subtle">
                   {isoDate(post.data.pubDate)}
                 </time>
                 {post.data.tags.slice(0, 1).map((tag) => <Tag label={tag} />)}
               </div>
-              <h2 class="mt-3 text-h2 text-text transition-colors group-hover:text-accent">{post.data.title}</h2>
+              <h2 class="mt-3 text-h2 text-text underline decoration-transparent decoration-1 underline-offset-[0.12em] transition-[color,text-decoration-color] duration-[var(--duration-base)] group-hover:text-accent-hover group-hover:decoration-accent/50">{post.data.title}</h2>
               <p class="mt-2 max-w-[68ch] text-body text-muted">{post.data.description}</p>
-              <span class="mt-3 inline-flex items-center gap-2 text-small font-medium text-accent">
+              <span class="mt-3 inline-flex items-center gap-2 text-small text-muted transition-colors group-hover:text-text">
                 Read the note
-                <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-0.5" />
+                <Icon name="arrow-right" class="size-4 transition-transform duration-[var(--duration-base)] group-hover:translate-x-0.5" />
               </span>
             </a>
           </article>

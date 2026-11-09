@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+import WorkCard from "./WorkCard.astro";
+import WorkArt from "./WorkArt.astro";
+
+interface Props {
+  items: CollectionEntry<"work">[];
+}
+
+const { items } = Astro.props;
+const ordered = [...items].sort((a, b) => a.data.order - b.data.order);
+const [lead, ...rest] = ordered;
+
+const statusLabels: Record<string, string> = {
+  live: "Live",
+  development: "In development",
+  "open-source": "Open source",
+  maintained: "Maintained",
+  archived: "Archived",
+};
+---
+
+{
+  lead && (
+    <a
+      href={`/work/${lead.id}/`}
+      class="group grid overflow-hidden rounded-card border border-line bg-surface card-interactive lg:grid-cols-12"
+      data-analytics="case_study_open"
+      data-analytics-label={lead.data.title}
+      data-analytics-location="home-featured-work"
+    >
+      <div class="relative overflow-hidden border-b border-line lg:col-span-7 lg:border-b-0 lg:border-r">
+        {lead.data.cover ? (
+          <Image
+            src={lead.data.cover}
+            alt={lead.data.coverAlt ?? ""}
+            widths={[700, 1000, 1400]}
+            sizes="(min-width: 1024px) 690px, 100vw"
+            format="webp"
+            quality={86}
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[16/10] size-full object-cover object-top transition-transform duration-[700ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.015] lg:aspect-auto lg:min-h-[34rem]"
+          />
+        ) : (
+          <div class="min-h-[22rem] lg:min-h-[34rem]">
+            <WorkArt work={lead} index={0} large />
+          </div>
+        )}
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg/55 to-transparent lg:h-36"></div>
+        <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-terminal/30 bg-bg/80 px-2.5 py-1 font-mono text-[0.58rem] tracking-[0.07em] text-terminal backdrop-blur-sm">
+          <span class="size-1 rounded-full bg-terminal" aria-hidden="true"></span>
+          {lead.data.statusLabel ?? statusLabels[lead.data.status]}
+        </span>
+      </div>
+
+      <div class="flex flex-col p-6 md:p-8 lg:col-span-5 lg:p-9">
+        <p class="eyebrow">Selected work / 01</p>
+        <h3 class="mt-4 max-w-[14ch] text-[clamp(1.9rem,3.4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-text">
+          {lead.data.title}
+        </h3>
+        <p class="mt-4 max-w-[46ch] text-body text-muted">{lead.data.summary}</p>
+
+        <dl class="mt-7 space-y-3 border-t border-line pt-5 font-mono text-[0.68rem] text-muted">
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-subtle">Discipline</dt>
+            <dd class="text-right text-text">{lead.data.discipline}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-subtle">Timeline</dt>
+            <dd class="text-right text-text">{lead.data.timeline}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4">
+            <dt class="text-subtle">Stack</dt>
+            <dd class="max-w-[28ch] text-right text-text">{lead.data.stack.slice(0, 4).join(", ")}</dd>
+          </div>
+        </dl>
+
+        <div class="mt-auto flex items-center justify-between gap-4 pt-8">
+          <span class="link-arrow text-small">
+            Read the case study
+            <Icon name="arrow-right" class="size-4" />
+          </span>
+          <span class="font-mono text-[0.62rem] text-subtle">{lead.data.year}</span>
+        </div>
+      </div>
+    </a>
+  )
+}
+
+{
+  rest.length > 0 && (
+    <div class="mt-4 grid gap-4 md:grid-cols-2 md:gap-5">
+      {rest.map((item, index) => (
+        <WorkCard work={item} index={index + 1} large defer />
+      ))}
+    </div>
+  )
+}

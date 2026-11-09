@@ -1,0 +1,48 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  caption: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  eyebrow = "System diagram",
+  title,
+  description,
+  caption,
+  id,
+  class: className,
+} = Astro.props;
+
+const baseId =
+  id ??
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+const titleId = `${baseId}-title`;
+const captionId = `${baseId}-caption`;
+---
+
+<figure
+  class:list={["not-prose my-8 min-w-0 overflow-hidden rounded-card border border-line bg-surface", className]}
+  aria-labelledby={titleId}
+  aria-describedby={captionId}
+>
+  <div class="border-b border-line px-5 py-4">
+    <p class="font-mono text-label tracking-[0.04em] text-subtle">{eyebrow}</p>
+    <p id={titleId} class="mt-1 text-h3 text-text">{title}</p>
+    {description && <p class="mt-1 max-w-[62ch] text-small text-muted">{description}</p>}
+  </div>
+
+  <div class="p-4 sm:p-5">
+    <slot />
+  </div>
+
+  <figcaption id={captionId} class="border-t border-line px-5 py-3 text-small text-subtle">
+    {caption}
+  </figcaption>
+</figure>

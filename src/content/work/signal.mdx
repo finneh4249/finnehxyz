@@ -23,6 +23,10 @@ evidence:
 import SignalGenerations from "../../components/case/SignalGenerations.astro";
 import SignalPublicationSequence from "../../components/case/SignalPublicationSequence.astro";
 import SignalApprovalComparison from "../../components/case/SignalApprovalComparison.astro";
+import MetricsLedger from "../../components/case/MetricsLedger.astro";
+import ConstraintNote from "../../components/case/ConstraintNote.astro";
+import DecisionIndex from "../../components/case/DecisionIndex.astro";
+import CodeExcerpt from "../../components/case/CodeExcerpt.astro";
 
 ## Problem
 
@@ -32,11 +36,23 @@ A real publishing system needs to answer harder questions. Which revision was ap
 
 ## Constraints
 
+<ConstraintNote label="Constraints">
 The system handles political publishing, so a wrong post is a public problem. Model calls cost money and fail unpredictably. Platform APIs can accept a post and time out before returning an identifier. Cloudflare D1, KV and an external platform cannot share one transaction. Human approval has to remain meaningful even when parts of the pipeline are automated. Live publishing credentials must never be required for development.
+</ConstraintNote>
 
 ## My contribution
 
 I built and maintain Signal. The repositories are private, so this page describes the architecture, the source structure and the trade-offs rather than republishing code. I inspected the current 1.x Worker implementation and the separate Signal 2.0 repository to write this case study.
+
+<MetricsLedger
+  title="Evidence at a glance"
+  items={[
+    { value: "147", label: "test files in Signal 1.x", scope: "1.x / inspected" },
+    { value: "43", label: "D1 migrations", scope: "1.x / inspected" },
+    { value: "820 / 89", label: "passing cases / failing entries", scope: "2.0 editorial branch, not live", tone: "warning" },
+    { value: "102", label: "Vitest tests across 18 files", scope: "2.0 / implementation status" },
+  ]}
+/>
 
 ## Three generations, three architectures
 
@@ -72,9 +88,32 @@ The runtime is Bun, the database is PostgreSQL 17, and the queue is BullMQ's Pos
 
 <SignalPublicationSequence />
 
+<CodeExcerpt
+  title="Publication intent"
+  language="trace"
+  caption="An execution sketch from the documented sequence. The external platform is outside the transaction."
+  lines={[
+    { text: "approve(post_revision, media_hash)", tone: "accent" },
+    { text: "  ├─ write publication_intent + outbox        // one transaction" },
+    { text: "  ├─ claim_due_outbox()  FOR UPDATE SKIP LOCKED" },
+    { text: "  ├─ enqueue(stable_job_id)" },
+    { text: "  ├─ publish(account_adapter)" },
+    { text: "  └─ receipt | hold                           // never a blind retry", tone: "accent", mark: true },
+  ]}
+/>
+
 The workflow is implemented end to end: opportunity, captured source, research with citations, take, Post revision, deterministic graphic, platform preview, revision-bound approval, durable publication intent, outbox, sandbox adapter and receipt. Live publishing is fail-closed: it requires `PUBLISHING_MODE=live`, an enabled live account, explicit feature enablement and credentials. Development uses fake providers and a sandbox adapter.
 
 ## Architecture decisions
+
+<DecisionIndex
+  items={[
+    { title: "Model editorial states instead of inferring them", href: "#model-editorial-states-instead-of-inferring-them" },
+    { title: "Provenance is data", href: "#provenance-is-data" },
+    { title: "Separate generation from publishing", href: "#separate-generation-from-publishing" },
+    { title: "Keep the live system isolated during a rebuild", href: "#keep-the-live-system-isolated-during-a-rebuild" },
+  ]}
+/>
 
 ### Model editorial states instead of inferring them
 

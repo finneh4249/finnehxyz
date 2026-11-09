@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ContactForm from "../components/ContactForm.astro";
+import AvailabilityBadge from "../components/AvailabilityBadge.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site";
 
@@ -30,70 +31,79 @@ const schema = [
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
   </div>
 
-  <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-16">
-      <div>
-        <h1 class="text-h1 text-text">What are you trying to build?</h1>
-        <p class="mt-4 max-w-[62ch] text-body-lg text-muted">
-          A short brief is enough. If you are not sure yet, describe the problem and I will tell
-          you whether it is a fit.
-        </p>
+  <section class="relative overflow-hidden">
+    <div class="hero-glow pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-16">
+        <div>
+          <p class="eyebrow mb-4">Contact</p>
+          <h1 class="max-w-[16ch] text-h1 text-text">What are you trying to build?</h1>
+          <p class="mt-4 max-w-[58ch] text-body-lg text-muted">
+            A short brief is enough. If you are not sure yet, describe the problem and I will tell
+            you whether it is a fit.
+          </p>
 
-        <div
-          data-status-banner
-          role="alert"
-          hidden
-          class="mt-6 rounded-control border border-warn/50 bg-warn/10 px-4 py-3 text-small text-text"
-        ></div>
+          <div
+            data-status-banner
+            role="alert"
+            hidden
+            class="mt-6 rounded-control border border-warn/50 bg-warn/10 px-4 py-3 text-small text-text"
+          ></div>
 
-        <div class="mt-8">
-          <ContactForm />
+          <div class="mt-9 border-t border-line pt-8">
+            <ContactForm />
+          </div>
         </div>
+
+        <aside class="defer-render space-y-7 lg:sticky lg:top-24">
+          <div class="border-t border-line pt-5">
+            <p class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">Direct</p>
+            <a
+              href={`mailto:${site.email}`}
+              class="mt-3 inline-flex min-h-11 items-center gap-2 font-mono text-body text-text transition-colors duration-[var(--duration-fast)] hover:text-accent-hover"
+              data-analytics="email_click"
+              data-analytics-location="contact-aside"
+            >
+              <Icon name="mail" class="size-4 text-muted" />
+              {site.email}
+            </a>
+            <p class="mt-2 text-small text-muted">I reply within two business days.</p>
+          </div>
+
+          <div class="border-t border-line pt-5">
+            <p class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">Hiring for a role?</p>
+            <p class="mt-3 text-small text-muted">
+              Email me with the role, the team and the problem the team is trying to solve.
+            </p>
+            <a
+              href={`mailto:${site.email}?subject=Role%20enquiry`}
+              class="mt-3 inline-flex min-h-11 items-center gap-2 text-small font-medium text-text hover:text-accent-hover"
+              data-analytics="career_enquiry"
+              data-analytics-location="contact-aside"
+            >
+              Start a role enquiry
+              <Icon name="arrow-right" class="size-4" />
+            </a>
+            <a href="/resume/" class="mt-1 flex min-h-9 items-center text-small text-muted hover:text-text">Resume</a>
+          </div>
+
+          <div id="privacy" class="scroll-mt-24 border-t border-line pt-5">
+            <p class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">Privacy</p>
+            <p class="mt-3 text-small text-muted">
+              Your message goes to my inbox and nowhere else. I do not add you to a list. The site
+              uses no cookies and no advertising trackers.
+            </p>
+            <a href="/privacy/" class="mt-2 inline-flex min-h-9 items-center text-small text-muted underline decoration-line underline-offset-4 hover:text-text hover:decoration-accent">
+              Read the privacy note
+            </a>
+          </div>
+
+          <div class="border-t border-line pt-5">
+            <AvailabilityBadge />
+            <p class="mt-3 font-mono text-[0.62rem] tracking-[0.04em] text-subtle">Melbourne, AU</p>
+          </div>
+        </aside>
       </div>
-
-      <aside class="defer-render space-y-4 lg:sticky lg:top-24">
-        <div class="rounded-card border border-line bg-surface p-5">
-          <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Direct</p>
-          <a
-            href={`mailto:${site.email}`}
-            class="mt-3 inline-flex min-h-11 items-center gap-2 text-body text-text hover:text-accent"
-            data-analytics="email_click"
-            data-analytics-location="contact-aside"
-          >
-            <Icon name="mail" class="size-4 text-muted" />
-            {site.email}
-          </a>
-          <p class="mt-2 text-small text-muted">I reply within two business days.</p>
-        </div>
-
-        <div class="rounded-card border border-line bg-surface p-5">
-          <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Hiring for a role?</p>
-          <p class="mt-3 text-small text-muted">
-            Email me with the role, the team and the problem the team is trying to solve.
-          </p>
-          <a
-            href={`mailto:${site.email}?subject=Role%20enquiry`}
-            class="mt-3 inline-flex min-h-11 items-center gap-2 text-small font-medium text-accent hover:text-accent-hover"
-            data-analytics="career_enquiry"
-            data-analytics-location="contact-aside"
-          >
-            Start a role enquiry
-            <Icon name="arrow-right" class="size-4" />
-          </a>
-          <a href="/resume/" class="mt-1 flex min-h-9 items-center text-small text-muted hover:text-text">Resume</a>
-        </div>
-
-        <div id="privacy" class="scroll-mt-24 rounded-card border border-line bg-surface p-5">
-          <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Privacy</p>
-          <p class="mt-3 text-small text-muted">
-            Your message goes to my inbox and nowhere else. I do not add you to a list. The site
-            uses no cookies and no advertising trackers.
-          </p>
-          <a href="/privacy/" class="mt-2 inline-flex min-h-9 items-center text-small text-accent hover:text-accent-hover">
-            Read the privacy note
-          </a>
-        </div>
-      </aside>
     </div>
   </section>
 </BaseLayout>

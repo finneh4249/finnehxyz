@@ -1,0 +1,45 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import ComparisonGrid from "./ComparisonGrid.astro";
+
+const columns = [
+  {
+    label: "Member / follower",
+    title: "Participate",
+    items: [
+      "Read public proposals, policy and aggregate tallies.",
+      "Comment or amend when verified.",
+      "Following a branch does not qualify for its ballot.",
+      "An unverified member can save a pending preference, but it is not counted.",
+    ],
+  },
+  {
+    label: "Branch administrator",
+    title: "Manage a scoped branch",
+    accent: true,
+    items: [
+      "Manage membership and proposal or ballot workflow only where governance authority and jurisdiction match.",
+      "Cannot create branches, change authority, ratify or publish policy.",
+      "Cannot manage another branch.",
+    ],
+  },
+  {
+    label: "National administrator",
+    title: "Record and publish",
+    items: [
+      "Record results, ratify and publish under the organisation's rules.",
+      "Identifiable ballot records are limited to this role.",
+      "Moderators are staff, not ballot administrators.",
+    ],
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Authority boundary"
+  title="Branch-aware governance"
+  description="A page role is not a permission."
+  caption="Eligibility and administration are checked at the service boundary. A branch administrator can act only where the proposal's governance authority and jurisdiction match the assigned branch. Identifiable ballot records are returned only to national administrators; other member reads redact identities, reasons and choices."
+>
+  <ComparisonGrid columns={columns} />
+</CaseFigure>

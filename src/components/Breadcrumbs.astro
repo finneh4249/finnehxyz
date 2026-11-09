@@ -1,6 +1,4 @@
 ---
-import Icon from "./Icon.astro";
-
 interface Crumb {
   label: string;
   href?: string;
@@ -13,14 +11,14 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumb" class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+<nav aria-label="Breadcrumb" class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">
   <ol class="flex flex-wrap items-center gap-1.5">
     {
       items.map((item, index) => (
         <li class="flex items-center gap-1.5">
-          {index > 0 && <Icon name="arrow-right" class="size-3 text-line" />}
+          {index > 0 && <span class="text-line" aria-hidden="true">/</span>}
           {item.href ? (
-            <a href={item.href} class="inline-flex min-h-6 items-center hover:text-text">
+            <a href={item.href} class="inline-flex min-h-6 items-center transition-colors hover:text-text">
               {item.label}
             </a>
           ) : (

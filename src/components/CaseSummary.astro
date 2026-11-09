@@ -26,45 +26,48 @@ const statusClass = status === "live" ? "text-terminal" : status === "developmen
 ---
 
 <div class="rounded-card border border-line bg-surface p-5">
-  <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">At a glance</p>
-  <dl class="mt-4 space-y-4">
+  <div class="flex items-center justify-between gap-3 border-b border-line pb-4">
+    <p class="font-mono text-[0.62rem] tracking-[0.05em] text-subtle">At a glance</p>
+    <span class:list={["flex items-center gap-1.5 font-mono text-[0.6rem] tracking-[0.03em]", statusClass]}>
+      <span class:list={["size-1 rounded-full", status === "live" ? "bg-terminal" : status === "development" ? "bg-warn" : "bg-subtle"]} aria-hidden="true"></span>
+      {statusLabel ?? statusLabels[status]}
+    </span>
+  </div>
+
+  <dl class="mt-4 space-y-3.5">
     <div>
-      <dt class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Role</dt>
+      <dt class="font-mono text-[0.58rem] tracking-[0.04em] text-subtle">Role</dt>
       <dd class="mt-1 text-small text-text">{role}</dd>
     </div>
     <div>
-      <dt class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Timeline</dt>
+      <dt class="font-mono text-[0.58rem] tracking-[0.04em] text-subtle">Timeline</dt>
       <dd class="mt-1 text-small text-text">{timeline}</dd>
     </div>
     <div>
-      <dt class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Stack</dt>
-      <dd class="mt-1 text-small text-text">{stack.join(", ")}</dd>
-    </div>
-    <div>
-      <dt class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Status</dt>
-      <dd class:list={["mt-1 text-small font-medium leading-snug", statusClass]}>{statusLabel ?? statusLabels[status]}</dd>
+      <dt class="font-mono text-[0.58rem] tracking-[0.04em] text-subtle">Stack</dt>
+      <dd class="mt-1 text-small leading-relaxed text-text">{stack.join(", ")}</dd>
     </div>
   </dl>
 
   {
     (repo || live || methodology) && (
-      <div class="mt-5 space-y-1 border-t border-line pt-4">
+      <div class="mt-5 space-y-1 border-t border-line pt-3">
         {live && (
-          <a href={live} target="_blank" rel="noopener noreferrer" class="flex min-h-9 items-center gap-2 text-small text-muted hover:text-text">
+          <a href={live} target="_blank" rel="noopener noreferrer" class="group flex min-h-9 items-center gap-2 text-small text-muted transition-colors hover:text-text">
             Live site
-            <Icon name="arrow-up-right" class="size-3.5" />
+            <Icon name="arrow-up-right" class="size-3.5 text-subtle transition-colors group-hover:text-accent" />
           </a>
         )}
         {methodology && (
-          <a href={methodology} target="_blank" rel="noopener noreferrer" class="flex min-h-9 items-center gap-2 text-small text-muted hover:text-text">
+          <a href={methodology} target="_blank" rel="noopener noreferrer" class="group flex min-h-9 items-center gap-2 text-small text-muted transition-colors hover:text-text">
             Methodology
-            <Icon name="arrow-up-right" class="size-3.5" />
+            <Icon name="arrow-up-right" class="size-3.5 text-subtle transition-colors group-hover:text-accent" />
           </a>
         )}
         {repo && (
-          <a href={repo} target="_blank" rel="noopener noreferrer" class="flex min-h-9 items-center gap-2 text-small text-muted hover:text-text">
+          <a href={repo} target="_blank" rel="noopener noreferrer" class="group flex min-h-9 items-center gap-2 text-small text-muted transition-colors hover:text-text">
             Repository
-            <Icon name="arrow-up-right" class="size-3.5" />
+            <Icon name="arrow-up-right" class="size-3.5 text-subtle transition-colors group-hover:text-accent" />
           </a>
         )}
       </div>

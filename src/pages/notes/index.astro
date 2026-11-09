@@ -37,6 +37,7 @@ const schema = [
   </div>
 
   <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <p class="eyebrow mb-4">Personal</p>
     <h1 class="text-h1 text-text">Notes</h1>
     <p class="mt-4 max-w-[62ch] text-body-lg text-muted">
       Personal writing on transport, health and the places I am going. The engineering work is at
@@ -49,7 +50,7 @@ const schema = [
           <article class="py-6">
             <a href={`/notes/${post.id}/`} class="group block">
               <div class="flex flex-wrap items-center gap-3">
-                <time datetime={post.data.pubDate.toISOString()} class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+                <time datetime={post.data.pubDate.toISOString()} class="font-mono text-[0.64rem] tracking-[0.04em] text-subtle">
                   {isoDate(post.data.pubDate)}
                 </time>
                 {post.data.tags.slice(0, 1).map((tag) => <Tag label={tag} />)}

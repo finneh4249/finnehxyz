@@ -1,0 +1,43 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import ComparisonGrid from "./ComparisonGrid.astro";
+
+const columns = [
+  {
+    label: "Core",
+    title: "Platform",
+    items: [
+      "Manifest contract and repository manager.",
+      "Event and command loaders.",
+      "Configuration, installed-module persistence and runtime reload.",
+    ],
+  },
+  {
+    label: "Modules",
+    title: "Standalone repositories",
+    accent: true,
+    items: [
+      "Commands and event handlers in their own git repository.",
+      "Required environment variables declared in the manifest.",
+      "Optional Docker service declared by the module.",
+    ],
+  },
+  {
+    label: "Dashboard",
+    title: "Separate client",
+    items: [
+      "Install, uninstall and configure modules.",
+      "Settings and status through the JSON API.",
+      "X-API-KEY authentication and a CORS allowlist.",
+    ],
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Extension boundary"
+  title="Core, modules and dashboard"
+  caption="Aometry separates the platform, installable modules and the remote dashboard. Modules are standalone git repositories with a manifest. The dashboard uses a secured JSON API rather than the bot token. The current runtime reload re-scans handlers; it is not a per-module isolation boundary."
+>
+  <ComparisonGrid columns={columns} />
+</CaseFigure>

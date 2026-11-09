@@ -4,8 +4,11 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import SectionHeader from "../components/SectionHeader.astro";
-import WorkGrid from "../components/WorkGrid.astro";
+import SelectedWork from "../components/SelectedWork.astro";
+import ServiceList from "../components/ServiceList.astro";
 import Terminal from "../components/Terminal.astro";
+import TopologyField from "../components/TopologyField.astro";
+import CallToAction from "../components/CallToAction.astro";
 import AvailabilityBadge from "../components/AvailabilityBadge.astro";
 import Icon from "../components/Icon.astro";
 import headshot from "../assets/images/me.png";
@@ -50,66 +53,98 @@ const schema = [
   type="profile"
   schema={schema}
 >
-  <section class="relative overflow-hidden border-b border-line">
-    <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="relative mx-auto grid max-w-content gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-12">
-      <div class="lg:col-span-7">
-        <p class="font-mono text-label uppercase tracking-[0.16em] text-accent">&gt;_</p>
-        <h1 class="mt-5 max-w-[18ch] text-display text-text">
-          Senior Software Engineer <span class="text-muted">/</span> Forward Deployed Engineer
-        </h1>
-        <p class="mt-6 max-w-[58ch] text-body-lg text-muted">
-          I design, build and operate custom software, AI systems and integrations. Architecture
-          through to production, without handing you between five people.
-        </p>
+  <section class="hero relative overflow-hidden border-b border-line">
+    <div class="hero-glow atmosphere pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="hero-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true"></div>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <Button href="/contact/" analytics="Work with me" analyticsLocation="hero">
-            Work with me
-            <Icon name="arrow-right" class="size-4" />
-          </Button>
-          <Button href="/work/" variant="secondary" analytics="See the work" analyticsLocation="hero">
-            See the work
-          </Button>
+    <div class="relative mx-auto max-w-content px-5 md:px-8">
+      <div class="grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
+        <div class="lg:col-span-7">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-[0.82rem] text-accent">&gt;_</span>
+            <span class="h-px w-10 bg-line" aria-hidden="true"></span>
+            <span class="font-mono text-[0.66rem] tracking-[0.06em] text-subtle">Ethan Cornwill / Melbourne, AU</span>
+          </div>
+
+          <h1 class="mt-7 text-[clamp(2.85rem,6.1vw,5.15rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-text">
+            <span class="block">Senior Software</span>
+            <span class="block">Engineer</span>
+          </h1>
+          <p class="mt-5 flex items-center gap-3 font-mono text-[clamp(0.78rem,1.3vw,0.95rem)] tracking-[0.03em] text-muted">
+            <span class="h-px w-6 bg-accent/70" aria-hidden="true"></span>
+            Forward Deployed Engineer
+          </p>
+
+          <p class="mt-7 max-w-[54ch] text-body-lg text-muted">
+            I design, build and operate custom software, AI systems and integrations. Architecture
+            through to production, without handing you between five people.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <Button href="/contact/" analytics="Work with me" analyticsLocation="hero">
+              Work with me
+              <Icon name="arrow-right" class="size-4" />
+            </Button>
+            <Button href="/work/" variant="secondary" analytics="See the work" analyticsLocation="hero">
+              See the work
+            </Button>
+          </div>
+
+          <div class="mt-9 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-6">
+            <AvailabilityBadge />
+            <span class="hidden h-3 w-px bg-line sm:block" aria-hidden="true"></span>
+            <span class="font-mono text-[0.66rem] tracking-[0.05em] text-subtle">Melbourne, AU</span>
+          </div>
         </div>
 
-        <div class="mt-8 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-6">
-          <AvailabilityBadge />
-          <span class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">Melbourne, AU</span>
-        </div>
-      </div>
+        <div class="relative lg:col-span-5">
+          <div class="portrait-stage relative mx-auto w-full max-w-[23rem] sm:max-w-[27rem] lg:ml-auto lg:max-w-none">
+            <div class="absolute inset-0 scale-110 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
+            <div class="absolute inset-0 opacity-80" aria-hidden="true">
+              <TopologyField variant="hero" class="size-full" />
+            </div>
 
-      <div class="relative lg:col-span-5">
-        <div class="relative mx-auto max-w-sm lg:ml-auto lg:max-w-none">
-          <div class="overflow-hidden rounded-card border border-line bg-surface">
+            <div class="portrait-tint pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+
             <Image
               src={headshot}
               alt="Ethan Cornwill"
-              widths={[400, 600, 900]}
-              sizes="(min-width: 1024px) 420px, 90vw"
+              widths={[420, 640, 900, 1200]}
+              sizes="(min-width: 1024px) 460px, (min-width: 640px) 430px, 90vw"
               format="webp"
-              quality={86}
+              quality={88}
               loading="eager"
               fetchpriority="high"
-              class="aspect-[4/5] w-full object-cover object-[50%_28%]"
+              class="portrait-mask relative z-[5] aspect-[4/5] w-full object-cover object-[50%_24%] saturate-[1.02]"
             />
+
+            <div class="relative z-20 mt-1 flex items-center justify-between gap-3 border-t border-line/70 pt-3 font-mono text-[0.6rem] tracking-[0.06em] text-subtle">
+              <span>Independent since 2013</span>
+              <span class="flex items-center gap-1.5 text-accent">
+                <span class="size-1 rounded-full bg-accent" aria-hidden="true"></span>
+                FDE
+              </span>
+            </div>
+
+            <div class="pointer-events-none absolute -right-1 top-[12%] z-20 hidden items-center gap-2 font-mono text-[0.56rem] tracking-[0.08em] text-subtle lg:flex" aria-hidden="true">
+              <span class="h-px w-10 bg-gradient-to-r from-transparent to-accent/60"></span>
+              <span class="size-1.5 rounded-full border border-accent/70 bg-accent/30"></span>
+            </div>
           </div>
-          <p class="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">
-            Melbourne, AU <span class="text-line">/</span> Independent since 2013
-          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section aria-label="Capabilities" class="border-b border-line bg-surface">
-    <div class="mx-auto max-w-content px-5 py-8 md:px-8">
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  <section aria-label="Capabilities" class="border-b border-line bg-surface/55">
+    <div class="mx-auto max-w-content px-5 md:px-8">
+      <ul class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
         {
-          capabilities.map((item) => (
-            <li>
-              <p class="font-mono text-label uppercase tracking-[0.12em] text-text">{item.label}</p>
-              <p class="mt-1.5 text-small text-muted">{item.line}</p>
+          capabilities.map((item, index) => (
+            <li class:list={["px-0 py-5 sm:px-5 sm:py-6", index === 0 && "sm:pl-0", index === capabilities.length - 1 && "sm:pr-0"]}>
+              <p class="font-mono text-[0.62rem] tracking-[0.06em] text-accent">{String(index + 1).padStart(2, "0")}</p>
+              <p class="mt-2 text-small font-medium text-text">{item.label}</p>
+              <p class="mt-1 max-w-[30ch] text-small text-muted">{item.line}</p>
             </li>
           ))
         }
@@ -118,101 +153,100 @@ const schema = [
   </section>
 
   <section class="defer-render mx-auto max-w-content px-5 py-16 md:px-8 md:py-24" aria-labelledby="selected-work">
-    <SectionHeader
-      eyebrow="Proof"
-      title="Selected work"
-      href="/work/"
-      linkLabel="All work"
-      id="selected-work"
-    />
-    <div class="mt-8">
-      <WorkGrid items={selected} />
+    <div class="reveal">
+      <SectionHeader
+        eyebrow="Proof / 01"
+        title="Selected work"
+        href="/work/"
+        linkLabel="All work"
+        id="selected-work"
+      />
+    </div>
+    <div class="reveal reveal-late mt-9">
+      <SelectedWork items={selected} />
     </div>
   </section>
 
   <section class="defer-render border-y border-line bg-surface" aria-labelledby="what-i-work-on">
-    <div class="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
-      <SectionHeader
-        eyebrow="Services"
-        title="What I work on"
-        href="/services/"
-        linkLabel="How I work"
-        id="what-i-work-on"
-      />
-      <div class="mt-8 grid gap-4 md:grid-cols-2">
-        {
-          services.map((service, index) => (
-            <a
-              href={`/services/#${service.id}`}
-              class="group rounded-card border border-line bg-bg p-5 transition-colors hover:border-accent md:p-6"
-              data-analytics="cta_click"
-              data-analytics-label={service.title}
-              data-analytics-location="home-services"
-            >
-              <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">
-                0{index + 1}
-              </span>
-              <h3 class="mt-2 text-h3 text-text">{service.title}</h3>
-              <p class="mt-2 max-w-[48ch] text-small text-muted">{service.summary}</p>
-              <span class="mt-4 inline-flex items-center gap-2 text-small font-medium text-accent">
-                See the details
-                <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </a>
-          ))
-        }
+    <div class="mx-auto grid max-w-content gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12 lg:gap-14">
+      <div class="reveal lg:col-span-4">
+        <div class="lg:sticky lg:top-24">
+          <SectionHeader
+            eyebrow="Services / 02"
+            title="What I work on"
+            id="what-i-work-on"
+          />
+        </div>
+      </div>
+      <div class="reveal reveal-late lg:col-span-8">
+        <ServiceList />
+        <a href="/services/" class="group mt-5 inline-flex min-h-11 items-center gap-2 text-small text-muted transition-colors hover:text-text">
+          How I work
+          <span class="grid size-7 place-items-center rounded-full border border-line transition-[border-color,background-color] duration-[var(--duration-base)] group-hover:border-accent/60 group-hover:bg-accent/10" aria-hidden="true">
+            <Icon name="arrow-right" class="size-3.5 text-accent" />
+          </span>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="defer-render mx-auto max-w-content px-5 py-16 md:px-8 md:py-24" aria-labelledby="engagements">
-    <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
-      <div>
-        <SectionHeader eyebrow="Engagements" title="Priced to the shape of the problem" id="engagements" />
-        <p class="mt-4 max-w-[52ch] text-body text-muted">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+      <div class="reveal lg:col-span-5">
+        <SectionHeader eyebrow="Engagements / 03" title="Priced to the shape of the problem" id="engagements" />
+        <p class="mt-4 max-w-[46ch] text-body text-muted">
           Hourly for work that is still taking shape. Fixed scope when the outcome is clear. Both
           are written down before anything starts.
         </p>
-        <div class="mt-6 flex flex-wrap gap-3">
+        <div class="mt-7 flex flex-wrap gap-3">
           <Button href="/pricing/" analytics="Pricing and engagement models" analyticsLocation="home-pricing">
             Pricing and engagement models
             <Icon name="arrow-right" class="size-4" />
           </Button>
         </div>
       </div>
-      <Terminal
-        title="rate"
-        lines={[
-          { prompt: "$", text: "rate --standard" },
-          { text: "A$150 / hour", tone: "terminal" },
-          { prompt: "$", text: "rate --project" },
-          { text: "Custom quote based on scope and requirements" },
-          { prompt: "$", text: "availability" },
-          { text: "Open for projects and senior engineering roles", tone: "muted" },
-        ]}
-      />
+      <div class="reveal reveal-late lg:col-span-7">
+        <div class="relative">
+          <div class="pointer-events-none absolute inset-0 rounded-[2rem] bg-accent/[0.06] blur-2xl" aria-hidden="true"></div>
+          <Terminal
+            title="rate --live"
+            class="relative"
+            lines={[
+              { prompt: "$", text: "rate --standard" },
+              { text: "A$150 / hour", tone: "terminal" },
+              { prompt: "$", text: "rate --project" },
+              { text: "Custom quote based on scope and requirements" },
+              { prompt: "$", text: "availability" },
+              { text: "Open for projects and senior engineering roles", tone: "muted" },
+            ]}
+          />
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="defer-render border-t border-line bg-surface">
-    <div class="mx-auto flex max-w-content flex-col gap-8 px-5 py-16 md:px-8 md:py-24 lg:flex-row lg:items-end lg:justify-between">
-      <div>
-        <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Start here</p>
-        <h2 class="mt-3 max-w-[18ch] text-h1 text-text">Start a project, or ask me something.</h2>
-        <p class="mt-4 max-w-[52ch] text-body text-muted">
-          A short brief is enough. I reply within two business days.
-        </p>
-      </div>
-      <div class="flex flex-col gap-3 sm:flex-row">
-        <Button href="/contact/" analytics="Work with me" analyticsLocation="home-footer">
-          Work with me
-          <Icon name="arrow-right" class="size-4" />
-        </Button>
-        <Button href={`mailto:${site.email}`} variant="secondary" analytics="Email" analyticsLocation="home-footer">
-          <Icon name="mail" class="size-4" />
-          {site.email}
-        </Button>
-      </div>
-    </div>
-  </section>
+  <CallToAction
+    eyebrow="Start here / 04"
+    title="Start a project, or ask me something."
+    body="A short brief is enough. I reply within two business days."
+    primaryHref="/contact/"
+    primaryLabel="Work with me"
+    secondaryHref={`mailto:${site.email}`}
+    secondaryLabel={site.email}
+    location="home-footer"
+    meta="Melbourne, AU / Response within two business days"
+  />
 </BaseLayout>
+
+<style>
+  .portrait-stage {
+    isolation: isolate;
+  }
+
+  .portrait-tint {
+    background:
+      linear-gradient(to bottom, transparent 54%, color-mix(in oklch, var(--color-bg) 72%, transparent) 84%, var(--color-bg) 100%),
+      radial-gradient(ellipse 54% 38% at 76% 18%, color-mix(in oklch, var(--color-accent) 16%, transparent), transparent 74%);
+    opacity: 0.78;
+  }
+</style>

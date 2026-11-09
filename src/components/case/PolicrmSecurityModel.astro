@@ -1,0 +1,44 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import ComparisonGrid from "./ComparisonGrid.astro";
+
+const columns = [
+  {
+    label: "At rest",
+    title: "Encrypted records",
+    items: [
+      "Sensitive fields use AES-256-GCM.",
+      "The local store is SQLite, not a shared hosted database.",
+      "Soft deletes preserve an audit trail without keeping a live record.",
+    ],
+  },
+  {
+    label: "Query path",
+    title: "Blind index",
+    accent: true,
+    items: [
+      "Email lookup uses a SHA-256 blind index.",
+      "The system can find a record without storing a cleartext searchable value.",
+      "Encryption is part of the schema, not a middleware wrapper.",
+    ],
+  },
+  {
+    label: "Boundary",
+    title: "Private by default",
+    items: [
+      "No public repository or member dataset.",
+      "No published record count or funding outcome.",
+      "No member information in this case study.",
+    ],
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Security model"
+  title="Encrypt the field, keep the lookup"
+  description="Security is a data-model decision."
+  caption="PoliCRM encrypts sensitive fields with AES-256-GCM and uses a SHA-256 blind index for email lookup. The documented design keeps the data local and avoids a cleartext searchable index. Member data and the source are private; no record count or funding outcome is claimed."
+>
+  <ComparisonGrid columns={columns} />
+</CaseFigure>

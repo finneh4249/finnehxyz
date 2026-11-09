@@ -1,0 +1,46 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import FlowDiagram from "./FlowDiagram.astro";
+
+const steps = [
+  {
+    from: "PTV GTFS",
+    to: "Rust ingest",
+    text: "Every train, tram and bus trip in the published timetable.",
+  },
+  {
+    from: "Rust ingest",
+    to: "Stop scores",
+    text: "Frequency and coverage scored per stop, with penalties for weak links.",
+  },
+  {
+    from: "Stop scores",
+    to: "250m grid cells",
+    text: "Address catchments are scored like a lookup, including every stop within an 800m walk.",
+  },
+  {
+    from: "Grid cells",
+    to: "Suburb scores",
+    text: "Population-weighted average across the suburb's real boundary. The published run covers 788 suburbs.",
+  },
+  {
+    from: "Scored dataset",
+    to: "Static site",
+    text: "Versioned output served as a static frontend. No runtime API holds the scores.",
+  },
+  {
+    from: "Browser",
+    to: "OpenStreetMap Nominatim",
+    text: "Address geocoded locally. The address never reaches the server.",
+    tone: "terminal",
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Data pipeline"
+  title="From timetable to address"
+  caption="The Rust pipeline ingests the PTV GTFS feed, scores every stop, scores 250m grid cells, and aggregates population-weighted suburb and route scores. The output is a static dataset. Address geocoding runs in the browser against Nominatim, so no address reaches the server."
+>
+  <FlowDiagram steps={steps} />
+</CaseFigure>

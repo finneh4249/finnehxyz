@@ -30,6 +30,7 @@ npm run check
 npm run check:links
 npm run check:seo
 npm run check:redirects
+npm run check:visuals
 npm run verify
 npm run preview:cf
 npm run assets
@@ -71,6 +72,7 @@ Before calling a change done:
 3. `npm run check:links`
 4. `npm run check:seo`
 5. `npm run check:redirects`
+6. `npm run check:visuals`
 
 If the change affects interaction or layout, run axe and a browser check. Do not hide failing checks. Do not report an unverified result as verified.
 

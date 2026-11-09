@@ -57,7 +57,7 @@ const schema = [
   <article class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
     <header class="max-w-[68ch]">
       <div class="flex flex-wrap items-center gap-3">
-        <time datetime={data.pubDate.toISOString()} class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+        <time datetime={data.pubDate.toISOString()} class="font-mono text-[0.64rem] tracking-[0.04em] text-subtle">
           {isoDate}
         </time>
         {data.tags.slice(0, 3).map((tag) => <Tag label={tag} />)}

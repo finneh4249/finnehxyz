@@ -1,0 +1,48 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import FlowDiagram from "./FlowDiagram.astro";
+
+const steps = [
+  {
+    from: "Module author",
+    to: "Git repository",
+    text: "A module repository contains an info.json manifest and one or more module directories.",
+  },
+  {
+    from: "Bot admin",
+    to: "Repository manager",
+    text: "Install from /repo install <url> or the dashboard API. The repository is cloned into a temporary directory.",
+  },
+  {
+    from: "Repository manager",
+    to: "installed_modules",
+    text: "The manifest is read, modules are copied and installedModules.json is persisted. Required environment variables and optional Docker services can be applied.",
+  },
+  {
+    from: "Heartbeat",
+    to: "Remote repository",
+    text: "Every six hours, installed modules are compared against their source manifest. Local changes are skipped rather than overwritten.",
+  },
+  {
+    from: "Runtime manager",
+    to: "Event and command loaders",
+    text: "The reload path re-runs the loaders. It does not create a per-module sandbox or guarantee isolation.",
+    tone: "warn",
+  },
+  {
+    from: "Dashboard",
+    to: "JSON API",
+    text: "A separate dashboard uses X-API-KEY and a CORS allowlist. The bot token never reaches the browser.",
+    tone: "terminal",
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Module pipeline"
+  title="The manifest is the contract"
+  description="The core has no compile-time knowledge of installed modules."
+  caption="Aometry installs modules from git repositories with an info.json manifest, copies them into installed_modules and persists the installed list. A six-hour heartbeat checks for updates and skips local changes. Runtime reload re-runs the event and command loaders; the current implementation is not a per-module sandbox. The dashboard talks to a secured JSON API with an API key."
+>
+  <FlowDiagram steps={steps} />
+</CaseFigure>

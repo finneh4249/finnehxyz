@@ -1,0 +1,48 @@
+---
+interface Stage {
+  label: string;
+  description: string;
+  detail?: string;
+  tone?: "default" | "accent" | "warn" | "terminal";
+}
+
+interface Props {
+  stages: Stage[];
+}
+
+const { stages } = Astro.props;
+
+const gridClass =
+  stages.length === 3
+    ? "sm:grid-cols-2 lg:grid-cols-3"
+    : "sm:grid-cols-2 lg:grid-cols-4";
+
+const borderClass = {
+  default: "border-t-line",
+  accent: "border-t-accent",
+  warn: "border-t-warn",
+  terminal: "border-t-terminal",
+};
+
+const numberClass = {
+  default: "text-subtle",
+  accent: "text-accent",
+  warn: "text-warn",
+  terminal: "text-terminal",
+};
+---
+
+<ol class:list={["grid min-w-0 gap-4", gridClass]}>
+  {
+    stages.map((stage, index) => (
+      <li class:list={["border-t-2 pt-3", borderClass[stage.tone ?? "default"]]}>
+        <span class:list={["font-mono text-[0.64rem] tracking-[0.04em]", numberClass[stage.tone ?? "default"]]}>
+         0{index + 1}
+        </span>
+        <p class="mt-2 text-h3 text-text">{stage.label}</p>
+        <p class="mt-1.5 text-small text-muted">{stage.description}</p>
+        {stage.detail && <p class="mt-2 text-small text-subtle">{stage.detail}</p>}
+      </li>
+    ))
+  }
+</ol>

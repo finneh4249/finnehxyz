@@ -35,6 +35,7 @@ npm run check            # Astro and TypeScript checks
 npm run check:links      # internal link and asset check
 npm run check:seo        # H1, canonical, metadata and JSON-LD check
 npm run check:redirects  # redirect targets and baseline route check
+npm run check:visuals    # case study figure and text-alternative check
 npm run verify           # all of the above
 npm run assets           # regenerate OG image and icons
 ```
@@ -79,6 +80,7 @@ The contact form needs `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FROM`. Withou
 | [`docs/phase-1/`](./docs/phase-1/README.md) | Audit, information architecture, positioning, copy, design system and migration plan |
 | [`docs/phase-2/README.md`](./docs/phase-2/README.md) | Implementation summary and architecture decisions |
 | [`docs/phase-2/evidence-audit.md`](./docs/phase-2/evidence-audit.md) | Source-backed project evidence and claim limits |
+| [`docs/phase-2/case-study-visuals.md`](./docs/phase-2/case-study-visuals.md) | Visual system audit and acceptance gate |
 | [`docs/phase-2/verification.md`](./docs/phase-2/verification.md) | Build, accessibility, Lighthouse, endpoint and source-test results |
 | [`docs/phase-2/configuration.md`](./docs/phase-2/configuration.md) | Deployment, secrets and analytics setup |
 | [`docs/phase-2/approvals.md`](./docs/phase-2/approvals.md) | GST, headshot, testimonial and release gates |

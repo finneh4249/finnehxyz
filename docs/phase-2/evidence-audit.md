@@ -12,9 +12,9 @@ The rule: publish only what can be inspected, and label the source. Private sour
 | Signal 2.0 | `../Signal/signal-2` (submodule) | `3f31627` on `main` | `Fusion-Party-Aus/Signal` | Private source plus documented sandbox deployment |
 | Engage | `../Engage` | `99a9ea0` on `feat/proposal-participation-ux` | `Fusion-Party-Aus/Engage` | Private source plus live service |
 | Horizon | `../Horizon` | `c622a50` on `feat/headless-poc` | `Fusion-Party-Aus/Horizon` | Private source plus test runs |
-| Transport Inequality Engine | public web and repository | live site and `Axion-AU/TransportMap` | `Axion-AU/TransportMap` | Publicly independently verifiable |
-| Zetto | public repository | `Axion-AU/zetto` | `Axion-AU/zetto` | Publicly independently verifiable |
-| Aometry | public repository | `Aometry/Aometry` | `Aometry/Aometry` | Publicly independently verifiable |
+| Transport Inequality Engine | public web, methodology and repository | live methodology v1.0.0; `Axion-AU/TransportMap` at `44308f2` | `Axion-AU/TransportMap` | Publicly independently verifiable |
+| Zetto | public repository | `Axion-AU/zetto` at `9ba38e7` | `Axion-AU/zetto` | Publicly verifiable and source-inspected |
+| Aometry | public repository | `Aometry/Aometry` at `4fe2422` | `Aometry/Aometry` | Publicly verifiable and source-inspected |
 | PoliCRM | existing notes only | n/a | private, not present locally | Owner-provided project history, not independently verifiable |
 | Underground CRM | sibling referenced by Horizon, not present in the workspace | n/a | private | Horizon compatibility tests and documentation only |
 
@@ -73,6 +73,43 @@ Horizon is a Django and Wagtail theme on top of Underground CRM, with an Astro f
 - **Tests:** 100 Django test methods across 13 modules, including contract, policy API, redirects, preview, Site settings, legacy blocks, splash pages, R2 uploads and CRM compatibility. The Astro frontend passes 15 of 15 tests with `astro check` at 0 errors, 0 warnings and 0 hints. The implementation plan records 72 passing Django tests at the policy and preview checkpoint. A local Django run was not repeated because this checkout has no Python virtualenv.
 - **The Signal and Engage integrations are not in this checkout.** The brief describes them as in development. They are not described as complete.
 
+## Transport, Zetto and Aometry corrections
+
+### Transport Inequality Engine
+
+The public methodology page (v1.0.0) confirms the published model:
+
+- Frequency and coverage are weighted 50/50 at the stop level.
+- An address looks at every scored stop within an 800m walk. The score is the best nearby service (70%) plus a diversity bonus (30%).
+- A suburb's real Vicmap boundary is divided into 250m grid cells, scored like an address, and averaged by real population.
+- Route scores weight frequency 45%, catchment population 25%, connectivity 20% and directness 10%.
+- The published run covers 788 suburbs from the PTV GTFS feed processed 2026-07-12.
+
+The public `TransportMap` repository is the Rust scoring toolkit. The branded live deployment is separate. The case study now uses the published methodology wording rather than the older "dasymetric" shorthand.
+
+### Zetto
+
+The public repository is an **Expo and React Native** app, not a Next.js app. The inspected source contains:
+
+- Expo Router and NativeWind.
+- Supabase authentication and session storage.
+- A Gemini Live WebSocket connection. The code currently names `gemini-2.0-flash-exp`.
+- Web audio capture and playback through `AudioContext`.
+- A latency display in `useSession` using `Date.now()`.
+- A single-sentence transcript and a weekly audit screen.
+
+The README and specification describe per-word mastery, struggle-count persistence, furigana decay, JIT translation, a Cloudflare KV or Supabase skill map and a full weekly calibration algorithm. The source inspection found the design and transcript model, but not the completed persistence or calibration loop. The case study separates implemented from designed work. It does not claim Gemini 2.5 Flash is running, an AudioWorklet is used, or per-word mastery is stored.
+
+### Aometry
+
+The source inspection confirms the manifest, git install, `installedModules.json`, six-hour heartbeat, local-change skip and Express API with `X-API-KEY` and a CORS allowlist.
+
+The runtime reload is coarser than the earlier copy claimed. `RuntimeModuleManager.reloadRuntime()` re-runs the event and command loaders. It does not create a per-module sandbox, explicitly unregister every previous listener or guarantee that one broken module cannot affect the process. The case study now states that limitation.
+
+### Horizon and Sanity
+
+The Horizon Astro frontend consumes a Wagtail-backed contract. A separate Sanity-based public site was audited in `HORIZON_RECLAIM_AUDIT.md` as a reference for the same CMS-neutral presentation boundary. It is not a second backend in the inspected Horizon checkout. The case study labels it as a separate reference source, not as a completed Horizon integration.
+
 ## Verified from private source vs publicly verifiable
 
 | Claim | Classification |
@@ -91,6 +128,9 @@ Horizon is a Django and Wagtail theme on top of Underground CRM, with an Astro f
 | Horizon frontend passes 15 of 15 tests and `astro check` clean | Verified from a local run |
 | Transport Score is live and has a public methodology and repository | Publicly verifiable |
 | Zetto and Aometry repositories are public; Aometry has 46 stars and 6 forks | Publicly verifiable |
+| Zetto is an Expo/React Native client with a Gemini Live WebSocket and web audio path | Verified from public source |
+| Transport's methodology is v1.0.0 with 788 suburbs, 800m catchments and 250m population-weighted cells | Publicly verifiable on the methodology page |
+| Aometry's runtime reload is a coarse loader re-run, not per-module isolation | Verified from public source |
 | No usage, uptime, revenue or turnout metrics are claimed | Deliberate limitation |
 
 ## Claims removed or corrected
@@ -111,6 +151,11 @@ Horizon is a Django and Wagtail theme on top of Underground CRM, with an Astro f
 | "Signal 2.0 is in development" with no distinction from 1.x | Corrected: 1.x is live, 2.0 is a separate sandbox-verified service |
 | "Engage has TypeScript, Astro and MongoDB" with no governance detail | Corrected with ballot binding, revision locking, branch eligibility and vote uniqueness |
 | "Horizon is a Wagtail content system" with no frontend detail | Corrected with the Astro contract, preview token and indexability controls |
+| Zetto "Next.js 15", "AudioWorklet" and "Gemini 2.5 Flash" in the implementation | Corrected to Expo/React Native, `Date.now()` latency, and Gemini Live WebSocket naming `gemini-2.0-flash-exp` |
+| Zetto "per-word mastery stored in Cloudflare KV" | Corrected to a designed/partial mastery system; Supabase authentication is implemented |
+| Aometry "isolated module registry" and "hot reload without dropping listeners" | Corrected to a coarse runtime reload with no per-module sandbox |
+| Transport "frequency, coverage and reliability" and "dasymetric weighting" | Corrected to the published methodology: frequency/coverage 50/50, 800m catchments, 250m population-weighted cells, route weights |
+| Horizon "Wagtail and Sanity content sources" as one backend | Corrected: Wagtail is the inspected Horizon backend; Sanity is a separate reference site |
 
 ## Integration wording
 

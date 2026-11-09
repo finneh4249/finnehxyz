@@ -41,7 +41,8 @@ npm run preview:cf   # Cloudflare Pages Functions preview with wrangler
 npm run check:links
 npm run check:seo
 npm run check:redirects
-npm run verify       # check, build, links, SEO and redirects
+npm run check:visuals  # case study figure and text-alternative check
+npm run verify         # check, build, links, SEO, redirects and visuals
 npm run assets       # regenerate the OG image and icons
 ```
 
@@ -90,11 +91,14 @@ The shadcn/ui recommendation was evaluated. The React implementation is not appr
 
 The Signal, Engage and Horizon case studies were written after inspecting their sibling source repositories, not from public homepages. The audit distinguishes Meat Grinder, Signal 1.x and Signal 2.0; records Engage's revision binding, ballot uniqueness and branch eligibility; and records Horizon's Wagtail contract, Astro frontend and draft preview boundary. See [evidence-audit.md](./evidence-audit.md) for file paths, commits, test runs and limits.
 
+Every case study has project-specific visual explanation, not a copy of Signal's diagrams. The shared components are `CaseFigure`, `FlowDiagram`, `ComparisonGrid`, `LayerStack` and `StateTrack`; Signal keeps its editorial visual layer. The page-by-page audit and acceptance gate are in [case-study-visuals.md](./case-study-visuals.md).
+
 ## Supporting documents
 
 | Document | Purpose |
 |---|---|
 | [evidence-audit.md](./evidence-audit.md) | Source-backed project evidence, test runs and claim limits |
+| [case-study-visuals.md](./case-study-visuals.md) | Visual system audit, shared components and acceptance gate |
 | [verification.md](./verification.md) | Build, accessibility, Lighthouse, endpoint and source-test results |
 | [configuration.md](./configuration.md) | Deployment, secrets, analytics and Search Console setup |
 | [approvals.md](./approvals.md) | GST, headshot, testimonial and release gates |

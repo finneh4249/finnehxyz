@@ -10,52 +10,62 @@ order: 8
 year: 2024
 discipline: "Systems"
 evidence:
-  - "Public repository"
-  - "46 GitHub stars"
+  - "Public repository at Aometry/Aometry, commit 4fe2422"
+  - "46 GitHub stars and 6 forks"
   - "External contributors"
+  - "Source-inspected manifest, install and runtime reload paths"
 ---
+
+import AometryModulePipeline from "../../components/case/AometryModulePipeline.astro";
+import AometryBoundary from "../../components/case/AometryBoundary.astro";
 
 ## Problem
 
 Discord bots tend to grow by accretion. Every feature becomes another command in the core, another dependency in the same process and another reason a small change requires a full redeploy. Aometry was built around a different question: can the core know nothing about the features installed on top of it?
 
-Modules are standalone repositories with a manifest. They are installed dynamically, hot-reloaded and written by people who never need to read the platform core.
+Modules are standalone repositories with a manifest. They are installed dynamically, reloaded into the running process and written by people who never need to read the platform core.
 
 ## Constraints
 
-The platform has no compile-time knowledge of its modules. Hot reload has to work without restarting the Node process. The remote dashboard needs an API token model that does not expose the bot token. Self-hosted instances may be behind NAT or a tunnel. The project has external contributors, so the extension contract has to be documented and stable.
+The platform has no compile-time knowledge of its modules. Reload has to work without restarting the Node process. The remote dashboard needs an API token model that does not expose the bot token. Self-hosted instances may be behind NAT or a tunnel. The project has external contributors, so the extension contract has to be documented and stable.
 
 ## My contribution
 
 I created and maintained Aometry. The TypeScript rebuild was partly a learning exercise, and the project is presented that way rather than as a large engineering team. The repository is public and the contribution history is inspectable.
 
+<AometryModulePipeline />
+
 ## Architecture and decisions
 
 ### Manifest-driven modules
 
-Each module declares its commands and events in an `info.json` manifest. The core loads the manifest, validates it and registers the module. A module can be installed from a git repository without changing the core.
+Each repository ships an `info.json` manifest and one or more module directories. The repository manager reads the manifest, clones the repository into a temporary directory, copies modules into `installed_modules` and persists the installed list. The manifest is the contract; validation is intentionally small, so a malformed repository is a real failure mode.
 
-The rejected alternative was a plugin folder with implicit file loading. It is easier to write and impossible to version, validate or hot-reload safely.
+The rejected alternative was a plugin folder with implicit file loading. It is easier to write and impossible to version or sync across instances.
 
-### Hot reload without restarting the process
+### Reload without pretending to isolate
 
-Modules are loaded into an isolated module registry. A reload replaces the registry entry and re-registers listeners without dropping the gateway connection. The trade is more careful cleanup: every listener and interval has to be attributed to its module.
+The runtime manager reloads events and commands by re-running the loaders. It does not create a per-module sandbox, and it does not explicitly unregister every previous listener. The trade is a coarse boundary: a broken module can affect the whole process. The platform relies on the manifest contract, the reload path and logs rather than hard isolation.
+
+This is a deliberate engineering limitation, not a hidden one. A stronger per-module isolation layer is future work.
 
 ### Separate the dashboard from the bot
 
-The management dashboard uses a token architecture rather than sharing the bot token with a browser. The dashboard talks to a REST API, and the API enforces permissions. This is a small security boundary that prevents a dashboard compromise from becoming a bot takeover.
+The management dashboard uses a token architecture rather than sharing the bot token with a browser. The dashboard talks to an Express JSON API with `X-API-KEY`, and CORS is limited to an allowlist. This is a small security boundary that prevents a dashboard compromise from becoming a bot takeover.
+
+<AometryBoundary />
 
 ### Accept the maintenance cost of a platform
 
-A platform is more work than a bot. The core has to keep working when a third-party module is broken. Error isolation, timeouts and clear logs matter more than feature count. The project reached 46 stars and 6 forks with contributors extending it without touching the core, which is the outcome the architecture was designed for.
+A platform is more work than a bot. The current reload path is a coarse boundary: it re-scans handlers and relies on the module contract. Hard isolation, per-module timeouts and listener cleanup are not solved. The project reached 46 stars and 6 forks with contributors extending it without touching the core, which is the outcome the architecture was designed for.
 
 ## Implementation
 
-TypeScript and Node.js. discord.js v14 handles the gateway. Docker packages a self-hosted instance. A REST API backs the dashboard. A six-hour heartbeat checks for module updates and applies hot reloads. The module manifest is the contract.
+TypeScript and Node.js. discord.js v14 handles the gateway. Docker packages a self-hosted instance. The setup wizard writes the first `.env`; the Express API backs the dashboard. A six-hour heartbeat checks installed modules against their source manifest and skips local changes. The module manifest is the contract.
 
 ## Verification and limits
 
-The repository is public and has external contributors. The star count is verifiable on GitHub.
+The repository is public and has external contributors. The star count is verifiable on GitHub. The manifest, install, heartbeat and API paths were inspected at commit `4fe2422`. The current reload path is a coarse reload of events and commands, not a per-module sandbox.
 
 Not proven: uptime, active server counts or revenue. The project is open source and was maintained through 2024. The TypeScript rebuild was partly a learning exercise; the page does not claim a production team or commercial support.
 

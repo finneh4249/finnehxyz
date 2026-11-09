@@ -8,9 +8,10 @@ interface TerminalLine {
 interface Props {
   title?: string;
   lines: TerminalLine[];
+  class?: string;
 }
 
-const { title = "ethan@finneh", lines } = Astro.props;
+const { title = "ethan@finneh", lines, class: className } = Astro.props;
 
 const toneClass = {
   default: "text-text",
@@ -18,19 +19,61 @@ const toneClass = {
   muted: "text-muted",
   warn: "text-warn",
 };
+
+const escape = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const rendered = lines
+  .map((line, index) => {
+    const prompt = line.prompt
+      ? `<span class="text-terminal">${escape(line.prompt)}</span><span class="text-subtle"> </span>`
+      : "";
+    const caret =
+      index === lines.length - 1 ? '<span class="terminal-caret" aria-hidden="true"></span>' : "";
+    return `<span class="terminal-line block whitespace-pre-wrap rounded-[3px] px-2">${prompt}<span class="${toneClass[line.tone ?? "default"]}">${escape(line.text)}</span>${caret}</span>`;
+  })
+  .join("");
 ---
 
-<div class="overflow-hidden rounded-control border border-line bg-surface-2">
-  <div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
-    <span class="size-2.5 rounded-full bg-danger" aria-hidden="true"></span>
-    <span class="size-2.5 rounded-full bg-warn" aria-hidden="true"></span>
-    <span class="size-2.5 rounded-full bg-terminal" aria-hidden="true"></span>
-    <span class="ml-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">{title}</span>
+<div class:list={["terminal-panel overflow-hidden rounded-control border border-line", className]}>
+  <div class="terminal-bar flex items-center gap-2 border-b border-line px-4 py-3">
+    <span class="size-2 rounded-full bg-danger/90" aria-hidden="true"></span>
+    <span class="size-2 rounded-full bg-warn/90" aria-hidden="true"></span>
+    <span class="size-2 rounded-full bg-terminal/90" aria-hidden="true"></span>
+    <span class="ml-2 font-mono text-[0.66rem] tracking-[0.08em] text-muted">{title}</span>
+    <span class="ml-auto font-mono text-[0.6rem] tracking-[0.08em] text-subtle">sh</span>
   </div>
-  <pre class="terminal-scroll overflow-x-auto px-4 py-4 font-mono text-code leading-[1.75]">{lines.map((line) => (
-      <span class="block whitespace-pre">
-        {line.prompt && <span class="text-terminal">{line.prompt} </span>}
-        <span class={toneClass[line.tone ?? "default"]}>{line.text}</span>
-      </span>
-    ))}</pre>
+  <pre class="terminal-scroll overflow-x-auto px-4 py-5 font-mono text-code leading-[1.8] sm:px-5" set:html={rendered}></pre>
 </div>
+
+<style>
+  .terminal-panel {
+    position: relative;
+    background:
+      linear-gradient(160deg, color-mix(in oklch, var(--color-surface-2) 96%, white 2%), var(--color-surface));
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, white 5%, transparent),
+      0 24px 60px -46px rgb(0 0 0 / 0.9);
+  }
+
+  .terminal-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-accent) 7%, transparent);
+    pointer-events: none;
+  }
+
+  .terminal-bar {
+    background: color-mix(in oklch, var(--color-bg) 58%, transparent);
+  }
+
+  .terminal-line {
+    transition: background-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .terminal-line:hover {
+    background-color: color-mix(in oklch, white 3%, transparent);
+  }
+</style>

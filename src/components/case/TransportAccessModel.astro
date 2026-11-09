@@ -1,0 +1,35 @@
+---
+import CaseFigure from "./CaseFigure.astro";
+import ComparisonGrid from "./ComparisonGrid.astro";
+
+const columns = [
+  {
+    label: "Stop → address",
+    title: "What a rider can reach",
+    items: [
+      "Every stop is scored 0 to 100 on frequency and coverage.",
+      "An address looks at every scored stop within an 800m walk.",
+      "The address score is the best nearby service (70%) plus a diversity bonus (30%).",
+    ],
+  },
+  {
+    label: "Suburb → route",
+    title: "Why the average can lie",
+    accent: true,
+    items: [
+      "A suburb is divided into 250m grid cells and scored like an address.",
+      "Cells are averaged by real population, not land area, so a single edge stop cannot lift the suburb.",
+      "Route scores weight frequency 45%, catchment population 25%, connectivity 20% and directness 10%.",
+    ],
+  },
+];
+---
+
+<CaseFigure
+  eyebrow="Accessibility model"
+  title="Stop to cell to suburb"
+  description="Frequency and coverage are weighted 50/50 at the stop level."
+  caption="The published methodology divides a suburb into 250m grid cells and averages them by population. A suburb therefore scores well only when most residents can reach good service. Route scores use a separate weighting: frequency 45%, catchment population 25%, connectivity 20% and directness 10%."
+>
+  <ComparisonGrid columns={columns} />
+</CaseFigure>

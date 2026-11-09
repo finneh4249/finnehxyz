@@ -1,0 +1,83 @@
+---
+import Icon from "./Icon.astro";
+import { services } from "../data/site";
+
+interface Props {
+  detailed?: boolean;
+  class?: string;
+}
+
+const { detailed = false, class: className } = Astro.props;
+---
+
+{
+  detailed ? (
+    <div class:list={["border-t border-line", className]}>
+      {services.map((service, index) => (
+        <article
+          id={service.id}
+          class="service-row group scroll-mt-28 border-b border-line py-8 transition-colors duration-[var(--duration-base)] md:grid md:grid-cols-12 md:gap-8 md:py-11"
+        >
+          <div class="flex items-baseline gap-3 md:col-span-2 md:block">
+            <span class="font-mono text-[0.72rem] text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <p class="font-mono text-[0.65rem] leading-relaxed tracking-[0.03em] text-subtle md:mt-3">
+              {service.typical}
+            </p>
+          </div>
+          <div class="mt-3 md:col-span-6 md:mt-0">
+            <h2 class="max-w-[18ch] text-h2 text-text transition-colors duration-[var(--duration-base)] group-hover:text-accent-hover">
+              {service.title}
+            </h2>
+            <p class="mt-3 max-w-[50ch] text-body text-muted">{service.summary}</p>
+          </div>
+          <div class="mt-5 border-t border-line/70 pt-4 md:col-span-4 md:mt-0 md:border-t-0 md:pt-0">
+            <p class="text-small leading-relaxed text-muted">
+              <span class="mb-1 block font-mono text-[0.62rem] tracking-[0.05em] text-subtle">You get</span>
+              {service.youGet}
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span class="font-mono text-[0.62rem] tracking-[0.05em] text-subtle">Proof</span>
+              {service.proof.map((item) => (
+                <a href={item.href} class="link-arrow text-small">
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <ol class:list={["border-t border-line", className]}>
+      {services.map((service, index) => (
+        <li>
+          <a
+            href={`/services/#${service.id}`}
+            class="service-row group grid gap-2 border-b border-line py-5 transition-colors duration-[var(--duration-base)] sm:grid-cols-[2.5rem_minmax(0,1fr)_9rem_2rem] sm:items-center sm:gap-5 sm:py-6"
+            data-analytics="cta_click"
+            data-analytics-label={service.title}
+            data-analytics-location="home-services"
+          >
+            <span class="font-mono text-[0.68rem] text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <span>
+              <span class="block text-h3 tracking-[-0.02em] text-text transition-colors duration-[var(--duration-base)] group-hover:text-accent-hover">
+                {service.title}
+              </span>
+              <span class="mt-1 block max-w-[54ch] text-small text-muted">{service.summary}</span>
+            </span>
+            <span class="font-mono text-[0.64rem] leading-relaxed tracking-[0.02em] text-subtle sm:text-right">{service.typical}</span>
+            <span class="hidden size-8 place-items-center justify-self-end rounded-full border border-line transition-[border-color,background-color,transform] duration-[var(--duration-base)] group-hover:translate-x-0.5 group-hover:border-accent/60 group-hover:bg-accent/10 sm:grid" aria-hidden="true">
+              <Icon name="arrow-right" class="size-3.5 text-muted transition-colors group-hover:text-accent" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .service-row:hover {
+    background: color-mix(in oklch, var(--color-accent) 3.5%, transparent);
+  }
+</style>

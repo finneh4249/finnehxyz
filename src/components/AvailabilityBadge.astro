@@ -10,13 +10,42 @@ const {
 } = Astro.props;
 ---
 
-<span class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">
-  <span
-    class:list={[
-      "size-1.5 rounded-full",
-      state === "open" ? "bg-terminal" : "bg-warn",
-    ]}
-    aria-hidden="true"
-  ></span>
+<span class="inline-flex items-center gap-2.5 font-mono text-[0.7rem] tracking-[0.045em] text-muted">
+  <span class="relative grid size-2 place-items-center" aria-hidden="true">
+    <span class:list={["size-1.5 rounded-full", state === "open" ? "bg-terminal" : "bg-warn"]}></span>
+    {
+      state === "open" && (
+        <span class="availability-ring absolute inset-0 rounded-full border border-terminal/60"></span>
+      )
+    }
+  </span>
   {label}
 </span>
+
+<style>
+  .availability-ring {
+    animation: availability 3.2s var(--ease-out-quart) infinite;
+  }
+
+  @keyframes availability {
+    0%,
+    100% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    18% {
+      opacity: 0.8;
+    }
+    58%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .availability-ring {
+      animation: none;
+    }
+  }
+</style>

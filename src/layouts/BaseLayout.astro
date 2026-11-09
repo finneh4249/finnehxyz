@@ -4,6 +4,7 @@ import Seo from "../components/Seo.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Analytics from "../components/Analytics.astro";
+import Motion from "../components/Motion.astro";
 
 interface Props {
   title: string;
@@ -40,6 +41,7 @@ const { title, description, image, type, noindex, canonicalPath, schema } = Astr
       <slot />
     </main>
     <SiteFooter />
+    <Motion />
     <Analytics />
   </body>
 </html>

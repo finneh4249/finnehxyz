@@ -43,6 +43,7 @@ const schema = [
   </div>
 
   <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <p class="eyebrow mb-4">Decision records</p>
     <h1 class="text-h1 text-text">Architecture</h1>
     <p class="mt-4 max-w-[62ch] text-body-lg text-muted">
       Decision records from this site and the systems behind it. Each record states the context,
@@ -55,11 +56,11 @@ const schema = [
           <article class="py-6">
             <a href={`/architecture/${record.id}/`} class="group block">
               <div class="flex flex-wrap items-center gap-3">
-                <time datetime={record.data.date.toISOString()} class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+                <time datetime={record.data.date.toISOString()} class="font-mono text-[0.64rem] tracking-[0.04em] text-subtle">
                   {isoDate(record.data.date)}
                 </time>
                 <span class:list={[
-                  "font-mono text-[0.68rem] uppercase tracking-[0.12em]",
+                  "font-mono text-[0.64rem] tracking-[0.04em]",
                   record.data.status === "ACCEPTED" ? "text-terminal" : "text-warn",
                 ]}>
                   {record.data.status}

@@ -1,61 +1,84 @@
 ---
 title: "Zetto"
-summary: "Voice-first Japanese practice built on a persistent WebSocket to Gemini 2.5 Flash, with per-word mastery tracking."
+summary: "Voice-first Japanese practice built on an Expo client, a persistent Gemini Live WebSocket and a latency-driven coaching loop."
 role: "Design, implementation"
 timeline: "2025, ongoing"
 status: "development"
-stack: ["Next.js", "TypeScript", "Gemini 2.5 Flash", "Cloudflare KV"]
+stack: ["Expo", "React Native", "TypeScript", "Gemini Live", "WebSockets", "Supabase"]
 repo: "https://github.com/Axion-AU/zetto"
 order: 5
 year: 2025
 discipline: "AI"
 evidence:
-  - "Public repository"
-  - "Working application in active development"
+  - "Public repository at Axion-AU/zetto, commit 9ba38e7"
+  - "Expo/React Native client, Supabase auth and Gemini Live WebSocket in source"
+  - "Web audio capture/playback and latency display implemented"
+  - "README and specification describe the target mastery system"
 ---
+
+import ZettoImplementedVsSpecified from "../../components/case/ZettoImplementedVsSpecified.astro";
+import ZettoVoiceLoop from "../../components/case/ZettoVoiceLoop.astro";
 
 ## Problem
 
-Most language apps test recognition. A multiple-choice quiz can tell you that a learner recognises a word without telling you whether they can produce it in a conversation. Zetto is built around speaking: one sentence at a time, with the model responding in a persistent audio stream.
+Most language apps test recognition. A multiple-choice quiz can tell you that a learner recognises a word without telling you whether they can produce it in a conversation. Zetto is built around speaking: one sentence at a time, with the model responding over a persistent audio stream.
 
-The learning loop runs three tracks in parallel: fill-in-the-blank exercises, semantic prompts and open roleplay. Per-word mastery is stored against the learner, and the difficulty mix is recalibrated weekly.
+The design targets a learning loop with three production tiers: fill-in-the-blank exercises, semantic prompts and open roleplay. Per-word struggle data is meant to feed the next session, and a weekly audit is meant to recalibrate the difficulty mix. The current repository implements the client and the live voice path; the full mastery system is still being wired.
 
 ## Constraints
 
-Conversational rhythm breaks if every turn waits for a request and response. Audio has to stream over a persistent connection. The latency measurement has to run client-side, or the measurement itself adds the delay it is trying to detect. The UI has to track which kanji have already shown reading aids without re-rendering the conversation.
+Conversational rhythm breaks if every turn waits for a request and response. Audio has to stream over a persistent connection. The latency measurement has to run client-side, or the measurement itself adds the delay it is trying to detect. The client has to work across iOS, Android and web, where audio capture and playback have different platform constraints. The interface has to show one active sentence without turning the session into a wall of text.
 
 ## My contribution
 
-I designed and built Zetto. The repository is public. The application is in active development as a personal study tool, not a launched commercial product.
+I designed and built Zetto. The repository is public. It is a personal study tool in active development, not a launched commercial product.
+
+<ZettoImplementedVsSpecified />
 
 ## Architecture and decisions
 
-### Stream audio over a WebSocket
+### A cross-platform client instead of a web app
 
-Zetto uses Gemini 2.5 Flash over a persistent WebSocket rather than a REST request per turn. REST adds a round trip that is visible in conversation. The trade is more connection state and a harder recovery path when the socket drops.
+Zetto is an Expo and React Native application using Expo Router and NativeWind, with web as one target. Supabase provides authentication and session storage. The web build captures and plays audio through the browser AudioContext; native audio capture is platform-specific and is not fully wired in the current source.
+
+The alternative was a Next.js web app, which the earlier specification described. The repository has moved to Expo so the same client can run on iOS, Android and web. The case study follows the code, not the older spec.
+
+### Stream audio over a Gemini Live WebSocket
+
+The client opens a persistent WebSocket to the Gemini Live endpoint and sends PCM audio chunks. Text and audio chunks arrive on the same socket. Audio playback is queued so chunks do not overlap.
+
+The source currently names `gemini-2.0-flash-exp`. The README and specification target Gemini 2.5 Flash native audio. The architecture is the same; the model identifier is not. This page does not claim 2.5 Flash is running.
+
+<ZettoVoiceLoop />
 
 ### Measure response latency in the client
 
-How quickly a learner answers is part of the difficulty signal. The timer runs in an AudioWorklet so it does not add a network round trip to the number it is measuring. Fast replies escalate complexity; slow replies trigger a hint without stopping the conversation.
+`useSession` records a timestamp when the learner starts speaking and compares it with the time they stop. The gap is shown as a latency value and coloured fast, acceptable or slow. Fast responses are meant to escalate complexity; slow responses are meant to trigger a hint without breaking the conversation.
 
-### Store mastery per word, not per lesson
+The earlier design mentioned an AudioWorklet. The current code uses `Date.now()` around the recording lifecycle. Both keep the measurement client-side; only one is implemented.
 
-Cloudflare KV holds per-word mastery scores. The UI logs a struggle when a learner taps a word, and furigana hides after the second appearance of a kanji in a session. The goal is active recall rather than passive recognition.
+### The mastery system is designed, not fully wired
+
+The README and specification describe per-word mastery, a struggle count, furigana decay, just-in-time translation and a Cloudflare KV or Supabase skill map. The current source has the transcript word model and a weekly audit screen, but the session hook populates words without furigana or per-word handlers. Persistence is currently Supabase authentication, not a completed skill map.
+
+This distinction matters. The product thesis is strong; the learning loop is still a work in progress.
 
 ### Calibrate weekly
 
-A short weekly session adjusts the N4/N5 difficulty ratio from the previous week's performance. The learner sees the change; the system does not silently move the goalposts.
+A weekly audit screen asks the learner to rate the effort of the previous week. The design uses that rating to adjust the ratio of new and familiar concepts. The screen exists; the full calibration algorithm and its persistence are not yet complete.
 
 ## Implementation
 
-Next.js 15 and TypeScript provide the app. Gemini 2.5 Flash handles the conversation. Cloudflare KV stores mastery. TanStack Query manages server state. Supabase provides persistence. The interface shows one sentence at a time and keeps the audio path separate from the render path.
+Expo and React Native provide the app shell. Expo Router handles navigation and NativeWind styles the interface. Supabase handles authentication. `useGeminiRealtime` owns the WebSocket, audio capture and playback queue. `useSession` owns the session state, transcript and latency display.
+
+The web audio path uses `getUserMedia`, an AudioContext at 16kHz for capture and a 24kHz playback context. The native path still needs platform-specific audio work.
 
 ## Verification and limits
 
-The repository is public and the app runs. The architecture demonstrates sub-second conversational audio in a web app without native infrastructure.
+The repository is public and the source contains the Expo client, the Gemini Live WebSocket path, web audio capture and playback, the latency display and the weekly audit screen. A local run was not performed during this audit because no live Gemini API key was configured.
 
-Not proven on this page: a measured latency benchmark, a measured cost comparison with Gemini Live, or learning outcomes. The cost architecture was an estimate, not a published benchmark. Zetto is a personal tool in development, not evidence of commercial traction.
+Not proven here: measured latency, a measured cost comparison with Gemini Live, native audio capture, per-word mastery persistence or learning outcomes. Zetto is a personal tool in development, not evidence of commercial traction.
 
 ## Lessons
 
-Latency is an architecture decision, not a prompt setting. If the measurement runs through the same round trip as the conversation, you are measuring the wrong thing.
+Latency is an architecture decision, not a prompt setting. If the measurement runs through the same round trip as the conversation, you are measuring the wrong thing. The second lesson is to keep the implemented path and the designed path visibly separate; otherwise a strong specification reads like shipped software.

@@ -4,9 +4,11 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CaseSummary from "../../components/CaseSummary.astro";
-import Button from "../../components/Button.astro";
 import Prose from "../../components/Prose.astro";
 import Icon from "../../components/Icon.astro";
+import WorkArt from "../../components/WorkArt.astro";
+import SignalArchitectureMap from "../../components/case/SignalArchitectureMap.astro";
+import CallToAction from "../../components/CallToAction.astro";
 
 export async function getStaticPaths() {
   const entries = await getCollection("work");
@@ -29,6 +31,7 @@ const serviceByDiscipline: Record<string, { href: string; label: string }> = {
 
 const relatedService = serviceByDiscipline[data.discipline];
 const contactHref = `/contact/?type=project&source=work/${entry.id}`;
+const isSignal = entry.id === "signal";
 
 const schema = [
   {
@@ -69,41 +72,65 @@ const schema = [
     />
   </div>
 
-  <header class="mx-auto max-w-content px-5 pb-8 pt-8 md:px-8 md:pb-10">
-    <p class="font-mono text-label uppercase tracking-[0.14em] text-accent">
-      {data.discipline} <span class="text-line">/</span> {data.year}
-    </p>
-    <h1 class="mt-4 max-w-[20ch] text-h1 text-text">{data.title}</h1>
-    <p class="mt-4 max-w-[62ch] text-body-lg text-muted">{data.summary}</p>
+  <header class="mx-auto max-w-content px-5 pb-8 pt-8 md:px-8 md:pb-10 md:pt-10">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="font-mono text-[0.66rem] tracking-[0.05em] text-accent">
+          {data.discipline} <span class="text-line">/</span> {data.year}
+        </p>
+        <h1 class="mt-4 max-w-[20ch] text-h1 text-text">{data.title}</h1>
+        <p class="mt-4 max-w-[60ch] text-body-lg text-muted">{data.summary}</p>
+      </div>
+      <div class="lg:col-span-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 font-mono text-[0.64rem] tracking-[0.03em] text-subtle lg:justify-end">
+          <span>{data.role}</span>
+          <span class="text-line" aria-hidden="true">/</span>
+          <span>{data.timeline}</span>
+        </div>
+      </div>
+    </div>
+
     {
       data.outcome && (
-        <div class="mt-7 max-w-[64ch] border-l-2 border-accent pl-4">
-          <p class="text-h3 text-text">{data.outcome}</p>
-          {data.outcomeDetail && <p class="mt-2 text-body text-muted">{data.outcomeDetail}</p>}
+        <div class="mt-8 border-t border-line pt-5">
+          <p class="eyebrow mb-3">Outcome</p>
+          <p class="max-w-[54ch] text-h3 text-text">{data.outcome}</p>
+          {data.outcomeDetail && <p class="mt-2 max-w-[62ch] text-body text-muted">{data.outcomeDetail}</p>}
         </div>
       )
     }
   </header>
 
-  {
-    data.cover && (
-      <div class="mx-auto max-w-content px-5 md:px-8">
-        <div class="overflow-hidden rounded-card border border-line bg-surface">
+  <div class="mx-auto max-w-content px-5 md:px-8">
+    {
+      data.cover ? (
+        <figure class="overflow-hidden rounded-card border border-line bg-surface">
           <Image
             src={data.cover}
             alt={data.coverAlt ?? ""}
             widths={[800, 1200, 1600]}
             sizes="(min-width: 1280px) 1200px, 100vw"
             format="webp"
-            quality={84}
+            quality={86}
             loading="eager"
             fetchpriority="high"
             class="aspect-[16/9] w-full object-cover object-top"
           />
+          {data.coverAlt && <figcaption class="border-t border-line px-4 py-3 text-small text-muted">{data.coverAlt}</figcaption>}
+        </figure>
+      ) : isSignal ? (
+        <div>
+          <SignalArchitectureMap />
         </div>
-      </div>
-    )
-  }
+      ) : (
+        <div class="reveal overflow-hidden rounded-card border border-line">
+          <div class="aspect-[21/9]">
+            <WorkArt work={entry} large />
+          </div>
+        </div>
+      )
+    }
+  </div>
 
   <div class="mx-auto max-w-content px-5 py-12 md:px-8 md:py-16">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-16">
@@ -111,7 +138,7 @@ const schema = [
         <Content />
       </Prose>
 
-      <aside class="lg:sticky lg:top-24">
+      <aside class="lg:sticky lg:top-24" aria-label="Case details">
         <CaseSummary
           role={data.role}
           timeline={data.timeline}
@@ -125,10 +152,11 @@ const schema = [
 
         {
           relatedService && (
-            <div class="mt-4 rounded-card border border-line bg-surface p-5">
-              <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Related service</p>
-              <a href={relatedService.href} class="mt-2 inline-flex text-small font-medium text-accent hover:text-accent-hover">
+            <div class="mt-5 border-t border-line pt-4">
+              <p class="font-mono text-[0.58rem] tracking-[0.04em] text-subtle">Related service</p>
+              <a href={relatedService.href} class="mt-2 inline-flex text-small text-text transition-colors hover:text-accent-hover">
                 {relatedService.label}
+                <Icon name="arrow-right" class="ml-1.5 mt-0.5 size-3.5 text-subtle" />
               </a>
             </div>
           )
@@ -136,12 +164,12 @@ const schema = [
 
         {
           data.evidence.length > 0 && (
-            <div class="mt-4 rounded-card border border-line bg-surface p-5">
-              <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Evidence</p>
-              <ul class="mt-2 space-y-1.5">
+            <div class="mt-5 border-t border-line pt-4">
+              <p class="font-mono text-[0.58rem] tracking-[0.04em] text-subtle">Evidence</p>
+              <ul class="mt-3 space-y-2">
                 {data.evidence.map((item) => (
-                  <li class="flex gap-2 text-small text-muted">
-                    <span class="mt-2 size-1 shrink-0 rounded-full bg-terminal" aria-hidden="true"></span>
+                  <li class="flex gap-2.5 text-small leading-relaxed text-muted">
+                    <span class="mt-[0.5rem] size-1 shrink-0 rotate-45 bg-accent/80" aria-hidden="true"></span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -153,21 +181,14 @@ const schema = [
     </div>
   </div>
 
-  <section class="border-t border-line bg-surface">
-    <div class="mx-auto flex max-w-content flex-col gap-6 px-5 py-14 md:flex-row md:items-center md:justify-between md:px-8">
-      <div>
-        <h2 class="text-h3 text-text">Discuss a similar project</h2>
-        <p class="mt-1.5 max-w-[52ch] text-small text-muted">
-          If this is close to your problem, send a short brief. I will tell you whether it is a fit.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <Button href={contactHref} analytics="Discuss a similar project" analyticsLocation={`work-bottom:${entry.id}`}>
-          Discuss a similar project
-          <Icon name="arrow-right" class="size-4" />
-        </Button>
-        <Button href="/services/" variant="secondary">See how I work</Button>
-      </div>
-    </div>
-  </section>
+  <CallToAction
+    eyebrow="Next"
+    title="Discuss a similar project"
+    body="If this is close to your problem, send a short brief. I will tell you whether it is a fit."
+    primaryHref={contactHref}
+    primaryLabel="Discuss a similar project"
+    secondaryHref="/services/"
+    secondaryLabel="See how I work"
+    location={`work-bottom:${entry.id}`}
+  />
 </BaseLayout>

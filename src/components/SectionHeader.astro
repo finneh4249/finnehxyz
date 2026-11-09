@@ -7,28 +7,36 @@ interface Props {
   href?: string;
   linkLabel?: string;
   id?: string;
+  align?: "start" | "center";
 }
 
-const { eyebrow, title, href, linkLabel, id } = Astro.props;
+const { eyebrow, title, href, linkLabel, id, align = "start" } = Astro.props;
 ---
 
-<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+<div
+  class:list={[
+    "flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between",
+    align === "center" && "sm:flex-col sm:items-center sm:text-center",
+  ]}
+>
   <div>
-    {eyebrow && (
-      <p class="mb-2 font-mono text-label uppercase tracking-[0.14em] text-muted">{eyebrow}</p>
-    )}
+    {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
     <h2 id={id} class="text-h2 text-text">{title}</h2>
   </div>
-  {href && linkLabel && (
-    <a
-      href={href}
-      class="inline-flex min-h-11 items-center gap-2 text-small font-medium text-accent hover:text-accent-hover"
-      data-analytics="cta_click"
-      data-analytics-label={linkLabel}
-      data-analytics-location="section-header"
-    >
-      {linkLabel}
-      <Icon name="arrow-right" class="size-4" />
-    </a>
-  )}
+  {
+    href && linkLabel && (
+      <a
+        href={href}
+        class="group inline-flex min-h-11 items-center gap-2 self-start text-small text-muted transition-colors duration-[var(--duration-fast)] hover:text-text sm:self-auto"
+        data-analytics="cta_click"
+        data-analytics-label={linkLabel}
+        data-analytics-location="section-header"
+      >
+        {linkLabel}
+        <span class="grid size-7 place-items-center rounded-full border border-line transition-[border-color,background-color] duration-[var(--duration-base)] group-hover:border-accent/60 group-hover:bg-accent/10" aria-hidden="true">
+          <Icon name="arrow-right" class="size-3.5 text-accent" />
+        </span>
+      </a>
+    )
+  }
 </div>

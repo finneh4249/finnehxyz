@@ -38,25 +38,39 @@ const steps = [
 ];
 ---
 
-<div class="not-prose my-8 overflow-hidden rounded-card border border-line bg-surface">
-  <div class="border-b border-line px-5 py-4">
-    <p class="font-mono text-label uppercase tracking-[0.12em] text-subtle">Publication sequence</p>
+<figure class="not-prose my-8 border-y border-line">
+  <div class="border-b border-line py-3">
+    <p class="font-mono text-label tracking-[0.05em] text-subtle">Publication sequence</p>
     <p class="mt-1 text-small text-muted">The queue is an envelope, not the source of truth. Failure stays visible.</p>
   </div>
-  <ol class="divide-y divide-line">
+
+  <ol class="relative py-2">
+    <span class="absolute bottom-6 left-[0.2rem] top-6 hidden w-px bg-line sm:block" aria-hidden="true"></span>
     {
       steps.map((step, index) => (
-        <li class="grid gap-2 px-5 py-4 sm:grid-cols-[2.25rem_11rem_1fr] sm:items-baseline sm:gap-4">
-          <span class="font-mono text-[0.7rem] text-accent">0{index + 1}</span>
-          <span class="font-mono text-[0.65rem] uppercase leading-snug tracking-[0.08em] text-subtle">
-            {step.from} <span class="text-subtle">→</span> {step.to}
+        <li class="relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3 py-3 sm:grid-cols-[1.25rem_11rem_minmax(0,1fr)] sm:gap-4">
+          <span
+            class:list={[
+              "relative z-10 mt-1.5 size-2 rounded-full border",
+              index === 5 ? "border-accent bg-accent" : "border-line bg-bg",
+            ]}
+            aria-hidden="true"
+          ></span>
+          <span class="hidden pt-0.5 font-mono text-[0.62rem] tracking-[0.03em] text-subtle sm:block">
+            {step.from} <span class="text-line">→</span> {step.to}
           </span>
-          <span class="max-w-[58ch] text-small text-muted">{step.text}</span>
+          <div>
+            <p class="font-mono text-[0.58rem] tracking-[0.03em] text-subtle sm:hidden">
+              {String(index + 1).padStart(2, "0")} / {step.from} → {step.to}
+            </p>
+            <p class="mt-1 max-w-[62ch] text-small text-muted sm:mt-0">{step.text}</p>
+          </div>
         </li>
       ))
     }
   </ol>
-  <p class="border-t border-line px-5 py-3 text-small text-subtle">
-    An ambiguous platform result becomes a hold. A lost response is not proof of failure, and a retry is not proof of success.
-  </p>
-</div>
+
+  <figcaption class="border-t border-line py-3 text-small text-muted">
+    Approval writes a publication intent and an outbox row in one transaction. A dispatcher claims due rows and enqueues a stable job. The worker records a receipt or a hold. An ambiguous platform result becomes a hold; a lost response is not proof of failure, and a retry is not proof of success.
+  </figcaption>
+</figure>

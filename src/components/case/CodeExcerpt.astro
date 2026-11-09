@@ -1,0 +1,42 @@
+---
+interface Line {
+  text: string;
+  tone?: "default" | "muted" | "accent" | "terminal";
+  mark?: boolean;
+}
+
+interface Props {
+  title: string;
+  language?: string;
+  lines: Line[];
+  caption?: string;
+}
+
+const { title, language = "text", lines, caption } = Astro.props;
+
+const toneClass = {
+  default: "text-text",
+  muted: "text-muted",
+  accent: "text-accent",
+  terminal: "text-terminal",
+};
+
+const escape = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const rendered = lines
+  .map(
+    (line) =>
+      `<span class="flex gap-3${line.mark ? " bg-accent/[0.06]" : ""}"><span class="select-none text-line">│</span><span class="${toneClass[line.tone ?? "default"]}">${escape(line.text)}</span></span>`,
+  )
+  .join("");
+---
+
+<figure class="not-prose my-8 overflow-hidden rounded-card border border-line bg-surface">
+  <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+    <p class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">{title}</p>
+    <span class="font-mono text-[0.58rem] tracking-[0.05em] text-subtle">{language}</span>
+  </div>
+  <pre class="overflow-x-auto px-4 py-4 font-mono text-code leading-[1.85]"><code set:html={rendered}></code></pre>
+  {caption && <figcaption class="border-t border-line px-4 py-3 text-small text-muted">{caption}</figcaption>}
+</figure>
