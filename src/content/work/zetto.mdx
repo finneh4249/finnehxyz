@@ -6,7 +6,7 @@ timeline: "2025, ongoing"
 status: "development"
 stack: ["Expo", "React Native", "TypeScript", "Gemini Live", "WebSockets", "Supabase"]
 repo: "https://github.com/Axion-AU/zetto"
-order: 5
+order: 6
 year: 2025
 discipline: "AI"
 evidence:
@@ -16,8 +16,9 @@ evidence:
   - "README and specification describe the target mastery system"
 ---
 
-import ZettoImplementedVsSpecified from "../../components/case/ZettoImplementedVsSpecified.astro";
-import ZettoVoiceLoop from "../../components/case/ZettoVoiceLoop.astro";
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
 
 ## Problem
 
@@ -33,7 +34,40 @@ Conversational rhythm breaks if every turn waits for a request and response. Aud
 
 I designed and built Zetto. The repository is public. It is a personal study tool in active development, not a launched commercial product.
 
-<ZettoImplementedVsSpecified />
+<CaseFigure
+  eyebrow="Implementation status"
+  title="What is wired, what is designed"
+  description="The README and specification describe the target. The source is the source of truth for what exists."
+  caption="The current Zetto repository is an Expo client with Supabase auth, a Gemini Live WebSocket, web audio capture and playback, a latency display and a weekly audit screen. Per-word mastery, struggle-count persistence, furigana decay, full JIT translation and the skill-map persistence are specified in the README but not fully implemented in the inspected source."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Implemented now",
+        title: "The working client",
+        accent: true,
+        items: [
+          "Expo and Expo Router app for iOS, Android and web.",
+          "Supabase authentication and session storage.",
+          "Gemini Live WebSocket connection (code currently names gemini-2.0-flash-exp).",
+          "Web audio capture and playback through AudioContext.",
+          "Latency display, single-sentence transcript and weekly audit screen.",
+        ],
+      },
+      {
+        label: "Designed / partial",
+        title: "The learning system",
+        items: [
+          "Per-word mastery and struggle-count persistence.",
+          "Furigana decay and just-in-time translation across every word.",
+          "Cloudflare KV or Supabase skill map.",
+          "Full weekly calibration algorithm.",
+          "Native audio capture beyond the web path.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Architecture and decisions
 
@@ -49,7 +83,49 @@ The client opens a persistent WebSocket to the Gemini Live endpoint and sends PC
 
 The source currently names `gemini-2.0-flash-exp`. The README and specification target Gemini 2.5 Flash native audio. The architecture is the same; the model identifier is not. This page does not claim 2.5 Flash is running.
 
-<ZettoVoiceLoop />
+<CaseFigure
+  eyebrow="Voice loop"
+  title="From microphone to coaching signal"
+  description="The current implementation is an Expo client talking to Gemini Live over a WebSocket."
+  caption="The implemented loop is an Expo client, a Gemini Live WebSocket, web audio capture and playback, a single-sentence transcript and a latency display. The README describes per-word mastery, furigana decay, JIT translation and a Cloudflare KV or Supabase skill map; those are designed next steps, not all wired in the current source."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Learner",
+        to: "Expo client",
+        text: "Tap the microphone. The web build captures audio with the Web Audio API; native capture is platform-specific.",
+      },
+      {
+        from: "Expo client",
+        to: "Gemini Live",
+        text: "PCM audio chunks are sent over a persistent WebSocket to the Gemini Live endpoint.",
+      },
+      {
+        from: "Gemini Live",
+        to: "Client",
+        text: "Text and audio chunks arrive on the same socket. Audio is queued for playback.",
+      },
+      {
+        from: "Client",
+        to: "Learner",
+        text: "The transcript renders one active sentence. Word-level translation and struggle tracking are designed but not fully wired.",
+      },
+      {
+        from: "Session",
+        to: "Latency display",
+        text: "The client measures the gap between prompt and response with Date.now() and colours the result.",
+        tone: "accent",
+      },
+      {
+        from: "Session",
+        to: "Weekly audit",
+        text: "A coaching screen asks for an effort rating. Persistence into a full calibration model is still partial.",
+        tone: "warn",
+      },
+    ]}
+  />
+</CaseFigure>
 
 ### Measure response latency in the client
 

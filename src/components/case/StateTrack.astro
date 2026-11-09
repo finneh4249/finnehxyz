@@ -1,5 +1,5 @@
 ---
-interface Stage {
+export interface Stage {
   label: string;
   description: string;
   detail?: string;
@@ -11,6 +11,12 @@ interface Props {
 }
 
 const { stages } = Astro.props;
+
+if (!stages || !Array.isArray(stages) || stages.length === 0) {
+  throw new Error(
+    `[StateTrack] 'stages' prop is required and must be a non-empty array of Stage objects.`
+  );
+}
 
 const gridClass =
   stages.length === 3

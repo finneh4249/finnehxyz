@@ -1,5 +1,5 @@
 ---
-interface Layer {
+export interface Layer {
   label: string;
   title: string;
   items: string[];
@@ -12,6 +12,12 @@ interface Props {
 }
 
 const { layers } = Astro.props;
+
+if (!layers || !Array.isArray(layers) || layers.length === 0) {
+  throw new Error(
+    `[LayerStack] 'layers' prop is required and must be a non-empty array of Layer objects.`
+  );
+}
 
 const borderClass = {
   default: "border-line",

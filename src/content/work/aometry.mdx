@@ -6,7 +6,7 @@ timeline: "2021 to 2024"
 status: "open-source"
 stack: ["TypeScript", "Node.js", "discord.js", "Docker"]
 repo: "https://github.com/Aometry/Aometry"
-order: 8
+order: 9
 year: 2024
 discipline: "Systems"
 evidence:
@@ -16,8 +16,9 @@ evidence:
   - "Source-inspected manifest, install and runtime reload paths"
 ---
 
-import AometryModulePipeline from "../../components/case/AometryModulePipeline.astro";
-import AometryBoundary from "../../components/case/AometryBoundary.astro";
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
 
 ## Problem
 
@@ -33,7 +34,49 @@ The platform has no compile-time knowledge of its modules. Reload has to work wi
 
 I created and maintained Aometry. The TypeScript rebuild was partly a learning exercise, and the project is presented that way rather than as a large engineering team. The repository is public and the contribution history is inspectable.
 
-<AometryModulePipeline />
+<CaseFigure
+  eyebrow="Module pipeline"
+  title="The manifest is the contract"
+  description="The core has no compile-time knowledge of installed modules."
+  caption="Aometry installs modules from git repositories with an info.json manifest, copies them into installed_modules and persists the installed list. A six-hour heartbeat checks for updates and skips local changes. Runtime reload re-runs the event and command loaders; the current implementation is not a per-module sandbox. The dashboard talks to a secured JSON API with an API key."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Module author",
+        to: "Git repository",
+        text: "A module repository contains an info.json manifest and one or more module directories.",
+      },
+      {
+        from: "Bot admin",
+        to: "Repository manager",
+        text: "Install from /repo install <url> or the dashboard API. The repository is cloned into a temporary directory.",
+      },
+      {
+        from: "Repository manager",
+        to: "installed_modules",
+        text: "The manifest is read, modules are copied and installedModules.json is persisted. Required environment variables and optional Docker services can be applied.",
+      },
+      {
+        from: "Heartbeat",
+        to: "Remote repository",
+        text: "Every six hours, installed modules are compared against their source manifest. Local changes are skipped rather than overwritten.",
+      },
+      {
+        from: "Runtime manager",
+        to: "Event and command loaders",
+        text: "The reload path re-runs the loaders. It does not create a per-module sandbox or guarantee isolation.",
+        tone: "warn",
+      },
+      {
+        from: "Dashboard",
+        to: "JSON API",
+        text: "A separate dashboard uses X-API-KEY and a CORS allowlist. The bot token never reaches the browser.",
+        tone: "terminal",
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Architecture and decisions
 
@@ -53,7 +96,44 @@ This is a deliberate engineering limitation, not a hidden one. A stronger per-mo
 
 The management dashboard uses a token architecture rather than sharing the bot token with a browser. The dashboard talks to an Express JSON API with `X-API-KEY`, and CORS is limited to an allowlist. This is a small security boundary that prevents a dashboard compromise from becoming a bot takeover.
 
-<AometryBoundary />
+<CaseFigure
+  eyebrow="Extension boundary"
+  title="Core, modules and dashboard"
+  caption="Aometry separates the platform, installable modules and the remote dashboard. Modules are standalone git repositories with a manifest. The dashboard uses a secured JSON API rather than the bot token. The current runtime reload re-scans handlers; it is not a per-module isolation boundary."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Core",
+        title: "Platform",
+        items: [
+          "Manifest contract and repository manager.",
+          "Event and command loaders.",
+          "Configuration, installed-module persistence and runtime reload.",
+        ],
+      },
+      {
+        label: "Modules",
+        title: "Standalone repositories",
+        accent: true,
+        items: [
+          "Commands and event handlers in their own git repository.",
+          "Required environment variables declared in the manifest.",
+          "Optional Docker service declared by the module.",
+        ],
+      },
+      {
+        label: "Dashboard",
+        title: "Separate client",
+        items: [
+          "Install, uninstall and configure modules.",
+          "Settings and status through the JSON API.",
+          "X-API-KEY authentication and a CORS allowlist.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ### Accept the maintenance cost of a platform
 

@@ -1,5 +1,5 @@
 ---
-interface Metric {
+export interface Metric {
   value: string;
   label: string;
   scope: string;
@@ -12,6 +12,12 @@ interface Props {
 }
 
 const { title = "Evidence", items } = Astro.props;
+
+if (!items || !Array.isArray(items) || items.length === 0) {
+  throw new Error(
+    `[MetricsLedger] 'items' prop is required and must be a non-empty array of Metric objects.`
+  );
+}
 
 const toneClass = {
   default: "text-text",

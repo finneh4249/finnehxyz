@@ -17,6 +17,14 @@ const {
   class: className,
 } = Astro.props;
 
+if (!title || typeof title !== "string" || !title.trim()) {
+  throw new Error(`[CaseFigure] 'title' prop is required and must be a non-empty string.`);
+}
+
+if (!caption || typeof caption !== "string" || !caption.trim()) {
+  throw new Error(`[CaseFigure] 'caption' prop is required and must be a non-empty string for accessibility.`);
+}
+
 const baseId =
   id ??
   title

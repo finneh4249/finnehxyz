@@ -5,7 +5,7 @@ role: "Architecture, implementation, operations"
 timeline: "2024, maintained"
 status: "maintained"
 stack: ["Python", "Rust", "SQLite", "Selenium", "Django", "Wagtail"]
-order: 6
+order: 7
 year: 2024
 discipline: "Integrations"
 evidence:
@@ -14,8 +14,9 @@ evidence:
   - "Architecture described without personal information"
 ---
 
-import PolicrmVerificationFlow from "../../components/case/PolicrmVerificationFlow.astro";
-import PolicrmSecurityModel from "../../components/case/PolicrmSecurityModel.astro";
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
 
 ## Problem
 
@@ -23,7 +24,44 @@ A political campaign needed to verify a large membership list against the Austra
 
 PoliCRM started as an emergency script and became a local-first member management system. It provides two verification paths: Electoral Roll Access file matching for instant local checks, and a Selenium fallback against the AEC's public check page.
 
-<PolicrmVerificationFlow />
+<CaseFigure
+  eyebrow="Verification flow"
+  title="Local first, web check second"
+  description="The campaign office workflow, not a generic identity API."
+  caption="The documented architecture loads an Electoral Roll Access file and matches locally first. A Selenium check against the public AEC page is a fallback for unresolved records. Results are stored in an encrypted local database. The source and member data are private; this diagram reflects the documented architecture, not a public repository inspection."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Campaign list",
+        to: "Normalise",
+        text: "Names and addresses are cleaned into a comparable shape before any matching.",
+      },
+      {
+        from: "Normalised record",
+        to: "Local ERA match",
+        text: "The primary path loads an Electoral Roll Access file and matches locally. No member data is sent to a third party.",
+        tone: "terminal",
+      },
+      {
+        from: "Unresolved record",
+        to: "Selenium fallback",
+        text: "The public AEC check page is driven by Selenium when local matching cannot resolve a record. Anti-bot measures, VPN blocks and CAPTCHAs are handled as fallback conditions.",
+        tone: "warn",
+      },
+      {
+        from: "Result",
+        to: "Encrypted store",
+        text: "Sensitive fields are encrypted with AES-256-GCM. Soft deletes preserve an audit trail without retaining a live record.",
+      },
+      {
+        from: "Staff",
+        to: "Two interfaces",
+        text: "A terminal interface handles bulk runs; a Django and Wagtail web CRM handles day-to-day campaign work.",
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Constraints
 
@@ -47,7 +85,45 @@ The rejected alternative was to make the web check the default. It is slower, ra
 
 Sensitive fields are encrypted with AES-256-GCM. Email lookup uses a SHA-256 blind index, so the system can find a record without storing a cleartext searchable value. The encryption model is part of the schema, not a middleware afterthought.
 
-<PolicrmSecurityModel />
+<CaseFigure
+  eyebrow="Security model"
+  title="Encrypt the field, keep the lookup"
+  description="Security is a data-model decision."
+  caption="PoliCRM encrypts sensitive fields with AES-256-GCM and uses a SHA-256 blind index for email lookup. The documented design keeps the data local and avoids a cleartext searchable index. Member data and the source are private; no record count or funding outcome is claimed."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "At rest",
+        title: "Encrypted records",
+        items: [
+          "Sensitive fields use AES-256-GCM.",
+          "The local store is SQLite, not a shared hosted database.",
+          "Soft deletes preserve an audit trail without keeping a live record.",
+        ],
+      },
+      {
+        label: "Query path",
+        title: "Blind index",
+        accent: true,
+        items: [
+          "Email lookup uses a SHA-256 blind index.",
+          "The system can find a record without storing a cleartext searchable value.",
+          "Encryption is part of the schema, not a middleware wrapper.",
+        ],
+      },
+      {
+        label: "Boundary",
+        title: "Private by default",
+        items: [
+          "No public repository or member dataset.",
+          "No published record count or funding outcome.",
+          "No member information in this case study.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ### Give operators two interfaces
 

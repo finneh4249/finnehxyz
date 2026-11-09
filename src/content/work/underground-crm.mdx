@@ -5,7 +5,7 @@ role: "Contributor and maintainer, not the original architect"
 timeline: "2026, ongoing"
 status: "maintained"
 stack: ["Python", "Django", "Wagtail", "PostgreSQL"]
-order: 7
+order: 8
 year: 2026
 discipline: "Product"
 evidence:
@@ -14,8 +14,8 @@ evidence:
   - "Public and private API boundary"
 ---
 
-import UndergroundBoundary from "../../components/case/UndergroundBoundary.astro";
-import UndergroundContribution from "../../components/case/UndergroundContribution.astro";
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
 
 ## Problem
 
@@ -23,7 +23,45 @@ Membership organisations need a CRM and a public website. Those two systems want
 
 Underground CRM is the shared CRM layer. Horizon is a theme and content system built on top of it, so a party site can use CRM models without turning member records into public content.
 
-<UndergroundBoundary />
+<CaseFigure
+  eyebrow="Organisational boundary"
+  title="A CRM library, a theme, and independent applications"
+  description="The theme consumes the CRM. It does not turn member records into public content."
+  caption="Underground CRM owns people, tags, memberships, authentication and admin. Horizon is a theme that adds page models, policy, branding, templates and a public contract. Signal and Engage keep their own state and authentication. The public content API does not expose a people endpoint; the Horizon compatibility test asserts a 404 for /content-api/v2/people/."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Underground CRM",
+        title: "Shared library",
+        items: [
+          "People, tags, memberships and authentication.",
+          "Django and Wagtail administration.",
+          "Upstream owner of CRM records and behaviour.",
+        ],
+      },
+      {
+        label: "Horizon theme",
+        title: "Presentation on top",
+        accent: true,
+        items: [
+          "Page models, policy, branding and templates.",
+          "Horizon Site settings and public content contract.",
+          "Adds presentation without forking the CRM.",
+        ],
+      },
+      {
+        label: "Independent applications",
+        title: "Separate state",
+        items: [
+          "Signal: Cloudflare Worker, D1 and KV.",
+          "Engage: Astro SSR, MongoDB and Better Auth.",
+          "No shared database with the CRM.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Constraints
 
@@ -33,7 +71,37 @@ Multiple organisations and deployments share the library. Themes must be replace
 
 I contribute to the CRM layer and the Horizon integration. I am not the original architect. The repositories are private, so this page describes the boundaries and the tests rather than republishing code.
 
-<UndergroundContribution />
+<CaseFigure
+  eyebrow="Contribution boundary"
+  title="Maintainer, not original architect"
+  description="The page states the contribution precisely."
+  caption="The Underground CRM case study describes a contributor and maintainer role. It does not claim original authorship of the CRM library, access to member data or completion of every operational integration. The source repositories are private and the CRM checkout is not present in this workspace; the boundary is verified through the Horizon integration tests and documentation."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "My contribution",
+        title: "Contributor and maintainer",
+        accent: true,
+        items: [
+          "Work on the CRM layer and the Horizon integration.",
+          "Compatibility tests for admin paths, person/tag models and the public boundary.",
+          "Maintenance of the boundary between private records and public content.",
+        ],
+      },
+      {
+        label: "Not claimed",
+        title: "Scope limits",
+        items: [
+          "Original architect of the CRM library.",
+          "Sole author of the upstream project.",
+          "Access to publication of member data.",
+          "Completion of every operational integration.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Architecture and decisions
 

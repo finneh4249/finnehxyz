@@ -1,9 +1,9 @@
 ---
-interface Step {
+export interface Step {
   from: string;
   to: string;
   text: string;
-  tone?: string;
+  tone?: "default" | "accent" | "warn" | "terminal";
 }
 
 interface Props {
@@ -11,6 +11,12 @@ interface Props {
 }
 
 const { steps } = Astro.props;
+
+if (!steps || !Array.isArray(steps) || steps.length === 0) {
+  throw new Error(
+    `[FlowDiagram] 'steps' prop is required and must be a non-empty array of Step objects.`
+  );
+}
 
 const toneClass: Record<string, string> = {
   default: "text-accent",

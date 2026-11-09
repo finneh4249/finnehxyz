@@ -1,5 +1,5 @@
 ---
-interface Column {
+export interface Column {
   label: string;
   title: string;
   items: string[];
@@ -12,6 +12,12 @@ interface Props {
 }
 
 const { columns } = Astro.props;
+
+if (!columns || !Array.isArray(columns) || columns.length === 0) {
+  throw new Error(
+    `[ComparisonGrid] 'columns' prop is required and must be a non-empty array of Column objects.`
+  );
+}
 
 const gridClass =
   columns.length === 3

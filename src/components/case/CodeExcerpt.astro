@@ -14,6 +14,10 @@ interface Props {
 
 const { title, language = "text", lines, caption } = Astro.props;
 
+if (!lines || !Array.isArray(lines) || lines.length === 0) {
+  throw new Error(`[CodeExcerpt] 'lines' prop is required and must be a non-empty array of Line objects.`);
+}
+
 const toneClass = {
   default: "text-text",
   muted: "text-muted",

@@ -20,9 +20,9 @@ evidence:
   - "Published methodology (v1.0.0, 788 suburbs, GTFS 2026-07-12)"
 ---
 
-import TransportPipeline from "../../components/case/TransportPipeline.astro";
-import TransportAccessModel from "../../components/case/TransportAccessModel.astro";
-import TransportPrivacyBoundary from "../../components/case/TransportPrivacyBoundary.astro";
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
 
 ## Problem
 
@@ -38,7 +38,44 @@ The full PTV GTFS corpus is large, inconsistent at the edges, and changes betwee
 
 I conceived, architected and built the system independently. It is deployed under Fusion Party branding as Transport Score. The public repository contains the scoring toolkit; the branded deployment and its content are separate.
 
-<TransportPipeline />
+<CaseFigure
+  eyebrow="Scoring pipeline"
+  title="From raw timetable to population-weighted scores"
+  description="Every level explains the level above it."
+  caption="The Rust pipeline ingests the PTV GTFS feed, scores every stop, scores 250m grid cells, and aggregates population-weighted suburb and route scores. The output is a static dataset. Address geocoding runs in the browser against Nominatim, so no address reaches the server."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "PTV GTFS feed",
+        to: "Stop scorer",
+        text: "Parses headways, span of service, weekend coverage and route connections across the timetable.",
+      },
+      {
+        from: "Stop records",
+        to: "Grid scorer",
+        text: "Scores each 250m grid cell from nearby stops within an 800m walk. Best service counts for 70%; diversity bonus for 30%.",
+      },
+      {
+        from: "Scored cells",
+        to: "Suburb aggregate",
+        text: "Population-weighted average across the suburb's real boundary. The published run covers 788 suburbs.",
+        tone: "accent",
+      },
+      {
+        from: "Precomputed data",
+        to: "Static frontend",
+        text: "Exports JSON files. The TypeScript UI renders suburb, address and route lookups without an API server.",
+        tone: "terminal",
+      },
+      {
+        from: "Address query",
+        to: "Nominatim in browser",
+        text: "Geocoding runs client-side. The server stores only an aggregate lookup count per suburb.",
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Architecture and decisions
 
@@ -54,7 +91,36 @@ Naive averaging treats every stop as equally representative of a suburb. A subur
 
 The alternative, raw population per suburb, is easier to explain and wrong in the places that matter most.
 
-<TransportAccessModel />
+<CaseFigure
+  eyebrow="Accessibility model"
+  title="Stop to cell to suburb"
+  description="Frequency and coverage are weighted 50/50 at the stop level."
+  caption="The published methodology divides a suburb into 250m grid cells and averages them by population. A suburb therefore scores well only when most residents can reach good service. Route scores use a separate weighting: frequency 45%, catchment population 25%, connectivity 20% and directness 10%."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Stop → address",
+        title: "What a rider can reach",
+        items: [
+          "Every stop is scored 0 to 100 on frequency and coverage.",
+          "An address looks at every scored stop within an 800m walk.",
+          "The address score is the best nearby service (70%) plus a diversity bonus (30%).",
+        ],
+      },
+      {
+        label: "Suburb → route",
+        title: "Why the average can lie",
+        accent: true,
+        items: [
+          "A suburb is divided into 250m grid cells and scored like an address.",
+          "Cells are averaged by real population, not land area, so a single edge stop cannot lift the suburb.",
+          "Route scores weight frequency 45%, catchment population 25%, connectivity 20% and directness 10%.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ### Keep geocoding in the browser
 
@@ -62,7 +128,35 @@ Address lookups use OpenStreetMap Nominatim from the browser. No address is sent
 
 This constrains the UX: there is no server-side geocoding fallback, and rate limits are visible to the user. It is the correct trade for a public tool asking people to type where they live.
 
-<TransportPrivacyBoundary />
+<CaseFigure
+  eyebrow="Privacy boundary"
+  title="Where the address goes"
+  caption="The address is geocoded in the browser and never stored by the server. The only server-side record is an aggregate lookup count per suburb. Privacy is enforced by the architecture, not by a policy promise."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Stays in the browser",
+        title: "The address",
+        accent: true,
+        items: [
+          "The address query and its geocoding.",
+          "The OpenStreetMap Nominatim lookup.",
+          "The score shown for that location.",
+        ],
+      },
+      {
+        label: "Reaches the server",
+        title: "The aggregate",
+        items: [
+          "A lookup count per suburb.",
+          "No address, cookie, account or advertising pixel.",
+          "No per-person lookup history.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ### Publish the methodology, not just the number
 

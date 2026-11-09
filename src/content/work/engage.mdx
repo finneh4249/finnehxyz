@@ -9,7 +9,7 @@ cover: "../../assets/images/work/engage.png"
 coverAlt: "The Engage homepage, headed 'Help shape what Fusion does next.'"
 live: "https://engage.fusionparty.org.au"
 featured: true
-order: 3
+order: 4
 year: 2026
 discipline: "Product"
 evidence:
@@ -19,9 +19,10 @@ evidence:
   - "Governance API, ballot binding, revision and branch-participation documentation"
 ---
 
-import EngageJourney from "../../components/case/EngageJourney.astro";
-import EngageBallotIntegrity from "../../components/case/EngageBallotIntegrity.astro";
-import EngageAuthority from "../../components/case/EngageAuthority.astro";
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import StateTrack from "../../components/case/StateTrack.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
 
 ## Problem
 
@@ -29,7 +30,38 @@ A political party needs a member platform where an idea can become policy withou
 
 Engage is that platform. It is a live application with public proposal pages, member authentication, branch participation, ballots, amendments, policy publication and an administrative workspace.
 
-<EngageJourney />
+<CaseFigure
+  eyebrow="Participation journey"
+  title="From idea to adopted policy"
+  description="The four stages are explicit data states, not labels on a generic page."
+  caption="Engage models propose, deliberate, decide and implement as separate stages. Moving a proposal changes who can act, which records are locked and what the public can see. Voting requires active membership in the exact branch the ballot is scoped to; following a branch does not qualify."
+>
+  <StateTrack
+    stages={[
+      {
+        label: "Propose",
+        description: "A member puts forward an idea, the commitments it implies and the supporting evidence.",
+        detail: "Public page · draft ideas",
+      },
+      {
+        label: "Deliberate",
+        description: "Members and the public inspect the wording. Verified members comment and propose amendments.",
+        detail: "Public visibility · member action",
+      },
+      {
+        label: "Decide",
+        description: "Eligible branch members vote on a frozen revision. The ballot closes on a recorded deadline.",
+        detail: "Active branch membership required",
+        tone: "accent",
+      },
+      {
+        label: "Implement",
+        description: "An administrator records the result. Ratification includes accepted amendments; publication adds the policy to the registry.",
+        detail: "Admin authority · audit event",
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Constraints
 
@@ -59,7 +91,49 @@ Every substantive proposal edit appends a snapshot to `proposal_revisions` with 
 
 The alternative was to treat a proposal as a document and snapshot it only when exporting a result. That loses the link between the question and the vote, which is the one link a ballot cannot afford to lose.
 
-<EngageBallotIntegrity />
+<CaseFigure
+  eyebrow="Ballot integrity"
+  title="A vote is bound to the question it answered"
+  description="The proposal cannot change after the ballot opens."
+  caption="Every substantive proposal edit appends an immutable revision. Opening the Decide stage binds the ballot to that revision, and each vote stores the revision ID. The legacy ballot migration is read-only by default and refuses to reassign conflicting votes. Ratification and publication are separate audited operations."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Proposal edit",
+        to: "Revision snapshot",
+        text: "Substantive wording is stored as an immutable revision with a parent revision and a SHA-256 content hash.",
+      },
+      {
+        from: "Admin opens Decide",
+        to: "Ballot binding",
+        text: "The proposal is bound to the exact revision being voted on. The text is locked once voting begins.",
+      },
+      {
+        from: "Verified member",
+        to: "Vote record",
+        text: "The vote stores the revision ID. A unique index enforces one current vote per member per ballot.",
+      },
+      {
+        from: "Ballot closes",
+        to: "Result record",
+        text: "An administrator records the result with an externally meaningful decision-event reference.",
+      },
+      {
+        from: "Ratification",
+        to: "Policy wording",
+        text: "Accepted amendments are supplied explicitly. The composite policy revision links to the frozen ballot revision.",
+        tone: "accent",
+      },
+      {
+        from: "Publication",
+        to: "Registry",
+        text: "The registry revision is marked published. Retired text is not presented as current policy.",
+        tone: "terminal",
+      },
+    ]}
+  />
+</CaseFigure>
 
 ### One vote per member per ballot, enforced in the database
 
@@ -85,7 +159,46 @@ Global roles remain authoritative, with explicit branch-level delegation. A bran
 
 `src/lib/auth.ts` also enforces disabled-account checks, secure cookies in production, trusted origins and database-backed rate limiting. A legal acceptance gate sits in front of participation.
 
-<EngageAuthority />
+<CaseFigure
+  eyebrow="Authority boundary"
+  title="Branch-aware governance"
+  description="A page role is not a permission."
+  caption="Eligibility and administration are checked at the service boundary. A branch administrator can act only where the proposal's governance authority and jurisdiction match the assigned branch. Identifiable ballot records are returned only to national administrators; other member reads redact identities, reasons and choices."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Member / follower",
+        title: "Participate",
+        items: [
+          "Read public proposals, policy and aggregate tallies.",
+          "Comment or amend when verified.",
+          "Following a branch does not qualify for its ballot.",
+          "An unverified member can save a pending preference, but it is not counted.",
+        ],
+      },
+      {
+        label: "Branch administrator",
+        title: "Manage a scoped branch",
+        accent: true,
+        items: [
+          "Manage membership and proposal or ballot workflow only where governance authority and jurisdiction match.",
+          "Cannot create branches, change authority, ratify or publish policy.",
+          "Cannot manage another branch.",
+        ],
+      },
+      {
+        label: "National administrator",
+        title: "Record and publish",
+        items: [
+          "Record results, ratify and publish under the organisation's rules.",
+          "Identifiable ballot records are limited to this role.",
+          "Moderators are staff, not ballot administrators.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
 
 ## Implementation
 
