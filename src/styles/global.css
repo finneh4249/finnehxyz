@@ -526,6 +526,17 @@
       opacity: 1;
       transform: none;
     }
+
+    .card-interactive:hover {
+      transform: none;
+    }
+
+    .link-arrow svg,
+    .group:hover .link-arrow svg,
+    .link-arrow:hover svg {
+      transform: none;
+      transition: none;
+    }
   }
 
   .terminal-scroll {

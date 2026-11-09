@@ -62,7 +62,7 @@ const analyticsAttrs = analytics
     >
       <span class="relative inline-flex items-center justify-center gap-2">
         <slot />
-        {external && <Icon name="arrow-up-right" class="size-4 transition-transform duration-[var(--duration-base)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
+        {external && <Icon name="arrow-up-right" class="size-4 transition-transform duration-[var(--duration-base)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none" />}
       </span>
     </a>
   ) : (
@@ -85,5 +85,12 @@ const analyticsAttrs = analytics
 
   .btn[target="_blank"]:hover :global(svg) {
     transform: translate(0.08rem, -0.08rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover :global(svg),
+    .btn[target="_blank"]:hover :global(svg) {
+      transform: none;
+    }
   }
 </style>

@@ -64,7 +64,7 @@ const statusLabel = data.statusLabel ?? statusLabels[data.status] ?? data.status
           quality={84}
           loading={featured ? "eager" : "lazy"}
           fetchpriority={featured ? "high" : undefined}
-          class="size-full object-cover object-top transition-transform duration-[650ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.018]"
+          class="size-full object-cover object-top transition-transform duration-[650ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.018] motion-reduce:transform-none"
         />
       ) : (
         <WorkArt work={work} index={index} large={large || featured} />
@@ -91,7 +91,7 @@ const statusLabel = data.statusLabel ?? statusLabels[data.status] ?? data.status
       <h3 class:list={["font-semibold tracking-[-0.03em] text-text", featured ? "text-h2" : large ? "text-h2" : "text-h3"]}>
         {data.title}
       </h3>
-      <span class="mt-1 grid size-7 shrink-0 place-items-center rounded-full border border-line transition-[border-color,background-color,transform] duration-[var(--duration-base)] group-hover:-translate-y-0.5 group-hover:border-accent/60 group-hover:bg-accent/10" aria-hidden="true">
+      <span class="mt-1 grid size-7 shrink-0 place-items-center rounded-full border border-line transition-[border-color,background-color,transform] duration-[var(--duration-base)] group-hover:-translate-y-0.5 motion-reduce:transform-none group-hover:border-accent/60 group-hover:bg-accent/10" aria-hidden="true">
         <Icon name="arrow-up-right" class="size-3.5 text-muted transition-colors group-hover:text-accent" />
       </span>
     </div>

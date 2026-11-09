@@ -6,20 +6,23 @@
   const fields = Array.from(document.querySelectorAll<HTMLElement>(".topology"));
   const header = document.querySelector<HTMLElement>(".site-header");
 
-  function setPaused(paused: boolean) {
-    for (const field of fields) field.dataset.paused = String(paused);
-  }
-
   if (fields.length > 0) {
     const visible = new Set<Element>();
+
+    const sync = (field: Element) => {
+      field.setAttribute(
+        "data-paused",
+        String(document.hidden || !visible.has(field)),
+      );
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) visible.add(entry.target);
           else visible.delete(entry.target);
+          sync(entry.target);
         }
-        setPaused(visible.size === 0 || document.hidden);
       },
       { rootMargin: "120px 0px" },
     );
@@ -27,7 +30,7 @@
     for (const field of fields) observer.observe(field);
 
     document.addEventListener("visibilitychange", () => {
-      setPaused(document.hidden || visible.size === 0);
+      for (const field of fields) sync(field);
     });
   }
 

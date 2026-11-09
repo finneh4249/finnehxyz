@@ -66,7 +66,7 @@ const { detailed = false, class: className } = Astro.props;
               <span class="mt-1 block max-w-[54ch] text-small text-muted">{service.summary}</span>
             </span>
             <span class="font-mono text-[0.64rem] leading-relaxed tracking-[0.02em] text-subtle sm:text-right">{service.typical}</span>
-            <span class="hidden size-8 place-items-center justify-self-end rounded-full border border-line transition-[border-color,background-color,transform] duration-[var(--duration-base)] group-hover:translate-x-0.5 group-hover:border-accent/60 group-hover:bg-accent/10 sm:grid" aria-hidden="true">
+            <span class="hidden size-8 place-items-center justify-self-end rounded-full border border-line transition-[border-color,background-color,transform] duration-[var(--duration-base)] group-hover:translate-x-0.5 motion-reduce:transform-none group-hover:border-accent/60 group-hover:bg-accent/10 sm:grid" aria-hidden="true">
               <Icon name="arrow-right" class="size-3.5 text-muted transition-colors group-hover:text-accent" />
             </span>
           </a>
