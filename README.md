@@ -1,51 +1,88 @@
-# Astro Portfolio
+# finneh.xyz
 
-![Astro](https://img.shields.io/badge/Astro-v5.15.7-orange?style=flat-square&logo=astro)
-![React](https://img.shields.io/badge/React-v18-blue?style=flat-square&logo=react)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3.3-38B2AC?style=flat-square&logo=tailwind-css)
-![DaisyUI](https://img.shields.io/badge/DaisyUI-v5-5A0EF8?style=flat-square)
+Personal site for Ethan Cornwill: case studies, services, pricing and writing. Built with Astro and deployed as a static site on Cloudflare Pages, with two small Pages Functions for enquiries and conversion events.
 
-A modern, performant portfolio website built with **Astro v5**. This project utilizes a "Neo-Brutalist" design aesthetic and leverages the Island Architecture to deliver zero-JavaScript by default, hydrating only interactive components when necessary.
+Status: Phase 2 implementation is complete on `phase-2/human-systems`. Production is not deployed. See [`docs/phase-2/README.md`](./docs/phase-2/README.md).
 
-> **Redesign in progress.** Phase 1 audit, information architecture, positioning, copy, design system and migration plan live in [`docs/phase-1/`](./docs/phase-1/README.md). No production redesign has been implemented yet.
+## Stack
 
-## 🚀 Quick Start
+- Astro 7, static output
+- Tailwind CSS 4 through `@tailwindcss/vite`
+- Astro-native components derived from shadcn/ui patterns. No React runtime.
+- One OKLCH token set in `src/styles/global.css`
+- MDX content collections for work, writing and notes
+- Self-hosted Geist and JetBrains Mono
+- Cloudflare Pages and Pages Functions
+- Cloudflare Web Analytics plus a first-party conversion beacon
+
+## Quick start
 
 ```bash
-# Install dependencies
-npm install
-
-# Start the development server
+npm ci
 npm run dev
 ```
 
-The site will launch at `http://localhost:4321`.
+Open `http://localhost:4321`.
 
-## 📂 Project Structure
+## Commands
 
-```text
-/
-├── docs/               # Documentation
-├── public/             # Static assets (images, fonts)
-├── src/
-│   ├── components/     # UI Components (.astro & .jsx)
-│   ├── data/           # Content Data (JSON)
-│   ├── layouts/        # Page Layouts
-│   ├── pages/          # File-based Routing
-│   └── utils/          # Helper functions
-├── astro.config.mjs    # Astro configuration
-└── tailwind.config.js  # Tailwind & Design Tokens
+```bash
+npm run dev              # local development
+npm run build            # static build to dist/
+npm run preview          # preview the static build
+npm run preview:cf       # Pages Functions preview with wrangler
+npm run check            # Astro and TypeScript checks
+npm run check:links      # internal link and asset check
+npm run check:seo        # H1, canonical, metadata and JSON-LD check
+npm run check:redirects  # redirect targets and baseline route check
+npm run verify           # all of the above
+npm run assets           # regenerate OG image and icons
 ```
 
-## 📚 Documentation
+Node is pinned to 24 in `.nvmrc`, with `engines.node >= 22.23.4`. The package manager is npm and `package-lock.json` is committed.
 
-| Guide                                            | Description                                                      |
-| :----------------------------------------------- | :--------------------------------------------------------------- |
-| [**Architecture**](./docs/ARCHITECTURE.md)       | Deep dive into the Astro MPA structure and Islands architecture. |
-| [**Installation**](./docs/INSTALLATION.md)       | Setup instructions, prerequisites, and build commands.           |
-| [**Maintenance**](./docs/MAINTENANCE.md)         | How to update content, add projects, and write blog posts.       |
-| [**Troubleshooting**](./docs/TROUBLESHOOTING.md) | Solutions for common build and runtime issues.                   |
+## Structure
 
----
+```text
+src/
+  components/       Astro-native UI components
+  content/
+    work/           8 case studies
+    writing/        3 engineering notes
+    notes/          4 personal posts
+    architecture/   3 decision records
+  data/             site constants, services, history
+  layouts/          BaseLayout
+  pages/            file-based routes
+  scripts/          first-party analytics
+  styles/           OKLCH tokens, base styles, prose
+functions/api/      enquiry endpoint and conversion beacon
+public/             fonts, icons, OG image, robots, redirects, headers
+scripts/            asset generation and verification
+```
 
-_Built with Astro v5._
+## Content
+
+- Case studies live in `src/content/work/*.mdx`. The frontmatter schema is in `src/content.config.ts`.
+- Engineering notes live in `src/content/writing/`. Personal notes live in `src/content/notes/`.
+- Architecture decision records live in `src/content/architecture/` and are rendered at `/architecture/`.
+- Project images are local assets imported through Astro's image pipeline. Missing images render a deliberate typographic cover, never a fabricated screenshot.
+
+## Configuration
+
+The contact form needs `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FROM`. Without them it returns 503 and the site shows the direct email fallback. Turnstile, Cloudflare Web Analytics and Search Console are documented in [`docs/phase-2/configuration.md`](./docs/phase-2/configuration.md).
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [`docs/phase-1/`](./docs/phase-1/README.md) | Audit, information architecture, positioning, copy, design system and migration plan |
+| [`docs/phase-2/README.md`](./docs/phase-2/README.md) | Implementation summary and architecture decisions |
+| [`docs/phase-2/evidence-audit.md`](./docs/phase-2/evidence-audit.md) | Source-backed project evidence and claim limits |
+| [`docs/phase-2/verification.md`](./docs/phase-2/verification.md) | Build, accessibility, Lighthouse, endpoint and source-test results |
+| [`docs/phase-2/configuration.md`](./docs/phase-2/configuration.md) | Deployment, secrets and analytics setup |
+| [`docs/phase-2/approvals.md`](./docs/phase-2/approvals.md) | GST, headshot, testimonial and release gates |
+
+## License
+
+See [LICENSE](./LICENSE).
