@@ -14,7 +14,8 @@ The rule: publish only what can be inspected, and label the source. Private sour
 | Horizon | `../Horizon` | `c622a50` on `feat/headless-poc` | `Fusion-Party-Aus/Horizon` | Private source plus test runs |
 | Transport Inequality Engine | public web, methodology and repository | live methodology v1.0.0; `Axion-AU/TransportMap` at `44308f2` | `Axion-AU/TransportMap` | Publicly independently verifiable |
 | Zetto | public repository | `Axion-AU/zetto` at `9ba38e7` | `Axion-AU/zetto` | Publicly verifiable and source-inspected |
-| Aometry | public repository | `Aometry/Aometry` at `4fe2422` | `Aometry/Aometry` | Publicly verifiable and source-inspected |
+| Aometry | public repository | `4fe2422` | `Aometry/Aometry` | Publicly verifiable and source-inspected |
+| Agent Quality Gate | public repository | `a8d5502` on `main` | `finneh4249/agent-quality` | Publicly verifiable, 19 passing Vitest tests, end-to-end verified across Astro, Vite and backend targets |
 | PoliCRM | existing notes only | n/a | private, not present locally | Owner-provided project history, not independently verifiable |
 | Underground CRM | sibling referenced by Horizon, not present in the workspace | n/a | private | Horizon compatibility tests and documentation only |
 
@@ -110,10 +111,24 @@ The runtime reload is coarser than the earlier copy claimed. `RuntimeModuleManag
 
 The Horizon Astro frontend consumes a Wagtail-backed contract. A separate Sanity-based public site was audited in `HORIZON_RECLAIM_AUDIT.md` as a reference for the same CMS-neutral presentation boundary. It is not a second backend in the inspected Horizon checkout. The case study labels it as a separate reference source, not as a completed Horizon integration.
 
+### Agent Quality Gate
+
+The public repository `finneh4249/agent-quality` at commit `a8d5502` is an open-source TypeScript quality gate runner for coding agents:
+
+- 19 passing Vitest unit and integration tests across 3 suites (`comparator`, `reporter`, `second-provider`).
+- Headless Chrome and Lighthouse automation via Chrome DevTools Protocol.
+- Dual-stack socket probing (IPv4 / IPv6) on local preview servers without host rewriting.
+- Multi-run median scoring without upward rounding against category thresholds (Accessibility 95, SEO 95, Best Practices 95, Performance 90).
+- Baseline regression comparator using isolated Git worktrees (`agent-quality compare [rev1] [rev2]`).
+- Controlled investigation of Horizon repository history: proved that the 66/100 SEO score was caused by an intentional staging safeguard (`<meta name="robots" content="noindex" />`), scoring 100/100 when indexable.
+- Hook compatibility matrix verified across Claude Code, Gemini CLI, OpenCode and Codex.
+
 ## Verified from private source vs publicly verifiable
 
 | Claim | Classification |
 |---|---|
+| Agent Quality Gate is an open-source CLI with 19 passing tests and Git baseline comparison | Publicly verifiable |
+| Agent Quality Gate was verified across Astro, React/Vite and backend/CLI targets | Publicly verifiable from repository tests and documentation |
 | Signal 1.x is a Cloudflare Worker with Hono, D1 and KV, 43 migrations and 147 test files | Verified from private source |
 | Signal 1.x is live at `signal.fusionparty.org.au` | Publicly verifiable |
 | Signal 2.0 uses Bun, PostgreSQL, Drizzle and BullMQ's PostgreSQL backend | Verified from private source |

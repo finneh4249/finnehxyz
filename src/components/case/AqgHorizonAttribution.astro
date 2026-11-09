@@ -1,0 +1,68 @@
+---
+const comparisons = [
+  {
+    stage: "Original Baseline",
+    author: "Owen Miller (commit 61796a7)",
+    score: "N/A (Backend only)",
+    auditId: "No static preview target",
+    attribution: "Monolithic Django/Wagtail backend without client preview",
+    tone: "text-subtle",
+  },
+  {
+    stage: "Staging Preview",
+    author: "Ethan Cornwill (commit 50faa20)",
+    score: "66.0 / 100",
+    auditId: "is-crawlable (Score: 0)",
+    attribution: "Inherited staging safeguard: <meta name='robots' content='noindex' />",
+    tone: "text-warn",
+  },
+  {
+    stage: "Production Canonical",
+    author: "Production build (noindex removed)",
+    score: "100.0 / 100",
+    auditId: "All audits passed (Score: 1)",
+    attribution: "Verified clean: application code and metadata fully indexable",
+    tone: "text-terminal",
+  },
+];
+---
+
+<figure class="not-prose my-8 overflow-hidden rounded-card border border-line bg-surface">
+  <div class="border-b border-line px-5 py-4">
+    <p class="font-mono text-label tracking-[0.04em] text-subtle">Attribution matrix</p>
+    <p class="mt-1 text-h3 text-text">Horizon SEO Diagnosis: Controlled Attribution</p>
+    <p class="mt-1 max-w-[62ch] text-small text-muted">
+      Controlled Lighthouse comparisons across repository revisions established that the Horizon SEO failure was an intentional staging environment safeguard, not a code defect.
+    </p>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left font-mono text-[0.72rem]">
+      <thead>
+        <tr class="border-b border-line bg-bg/50 text-subtle">
+          <th class="px-5 py-3 font-medium">Revision / State</th>
+          <th class="px-5 py-3 font-medium">Measured SEO</th>
+          <th class="px-5 py-3 font-medium">Failed Audit ID</th>
+          <th class="px-5 py-3 font-medium">Attribution & Cause</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line/60">
+        {comparisons.map((row) => (
+          <tr class="transition-colors hover:bg-surface-2/40">
+            <td class="px-5 py-3.5">
+              <div class="font-semibold text-text">{row.stage}</div>
+              <div class="text-[0.64rem] text-subtle">{row.author}</div>
+            </td>
+            <td class:list={["px-5 py-3.5 font-bold", row.tone]}>{row.score}</td>
+            <td class="px-5 py-3.5 text-muted">{row.auditId}</td>
+            <td class="px-5 py-3.5 text-muted">{row.attribution}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <figcaption class="border-t border-line px-5 py-3 text-small text-subtle">
+    Controlled regression investigation for Horizon. Auditing the original Git baseline, the staging preview and the canonical production build proved that the 66/100 SEO score was caused by an intentional staging safeguard (&lt;meta name="robots" content="noindex" /&gt;), not an application defect. When evaluated in production mode, Horizon scores 100/100.
+  </figcaption>
+</figure>

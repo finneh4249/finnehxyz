@@ -1,0 +1,223 @@
+---
+title: "Agent Quality Gate"
+summary: "A cross-framework quality audit runner for AI coding agents, providing headless Lighthouse verification, baseline regression attribution and agent lifecycle hooks."
+outcome: "From self-reported agent completion to automated, evidence-backed quality gates."
+outcomeDetail: "Agent Quality Gate intercepts agent completion events, provisions isolated preview environments, runs multi-profile Lighthouse audits, and attributes regressions across Git history."
+role: "Architecture and implementation"
+timeline: "2026, ongoing"
+status: "open-source"
+statusLabel: "v0.2 open source"
+stack: ["TypeScript", "Node.js", "Lighthouse", "Chrome DevTools Protocol", "Vitest"]
+repo: "https://github.com/finneh4249/agent-quality"
+featured: true
+order: 3
+year: 2026
+discipline: "AI"
+evidence:
+  - "Source inspected at finneh4249/agent-quality, commit a8d5502"
+  - "19 passing Vitest tests across 3 test suites"
+  - "Verified across Astro, React/Vite and backend/CLI projects"
+  - "Controlled Horizon SEO attribution and Hook Compatibility Matrix"
+---
+
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
+import AqgReportVisual from "../../components/case/AqgReportVisual.astro";
+import AqgHorizonAttribution from "../../components/case/AqgHorizonAttribution.astro";
+import MetricsLedger from "../../components/case/MetricsLedger.astro";
+import ConstraintNote from "../../components/case/ConstraintNote.astro";
+import DecisionIndex from "../../components/case/DecisionIndex.astro";
+
+## Problem
+
+Coding agents frequently report that a task is complete because their code edits succeeded and local unit tests passed. But passing unit tests do not prove that an interface is accessible, performant or crawlable. An agent working on a frontend can easily introduce critical accessibility violations, layout shifts or broken meta tags without noticing.
+
+I wanted coding agents to prove their work was finished, not just say it was.
+
+Agent Quality Gate (AQG) is a standalone CLI tool and agent hook adapter. It automatically intercepts agent completion events, detects framework targets, boots preview servers, runs headless Lighthouse audits via Chrome DevTools Protocol, evaluates results against strict quality gates, and attributes regressions across Git revisions.
+
+## Constraints
+
+<ConstraintNote label="Constraints">
+AQG must run automatically across diverse codebases without requiring project-specific dependencies or dirtying target git trees. Generated reports and Chrome cache files must stay completely outside audited repositories. An unavailable preview server must never be mistaken for a passing audit. Threshold comparisons must never round upward to flatter failing scores.
+</ConstraintNote>
+
+## My contribution
+
+I designed, architected and built Agent Quality Gate as an open-source tool. I implemented the core CLI, the headless Chrome manager, the dual-stack server manager, the normalized Lighthouse provider, the Git revision baseline comparator, and adapters for Claude Code, Gemini CLI, OpenCode and Codex.
+
+<MetricsLedger
+  title="Evidence at a glance"
+  items={[
+    { value: "19 / 19", label: "Vitest tests passing across 3 suites", scope: "agent-quality / inspected" },
+    { value: "4", label: "verified agent hook adapters", scope: "Claude Code, Gemini, OpenCode, Codex" },
+    { value: "0", label: "runtime dependencies added to client repos", scope: "externalised execution" },
+    { value: "±3.0", label: "performance noise tolerance window", scope: "regression engine" },
+  ]}
+/>
+
+## Architecture and decisions
+
+<CaseFigure
+  eyebrow="Execution pipeline"
+  title="From agent lifecycle to verifiable quality gate"
+  description="AQG isolates server provisioning, browser automation and policy enforcement into distinct architectural seams."
+  caption="The agent hook invokes AQG with environment context. Discovery detects framework capabilities and static routes. A dual-stack server manager handles process lifecycle and socket binding. Providers collect normalized observations, and the policy engine evaluates median thresholds and baseline regressions before returning an exit code."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Agent lifecycle",
+        to: "aqg entry",
+        text: "Receives lifecycle hook event (Stop, AfterAgent, session.idle) with working tree context and recursion guard.",
+      },
+      {
+        from: "Discovery",
+        to: "Execution plan",
+        text: "Inspects package.json, framework markers and Git status. Discovers static routes and allocates preview port.",
+        tone: "accent",
+      },
+      {
+        from: "Context manager",
+        to: "Dual-stack server",
+        text: "Spawns preview server, verifies IPv4/IPv6 socket binding with HTTP readiness probes before launching headless Chrome.",
+      },
+      {
+        from: "Providers",
+        to: "CDP & audits",
+        text: "Runs Lighthouse across mobile and desktop profiles (3 runs per route, median scoring without upward rounding).",
+        tone: "terminal",
+      },
+      {
+        from: "Policy engine",
+        to: "Gate evaluation",
+        text: "Evaluates normalised findings against category thresholds and baseline regressions. Emits exit code and structured reports.",
+      },
+    ]}
+  />
+</CaseFigure>
+
+### Seam-driven architecture
+
+AQG separates responsibilities into five isolated modules so quality checks and execution environments can expand without rewriting the core:
+
+1. **Discovery**: Inspects project structure, manifests and framework markers to discover preview commands, static output directories and public routes.
+2. **Environment**: Manages ephemeral preview server lifecycles, dual-stack socket allocation and headless Chrome processes.
+3. **Quality Providers**: Collects raw audit observations. While Lighthouse is the initial web provider, the normalized finding schema is provider-neutral, preparing for axe-core, Playwright and bundle budgets.
+4. **Policy Engine**: Aggregates multi-run observations, calculates median scores, enforces strict category thresholds without upward rounding, and detects baseline regressions.
+5. **Reporters & Storage**: Generates compact terminal summaries, rich markdown artifacts and raw JSON logs, persisting everything to `~/.agent-quality/` outside audited repositories.
+
+### Dual-stack socket binding and ephemeral server management
+
+Modern web frameworks bind differently across platforms. On macOS, Astro's preview server binds by default to IPv6 `localhost` (`::1`), refusing IPv4 connections on `127.0.0.1`. Early test runs failed because the auditor probed IPv4 sockets and declared the server dead while the server was healthy.
+
+AQG implements an active readiness probe using Node's dual-stack `fetch` client with configurable timeouts and stream-based stdout port detection. The server manager parses stdout in real time to capture dynamically assigned ports when standard ports are occupied.
+
+<AqgReportVisual />
+
+### Threshold discipline: no upward rounding
+
+Quality gates fail when thresholds are lenient. AQG enforces strict mathematical comparison: a median score of 94.9 fails a 95.0 accessibility gate. Category thresholds default to:
+
+- **Accessibility**: 95 / 100 (Blocking failure)
+- **SEO**: 95 / 100 (Blocking failure)
+- **Best Practices**: 95 / 100 (Blocking failure)
+- **Performance**: 90 / 100 (Non-blocking warning)
+
+Each selected route is audited three times under both desktop and mobile device emulation profiles. The policy engine takes the median score of each category across all runs, filtering out transient machine noise.
+
+<DecisionIndex
+  items={[
+    {
+      title: "External storage in ~/.agent-quality/ to prevent repository pollution",
+      href: "#seam-driven-architecture",
+    },
+    {
+      title: "Isolated Git worktrees for non-destructive regression comparisons",
+      href: "#controlled-investigation-horizon-seo-diagnosis",
+    },
+    {
+      title: "Strict median evaluation without upward rounding",
+      href: "#threshold-discipline-no-upward-rounding",
+    },
+    {
+      title: "Non-web repositories exit cleanly as not_applicable",
+      href: "#cross-project-verification",
+    },
+  ]}
+/>
+
+## Cross-project verification
+
+AQG was verified end to end against three distinct architecture targets: a static Astro MPA (`finnehxyz`), an interactive React/Vite SPA (`Horizon`), and a backend worker service (`Signal`).
+
+<CaseFigure
+  eyebrow="Multi-target verification"
+  title="Real-world behaviour across distinct project archetypes"
+  description="A single global quality gate must handle static sites, single-page applications and headless backend services accurately."
+  caption="AQG adapts to repository capabilities. Static Astro sites are audited with full multi-route median runs. SPA previews run behind ephemeral Vite servers where security safeguards like noindex are accurately surfaced. Backend repositories without frontend targets exit cleanly with not_applicable rather than failing or fabricating scores."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Static Astro / MPA",
+        title: "finneh.xyz",
+        accent: true,
+        tone: "terminal",
+        items: [
+          "Discovered static Astro output and public HTML routes.",
+          "Dual-stack socket probing on port 4321 (IPv4 / IPv6).",
+          "Performance: 98.0 / 90.0 threshold (Pass).",
+          "Accessibility, Best Practices, SEO: 100.0 / 95.0 (Pass).",
+          "Clean exit code 0; summary persisted to ~/.agent-quality/.",
+        ],
+      },
+      {
+        label: "SPA / Staging Preview",
+        title: "Horizon Preview",
+        tone: "warn",
+        items: [
+          "Discovered Vite preview script and static frontend target.",
+          "Spawns ephemeral preview server on port 4173 with health probe.",
+          "Performance: 97.0, Accessibility: 100.0, Best Practices: 100.0.",
+          "SEO: 66.0 / 95.0 failure (detected staging noindex safeguard).",
+          "Actionable failure: highlights meta robots tag; exit code 1.",
+        ],
+      },
+      {
+        label: "Backend Service",
+        title: "Signal / CLI",
+        tone: "default",
+        items: [
+          "Inspects package dependencies, directory structure and scripts.",
+          "Classifies repository as non-web target (no web routes).",
+          "Skips headless browser launch and port binding safely.",
+          "Emits not_applicable result without fabricating scores.",
+          "Zero false-positive failures; agent completes unblocked.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
+
+### Controlled investigation: Horizon SEO diagnosis
+
+During initial multi-project verification, AQG reported an SEO score of 66/100 on the Horizon Vite preview frontend.
+
+Rather than assuming an application defect or assigning arbitrary blame, I used AQG's baseline comparison engine to execute a controlled investigation across Horizon's Git history.
+
+<AqgHorizonAttribution />
+
+The investigation proved that:
+1. The original backend baseline authored by Owen Miller had no static preview target.
+2. The 66/100 score was introduced in commit `50faa20` as an intentional staging safeguard: `<meta name="robots" content="noindex" />` and `robots.txt` disallowing crawling on staging hosts.
+3. When evaluated in production mode with indexing enabled, the Horizon frontend scores a perfect 100/100 SEO.
+
+The quality gate accurately flagged an indexing block, while baseline comparison attributed the root cause to environment configuration rather than application degradation.
+
+## Current status and limits
+
+Agent Quality Gate v0.2 is published as open source on GitHub at `finneh4249/agent-quality`.
+
+The tool reliably audits static sites and single-page applications. Future expansion will introduce authenticated session recording, axe-core accessibility tree auditing, and automatic remediation guidance loops for agents with enforceable lifecycle controls.
