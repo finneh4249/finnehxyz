@@ -7,6 +7,8 @@
 
 A modern, performant portfolio website built with **Astro v5**. This project utilizes a "Neo-Brutalist" design aesthetic and leverages the Island Architecture to deliver zero-JavaScript by default, hydrating only interactive components when necessary.
 
+> **Redesign in progress.** Phase 1 audit, information architecture, positioning, copy, design system and migration plan live in [`docs/phase-1/`](./docs/phase-1/README.md). No production redesign has been implemented yet.
+
 ## 🚀 Quick Start
 
 ```bash

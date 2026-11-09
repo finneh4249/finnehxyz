@@ -1,0 +1,237 @@
+{
+  "tools": [
+    {
+      "icon": "mdi:language-html5",
+      "name": "HTML",
+      "color": "text-orange-500",
+      "category": "Core Stack",
+      "proficiency": 90,
+      "description": "Semantic markup, accessibility, SEO optimization"
+    },
+    {
+      "icon": "mdi:language-javascript",
+      "name": "JavaScript",
+      "color": "text-yellow-500",
+      "category": "Core Stack",
+      "proficiency": 80,
+      "description": "ES6+, DOM manipulation, async programming"
+    },
+    {
+      "icon": "mdi:language-rust",
+      "name": "Rust",
+      "color": "text-red-500",
+      "category": "Core Stack",
+      "proficiency": 60,
+      "description": "Systems programming, performance optimization, memory safety"
+    },
+    {
+      "icon": "mdi:nodejs",
+      "name": "Node.js",
+      "color": "text-green-500",
+      "category": "Core Stack",
+      "proficiency": 75,
+      "description": "Server-side JS, API development, Express"
+    },
+    {
+      "icon": "mdi:language-python",
+      "name": "Python",
+      "color": "text-blue-600",
+      "category": "Core Stack",
+      "proficiency": 65,
+      "description": "Data processing, scripting, automation"
+    },
+    {
+      "icon": "mdi:language-typescript",
+      "name": "TypeScript",
+      "color": "text-sky-500",
+      "category": "Core Stack",
+      "proficiency": 90,
+      "description": "Typed JavaScript for safer, scalable frontends and tooling"
+    },
+    {
+      "icon": "mdi:react",
+      "name": "React",
+      "color": "text-blue-500",
+      "category": "Core Stack",
+      "proficiency": 85,
+      "description": "Component lifecycle, hooks, state management"
+    },
+    {
+      "icon": "mdi:docker",
+      "name": "Docker",
+      "color": "text-blue-400",
+      "category": "Infrastructure",
+      "proficiency": 70,
+      "description": "Containerization, image building, compose"
+    },
+    {
+      "icon": "mdi:language-java",
+      "name": "Java",
+      "color": "text-red-600",
+      "category": "Core Stack",
+      "proficiency": 75,
+      "description": "Server-side applications, Minecraft/Spigot plugins, JVM tooling"
+    },
+    {
+      "icon": "mdi:git",
+      "name": "Git",
+      "color": "text-orange-600",
+      "category": "Infrastructure",
+      "proficiency": 85,
+      "description": "Version control, branching strategies, collaboration"
+    },
+    {
+      "icon": "mdi:database",
+      "name": "PostgreSQL",
+      "color": "text-blue-400",
+      "category": "Infrastructure",
+      "proficiency": 70,
+      "description": "Relational databases, SQL, optimization"
+    },
+    {
+      "icon": "mdi:database",
+      "name": "SQLite",
+      "color": "text-amber-500",
+      "category": "Infrastructure",
+      "proficiency": 80,
+      "description": "Lightweight relational storage for CLIs and prototypes"
+    },
+    {
+      "icon": "mdi:language-html5",
+      "name": "MDX / Static Content",
+      "color": "text-violet-500",
+      "category": "Content",
+      "proficiency": 85,
+      "description": "MDX/Markdown-driven content for static sites and docs"
+    },
+    {
+      "icon": "mdi:database",
+      "name": "Astro",
+      "color": "text-cyan-400",
+      "category": "Frontend",
+      "proficiency": 85,
+      "description": "Astro islands architecture, static-first builds, partial hydration"
+    },
+    {
+      "icon": "mdi:tailwind",
+      "name": "Tailwind CSS",
+      "color": "text-teal-400",
+      "category": "Frontend",
+      "proficiency": 90,
+      "description": "Utility-first styling, design tokens, DaisyUI integrations"
+    },
+    {
+      "icon": "mdi:gear",
+      "name": "Vite / Build Tooling",
+      "color": "text-emerald-500",
+      "category": "Tooling",
+      "proficiency": 85,
+      "description": "Vite builds, PostCSS, Autoprefixer and modern dev workflows"
+    },
+    {
+      "icon": "mdi:cloud",
+      "name": "Cloudflare (Workers & KV)",
+      "color": "text-indigo-500",
+      "category": "Platform",
+      "proficiency": 75,
+      "description": "Edge functions, KV storage, low-latency primitives for realtime apps"
+    },
+    {
+      "icon": "mdi:server-network",
+      "name": "Supabase",
+      "color": "text-sky-600",
+      "category": "Platform",
+      "proficiency": 70,
+      "description": "Realtime Postgres, auth, and storage for prototypes and production"
+    },
+    {
+      "icon": "mdi:database",
+      "name": "WebSockets",
+      "color": "text-cyan-600",
+      "category": "Realtime",
+      "proficiency": 85,
+      "description": "Persistent connections for sub-second voice and realtime sync"
+    },
+    {
+      "icon": "mdi:brain",
+      "name": "LangChain",
+      "color": "text-green-600",
+      "category": "AI/LLM Tools",
+      "proficiency": 85,
+      "description": "Building chains, agents, and memory for LLMs"
+    },
+    {
+      "icon": "mdi:database",
+      "name": "OpenAI API",
+      "color": "text-green-500",
+      "category": "AI/LLM Tools",
+      "proficiency": 95,
+      "description": "GPT-4 integration, function calling, embeddings"
+    }
+  ],
+  "skills": [
+    {
+      "icon": "mdi:brain",
+      "title": "AI Engineering",
+      "color": "text-neo-pink",
+      "category": "Technical",
+      "description": "Architecting systematic prompt libraries (SPARC), building RAG pipelines, and fine-tuning LLM behavior for production environments."
+    },
+    {
+      "icon": "mdi:code-braces",
+      "title": "Prompt Architecture",
+      "color": "text-neo-blue",
+      "category": "Technical",
+      "description": "Designing complex agentic workflows, implementing TDD for AI generation, and optimizing context windows for accuracy."
+    },
+    {
+      "icon": "mdi:language-javascript",
+      "title": "Full Stack Dev",
+      "color": "text-yellow-500",
+      "category": "Technical",
+      "description": "Proficient in HTML, CSS, JavaScript, and modern frameworks. I build responsive, accessible, and visually striking applications."
+    },
+    {
+      "icon": "mdi:nodejs",
+      "title": "Backend Systems",
+      "color": "text-green-500",
+      "category": "Technical",
+      "description": "Solid understanding of Node.js, Python, and databases. I handle server-side logic, API design, and data flow management."
+    },
+    {
+      "icon": "mdi:language-typescript",
+      "title": "TypeScript & Tooling",
+      "color": "text-sky-500",
+      "category": "Technical",
+      "description": "Designing typed interfaces, developer DX, and large-scale frontend apps with TypeScript and modern bundlers."
+    },
+    {
+      "icon": "mdi:bug",
+      "title": "Operational Resilience",
+      "color": "text-red-500",
+      "category": "Soft Skills",
+      "description": "10+ years in high-stakes operations taught me to build systems that don't just work when things go right, but recover when they go wrong."
+    },
+    {
+      "icon": "mdi:account-group",
+      "title": "Technical Leadership",
+      "color": "text-blue-500",
+      "category": "Leadership",
+      "description": "Bridging the gap between technical complexity and business goals. I lead teams with clarity, empathy, and a focus on shipping."
+    },
+    {
+      "icon": "mdi:robot",
+      "title": "LLM Ops & Prompt Engineering",
+      "color": "text-purple-500",
+      "category": "Technical",
+      "description": "Operationalising large language models, building prompt libraries (SPARC), RAG pipelines, and deterministic agent handoffs for repeatable results."
+    },
+    {
+      "icon": "mdi:open-source",
+      "title": "Open Source & Community",
+      "color": "text-emerald-500",
+      "category": "Leadership",
+      "description": "Maintaining libraries, mentoring contributors, and growing organic adoption (Aometry, community plugins)."
+    }
+  ]
+}

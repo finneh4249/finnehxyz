@@ -1,0 +1,11 @@
+[
+  {
+    "year": "2024",
+    "institution": "Coder Academy",
+    "program": "Diploma of Information Technology",
+    "description": "6.75 / 7.0. Shipped production systems before the semester ended.",
+    "gpa": "GPA: 6.75 / 7.0",
+    "logoSrc": "./images/coder_academy.png",
+    "logoAlt": "Coder Academy"
+  }
+]
