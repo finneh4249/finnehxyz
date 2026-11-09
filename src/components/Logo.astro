@@ -1,0 +1,17 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2.5">
+  <span
+    class="grid size-8 place-items-center rounded-[8px] border border-line bg-surface-2 font-mono text-[11px] font-semibold tracking-tight text-accent"
+    aria-hidden="true"
+  >
+    &gt;_
+  </span>
+  {!compact && <span class="font-mono text-small font-medium tracking-tight text-text">finneh.xyz</span>}
+</span>

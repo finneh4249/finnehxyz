@@ -1,0 +1,95 @@
+---
+title: "Engage"
+summary: "A member policy, deliberation and ballot platform where every vote is bound to an immutable wording revision and a scoped authority."
+role: "Architecture and implementation"
+timeline: "2026, ongoing"
+status: "live"
+stack: ["Astro", "TypeScript", "MongoDB", "Better Auth", "React", "Docker"]
+cover: "../../assets/images/work/engage.png"
+coverAlt: "The Engage homepage, headed 'Help shape what Fusion does next.'"
+live: "https://engage.fusionparty.org.au"
+order: 3
+year: 2026
+discipline: "Product"
+evidence:
+  - "Source inspected at Fusion-Party-Aus/Engage, commit 99a9ea0"
+  - "Astro Node standalone SSR, MongoDB and Better Auth"
+  - "185 tests: 170 pass, 15 skipped pending MongoDB, 0 fail"
+  - "Governance API, ballot binding, revision and branch-participation documentation"
+---
+
+## Problem
+
+A political party needs a member platform where an idea can become policy without the process becoming a black box. Members propose ideas, argue about wording, amend a proposal and vote on a frozen version. The public needs to see that the process exists. Members need a private space to deliberate. Administrators need to record outcomes without silently changing the question.
+
+Engage is that platform. It is a live application with public proposal pages, member authentication, branch participation, ballots, amendments, policy publication and an administrative workspace.
+
+## Constraints
+
+The data is political and personal. A ballot must remain tied to the exact wording people voted on. A member must not be able to vote twice in the same ballot. Branch eligibility must be explicit, not inferred from a parent branch or from following a branch. Public pages must not expose another member's vote, reason, identity or private deliberation. The organisation has not defined every constitutional threshold, so the software must record an authorised decision without inventing the rule that produced it.
+
+The application also has to run as a small self-hosted service, not a managed platform with unlimited operations staff.
+
+## My contribution
+
+I work on the architecture and implementation. The repository is private, so this page describes the source structure, the data model and the trade-offs rather than republishing code. The findings below come from the actual Astro, TypeScript and MongoDB implementation at commit `99a9ea0`, not from the public homepage.
+
+## Architecture and decisions
+
+### Server-rendered Astro, MongoDB and Better Auth
+
+Engage is not a static site. It is an Astro application using the Node standalone adapter, with `output: "server"` and origin checks enabled. MongoDB is the authoritative store. Better Auth provides passwordless email sign-in through Resend, Google OAuth and passkeys.
+
+`src/lib/db.ts` reads the runtime environment, requires `MONGODB_URI` in production and refuses to fall back to an in-memory database there. In explicit development, test and preview modes it can run against an in-memory MongoDB seeded with the 76 baseline policies from `src/data/policies.json`. Unknown or missing `APP_MODE` values fail closed.
+
+The trade-off is operational: a static site would be cheaper, but ballots, sessions, legal acceptance gates and administrative audit trails need a server and a database.
+
+### Immutable revisions, not editable proposal text
+
+Every substantive proposal edit appends a snapshot to `proposal_revisions` with a SHA-256 content hash, a parent revision and an author. The proposal points to its current revision. When an administrator opens the Decide stage, the proposal is bound to the exact revision being voted on (`ballotRevisionId`). Each vote stores that revision ID.
+
+`src/lib/ballot-binding.ts` handles legacy ballots that have votes but no revision. Binding requires a proposal, an exact revision, an external decision-event reference and a review reason. The operation is idempotent, records a `ballot_binding_events` audit entry, and refuses to reassign votes that already name a conflicting revision. Proposal text is locked once voting begins.
+
+The alternative was to treat a proposal as a document and snapshot it only when exporting a result. That loses the link between the question and the vote, which is the one link a ballot cannot afford to lose.
+
+### One vote per member per ballot, enforced in the database
+
+The current vote collection is `proposal_votes`, with a unique index named `one_current_proposal_vote_per_member_ballot` on `(ballotId, memberId)`. `src/lib/vote-storage.ts` also contains a restartable migration from the legacy `votes` collection. The migration is read-only by default, refuses to guess between duplicate or conflicting records, installs the uniqueness protection before copying, and fails startup if the protection cannot be installed.
+
+Eligibility is decided in one place (`getProposalEligibility`). A member must hold active membership in the exact branch the ballot is scoped to. Following a branch does not qualify. Members who are authenticated but not yet verified can save a pending preference; it is not counted in the official tally until an administrator verifies them.
+
+### Public reads are a separate product from authoring
+
+The authoring API remains under `/api/proposals`. The public policy API is versioned under `/api/v1`, with an OpenAPI document at `/api/v1/openapi.json`. Public reads return only registry entries marked published, support ETags and keyset cursors, and expose current policy wording and immutable versions.
+
+Identifiable ballot records are returned only to national administrators. Every other member read redacts other members' choices, reasons, IDs and display names; anonymous reads expose aggregate tallies only. Moderators are staff, not ballot administrators.
+
+### Record the decision, do not invent the threshold
+
+Engage records a ballot result (`successful`, `unsuccessful` or `inconclusive`) with an externally meaningful decision-event ID. It does not calculate a passing threshold. Ratification requires a successful result for the exact revision and an authority branch, and formally accepted amendments are supplied explicitly. Publication creates an event and marks a registry revision published; withdrawal and supersession are also events.
+
+This is deliberate. The organisation's constitutional rules are not software constants. The system enforces the integrity of the record and leaves the political judgement to the authorised body.
+
+### Branch-scoped authorisation at the service boundary
+
+Global roles remain authoritative, with explicit branch-level delegation. A branch administrator can manage membership and proposal or ballot workflow only where the proposal's governance authority and jurisdiction both match their branch. They cannot create branches, change authority or jurisdiction, ratify policy, publish policy or manage another branch. National administrators retain ratification and publication authority until branch ratification is explicitly decided.
+
+`src/lib/auth.ts` also enforces disabled-account checks, secure cookies in production, trusted origins and database-backed rate limiting. A legal acceptance gate sits in front of participation.
+
+## Implementation
+
+The application has 198 source files and 46 API routes. The public surface includes the proposal catalogue, proposal detail, policy registry, policy detail, branch pages, member workspace and the how-it-works page. The administrative surface covers proposals and decisions, members and access, branches, policy registry, settings and migrations.
+
+MongoDB indexes cover proposals, comments, votes, memberships, roles, branches, revisions, publication events, ballot results, ballot-binding events, amendments, branch memberships and lifecycle events. Docker Compose definitions exist for production and staging, with a health endpoint and a Coolify deployment path.
+
+## Verification and limits
+
+The test suite contains 26 source test files and 185 tests. A local run produced 170 passing tests, 15 skipped tests that require a live MongoDB, and 0 failures. The passing set covers ballot binding, revision locking, branch eligibility, pending preferences, public redaction, migration safety, analytics boundaries, legal acceptance and site configuration. The 15 skipped tests are the MongoDB-specific seeding, vote uniqueness and migration cases.
+
+The live service is reachable at `engage.fusionparty.org.au`. The repository is private and member data is not published.
+
+Not proven here: member counts, turnout, pass rates, performance or adoption. The Signal and Horizon integrations are not implemented in this checkout; the brief describes them as planned or in development. No integration is described as complete.
+
+## Lessons
+
+Governance is a data model, not a UI. If the ballot is not bound to an immutable revision, and eligibility is not enforced at the service boundary, the interface can look correct while the decision is unsound.

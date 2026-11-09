@@ -1,345 +1,174 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import experienceData from '../data/experience.json';
-import educationItems from '../data/education.json';
-import { getCollection } from 'astro:content';
-import StackSection from '../components/ui/StackSection.astro';
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Icon from "../components/Icon.astro";
+import { education, history, skills } from "../data/history";
+import { site } from "../data/site";
 
-const systemsHistory = experienceData as any[];
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const engineering = history.filter((entry) => entry.category !== "operations");
+const operations = history.filter((entry) => entry.category === "operations");
 
-const keyEdu = educationItems.filter(e =>
-  e.program.includes('Diploma') || e.program.includes('VCE')
-);
-
-const resumeProjects = (await getCollection('projects'))
-  .filter((entry) => entry.data.featured)
-  .sort((a, b) => b.data.date - a.data.date)
-  .slice(0, 6);
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://finneh.xyz/" },
+      { "@type": "ListItem", position: 2, name: "Resume", item: "https://finneh.xyz/resume/" },
+    ],
+  },
+  {
+    "@type": "ProfilePage",
+    mainEntity: { "@id": "https://finneh.xyz/#person" },
+    url: "https://finneh.xyz/resume/",
+  },
+];
 ---
 
-<BaseLayout title="Resume — Ethan Cornwill" description="Technical Lead & AI Developer. Systems architecture, prompt engineering, operational leadership.">
-  <div class="resume-root bg-signal-black text-signal-white font-body">
+<BaseLayout
+  title="Resume: Ethan Cornwill, senior software engineer"
+  description="Resume for Ethan Cornwill: senior software engineer and forward deployed engineer in Melbourne."
+  schema={schema}
+>
+  <div class="mx-auto max-w-content px-5 pt-8 print-hidden md:px-8">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Resume" }]} />
+  </div>
 
-    <!-- ── Header: full width ──────────────────────────────────────── -->
-    <header class="bg-signal-charcoal/30 border-b-4 border-signal-orange px-8 py-8">
-      <div class="resume-max">
-        <a href="/" class="print:hidden font-mono text-[10px] text-signal-white/30 hover:text-signal-white transition-colors tracking-widest uppercase mb-6 inline-block">← Back</a>
-        <div class="flex flex-col lg:flex-row justify-between items-start gap-6">
-          <div>
-            <p class="font-mono text-signal-orange text-[10px] uppercase tracking-[0.5em] mb-2 opacity-70">Resume</p>
-            <h1 class="text-signal-white font-black uppercase italic tracking-tighter leading-[0.9]" style="font-size:clamp(2.2rem,5vw,4rem)">
-              Ethan<br/><span class="text-signal-orange">Cornwill</span>
-            </h1>
-            <p class="mt-2 font-mono text-signal-white/40 text-[10px] tracking-[0.3em] uppercase not-italic font-normal">
-              Technical Lead · AI Systems · Operations
-            </p>
-          </div>
-          <div class="font-mono text-[11px] text-signal-white/50 space-y-1 leading-loose">
-            <div><a href="mailto:ethan@finneh.xyz" class="hover:text-signal-orange transition-colors">ethan@finneh.xyz</a></div>
-            <div><a href="https://finneh.xyz" class="hover:text-signal-orange transition-colors">finneh.xyz</a></div>
-            <div><a href="https://github.com/finneh4249" class="hover:text-signal-orange transition-colors">github.com/finneh4249</a></div>
-            <div><a href="https://linkedin.com/in/ethancornwill" class="hover:text-signal-orange transition-colors">linkedin.com/in/ethancornwill</a></div>
-            <div class="text-signal-white/25">Melbourne, VIC</div>
-          </div>
+  <div class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <header class="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <p class="font-mono text-label uppercase tracking-[0.14em] text-accent">Resume</p>
+        <h1 class="mt-3 text-h1 text-text">Ethan Cornwill</h1>
+        <p class="mt-2 text-body-lg text-muted">{site.role}</p>
+        <p class="mt-2 text-small text-muted">Melbourne, Australia · Remote-friendly</p>
+      </div>
+      <div class="flex flex-col gap-3 sm:items-end">
+        <button
+          type="button"
+          data-print
+          class="print-hidden inline-flex min-h-9 items-center justify-center gap-2 rounded-control border border-line px-3.5 text-small font-medium text-text transition-colors hover:border-accent hover:bg-surface-2 print-hidden"
+        >
+          Print this page
+          <Icon name="print" class="size-4" />
+        </button>
+        <div class="text-small text-muted sm:text-right">
+          <a href={`mailto:${site.email}`} class="block min-h-8 hover:text-text">{site.email}</a>
+          <a href="https://finneh.xyz" class="block min-h-8 hover:text-text">finneh.xyz</a>
+          <a href={site.github} class="block min-h-8 hover:text-text">github.com/finneh4249</a>
+          <a href={site.linkedin} class="block min-h-8 hover:text-text">linkedin.com/in/ethancornwill</a>
         </div>
       </div>
     </header>
 
-    <!-- ── Body: 2-column grid ────────────────────────────────────── -->
-    <div class="resume-max grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8 pt-10 pb-12">
+    <section class="mt-8 border-b border-line pb-8">
+      <h2 class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Summary</h2>
+      <p class="mt-3 max-w-[80ch] text-body text-muted">
+        Independent senior software engineer with 13 years of building software, mostly for
+        products, open source and political or community organisations. End-to-end delivery:
+        architecture, implementation, deployment and operations. Ten years of high-volume retail
+        operations informs the reliability and handover work. Available for projects and senior
+        engineering roles.
+      </p>
+    </section>
 
-      <!-- ── LEFT column: Experience + Projects ───────────────────── -->
-      <div class="min-w-0">
-
-        <!-- Summary -->
-        <p class="resume-summary text-signal-white/70 leading-relaxed border-t-2 border-signal-orange/40 pt-5 mb-8">
-          Shipping systems since 2013. Retail operations funded the R&D; the R&D built the tools; the tools ship faster than your senior team. That's the loop. Open to high-output roles where the problem is actually hard.
-        </p>
-
-        <!-- Systems History -->
-        <section class="resume-section">
-          <div class="surface-cyan px-5 py-3 mb-6 flex items-baseline justify-between">
-            <h2 class="font-display font-black text-signal-black uppercase italic tracking-tighter leading-none" style="font-size:clamp(1.4rem,3vw,2.4rem)">Systems History</h2>
-            <span class="font-mono text-[9px] text-signal-black/50 uppercase tracking-widest print:hidden">2013 — 2026</span>
-          </div>
-          <div class="space-y-6">
-            {systemsHistory.map((exp: any) => (
-              <div class="resume-entry">
-                <div class="flex items-start gap-3 mb-2">
-                  {exp.logoSrc && (
-                    <div class="resume-logo shrink-0">
-                      <img src={`/assets/images/${exp.logoSrc.split('/').pop()}`} alt={exp.company} class="w-full h-full object-contain" onerror="this.parentElement.style.display='none'" />
-                    </div>
-                  )}
-                  <div class="flex-1 min-w-0">
-                    <h4 class="font-black text-signal-white uppercase italic tracking-tight leading-tight text-signal-base">{exp.company}</h4>
-                    {exp.employer && <p class="font-mono text-[9px] text-signal-white/30 uppercase tracking-widest">{exp.employer}</p>}
-                  </div>
-                </div>
-                {exp.roles.map((role: any) => (
-                  <div class="pl-0 md:pl-10 mb-3 last:mb-0">
-                    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-0.5">
-                      <span class="font-black text-[11px] text-signal-cyan uppercase tracking-wide">{role.title}</span>
-                      <span class="font-mono text-[9px] text-signal-white/25 tracking-widest shrink-0">{role.period}</span>
-                    </div>
-                    {role.isCurrent && (
-                      <span class="inline-flex items-center gap-1.5 text-[9px] bg-signal-cyan text-signal-black px-2 py-0.5 font-black uppercase tracking-wide mb-1.5">
-                        <span class="w-1 h-1 bg-signal-black rounded-full animate-pulse"></span>Current
-                      </span>
-                    )}
-                    <p class="text-signal-white/55 text-[12px] leading-relaxed">{role.description}</p>
+    <section class="mt-8 border-b border-line pb-8">
+      <h2 class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Engineering and independent work</h2>
+      <div class="mt-4 space-y-6">
+        {
+          engineering.map((entry) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-h3 text-text">{entry.company}</h3>
+                <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">{entry.period}</p>
+              </div>
+              {entry.employer && <p class="text-small text-subtle">{entry.employer}</p>}
+              <div class="mt-3 space-y-3">
+                {entry.roles.map((role) => (
+                  <div>
+                    <p class="text-small font-medium text-text">{role.title} <span class="font-normal text-subtle">· {role.period}</span></p>
+                    <p class="mt-1 max-w-[80ch] text-small text-muted">{role.description}</p>
                   </div>
                 ))}
               </div>
-            ))}
-          </div>
-        </section>
+            </div>
+          ))
+        }
+      </div>
+    </section>
 
-        <!-- Projects -->
-        <section class="resume-section">
-          <div class="surface-amber px-5 py-3 mb-6 flex items-baseline justify-between">
-            <h2 class="font-display font-black text-signal-black uppercase italic tracking-tighter leading-none" style="font-size:clamp(1.4rem,3vw,2.4rem)">Projects</h2>
-            <a href="/#projects" class="print:hidden font-mono text-[9px] text-signal-black/50 uppercase tracking-widest hover:text-signal-black transition-colors">All →</a>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-signal-white/5">
-            {resumeProjects.map((p) => (
-              <div class="bg-signal-black p-4 hover:bg-signal-charcoal/40 transition-colors duration-300">
-                <div class="flex justify-between items-start gap-3 mb-2">
-                  <h3 class="font-display font-black text-signal-white uppercase italic tracking-tight leading-tight text-[13px]">{p.data.title}</h3>
-                  <span class="font-mono text-[9px] text-signal-white/25 tracking-widest shrink-0">{new Date(p.data.date).getFullYear()}</span>
-                </div>
-                <p class="text-signal-white/55 text-[11px] leading-relaxed mb-2">{p.data.description}</p>
-                <div class="flex flex-wrap gap-1">
-                  {(p.data.technologies || []).slice(0, 4).map(tech => (
-                    <span class="font-mono text-[8px] text-signal-cyan/60 bg-signal-cyan/5 border border-signal-cyan/15 px-1.5 py-0.5">{tech}</span>
-                  ))}
-                </div>
-                {p.data.githubUrl && (
-                  <div class="mt-1.5">
-                    <a href={p.data.githubUrl} class="font-mono text-[8px] text-signal-white/25 hover:text-signal-cyan transition-colors uppercase tracking-widest">
-                      {p.data.githubUrl.replace('https://', '')}
-                    </a>
+    <section class="mt-8 grid gap-8 border-b border-line pb-8 md:grid-cols-2">
+      <div>
+        <h2 class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Selected work</h2>
+        <ul class="mt-4 space-y-2">
+          {
+            work.map((entry) => (
+              <li>
+                <a href={`/work/${entry.id}/`} class="text-small text-muted hover:text-text">
+                  {entry.data.title} <span class="text-subtle">· {entry.data.year}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Education</h2>
+        <p class="mt-4 text-small font-medium text-text">{education.program}</p>
+        <p class="text-small text-muted">{education.institution}, {education.year}</p>
+        <p class="text-small text-subtle">{education.detail}</p>
+      </div>
+    </section>
+
+    <section class="mt-8 border-b border-line pb-8">
+      <h2 class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Skills</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        {
+          skills.map((group) => (
+            <div>
+              <p class="text-small font-medium text-text">{group.group}</p>
+              <p class="mt-1 text-small text-muted">{group.items.join(", ")}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Operations</h2>
+      <div class="mt-4 space-y-6">
+        {
+          operations.map((entry) => (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-h3 text-text">{entry.company}</h3>
+                <p class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">{entry.period}</p>
+              </div>
+              {entry.employer && <p class="text-small text-subtle">{entry.employer}</p>}
+              <div class="mt-3 space-y-3">
+                {entry.roles.map((role) => (
+                  <div>
+                    <p class="text-small font-medium text-text">{role.title} <span class="font-normal text-subtle">· {role.period}</span></p>
+                    <p class="mt-1 max-w-[80ch] text-small text-muted">{role.description}</p>
                   </div>
-                )}
+                ))}
               </div>
-            ))}
-          </div>
-        </section>
+            </div>
+          ))
+        }
+      </div>
+    </section>
 
-        <!-- Print button -->
-        <div class="print:hidden mt-8 flex gap-4 pt-4 border-t border-signal-white/8">
-          <button onclick="window.print()" class="signal-btn">Print Resume</button>
-          <a href="/" class="inline-flex items-center font-mono text-[10px] text-signal-white/30 tracking-widest uppercase hover:text-signal-white transition-colors">← Portfolio</a>
-        </div>
-
-      </div><!-- /left col -->
-
-      <!-- ── RIGHT column: Stack + Education ──────────────────────── -->
-      <div class="min-w-0">
-
-        <!-- Stack -->
-        <section class="resume-section">
-          <StackSection />
-        </section>
-
-        <!-- Education -->
-        <section class="resume-section">
-          <div class="surface-cyan px-5 py-3 mb-4">
-            <h2 class="font-display font-black text-signal-black uppercase italic tracking-tighter leading-none" style="font-size:clamp(1.2rem,2.5vw,2rem)">Education</h2>
-          </div>
-          <div class="space-y-4">
-            {keyEdu.map(item => (
-              <div class="border-t border-signal-white/8 pt-4">
-                <div class="flex justify-between items-baseline gap-3 mb-0.5">
-                  <h3 class="font-black text-signal-white uppercase italic tracking-tight text-[12px]">{item.institution}</h3>
-                  <span class="font-mono text-[9px] text-signal-white/25 shrink-0">{item.year}</span>
-                </div>
-                <p class="font-mono text-[10px] text-signal-amber/60 uppercase tracking-wider">{item.program}</p>
-                {item.gpa && <p class="font-mono text-[9px] text-signal-white/25 mt-0.5">{item.gpa}</p>}
-              </div>
-            ))}
-          </div>
-        </section>
-
-      </div><!-- /resume-right -->
-
-    </div><!-- /resume-body -->
+    <footer class="mt-10 flex flex-wrap gap-4 border-t border-line pt-6 text-small print-hidden">
+      <a href="/contact/" class="text-accent hover:text-accent-hover">Work with me</a>
+      <a href="/work/" class="text-muted hover:text-text">Work</a>
+      <a href="/about/" class="text-muted hover:text-text">About</a>
+    </footer>
   </div>
 </BaseLayout>
 
-<style>
-  /* ── Screen layout ──────────────────────────────────────────────── */
-  .resume-root {
-    min-height: 100vh;
-  }
-
-  .resume-max {
-    max-width: 1400px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-
-  .resume-section {
-    margin-bottom: 2rem;
-  }
-
-  .resume-entry {
-    border-top: 1px solid oklch(96% 0.005 258 / 0.08);
-    padding-top: 1rem;
-  }
-
-  .resume-logo {
-    width: 32px;
-    height: 32px;
-    background: oklch(18% 0.01 258);
-    border: 1px solid oklch(96% 0.005 258 / 0.1);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    flex-shrink: 0;
-  }
-
-  .resume-summary {
-    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
-  }
-
-  /* ── Print ──────────────────────────────────────────────────────── */
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 0.6cm 0.9cm;
-    }
-
-    /* Force color rendering */
-    *, *::before, *::after {
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-      animation: none !important;
-      transition: none !important;
-    }
-
-    /* Hide chrome */
-    .print\:hidden, nav, .scan-line, .signal-grid-bg {
-      display: none !important;
-    }
-
-    /* Root */
-    .resume-root {
-      background: oklch(9% 0.01 258) !important;
-      color: oklch(96% 0.005 258) !important;
-    }
-
-    /* Container: flush to page margins */
-    .resume-max {
-      max-width: 100% !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-
-    /* Header */
-    header {
-      background: oklch(13% 0.01 258 / 0.3) !important;
-      border-bottom: 3pt solid oklch(68% 0.21 46) !important;
-      padding: 8pt 0 !important;
-    }
-    header h1 {
-      font-size: 22pt !important;
-      line-height: 1 !important;
-      color: oklch(96% 0.005 258) !important;
-    }
-    header h1 span { color: oklch(68% 0.21 46) !important; font-size: inherit !important; }
-    header p, header div, header a {
-      color: oklch(96% 0.005 258 / 0.5) !important;
-      font-size: 7pt !important;
-    }
-
-    /* Body grid: same 2fr/1fr, just tighter */
-    .resume-max.grid {
-      gap: 8pt !important;
-      padding-top: 6pt !important;
-      padding-bottom: 0 !important;
-      grid-template-columns: 2fr 1fr !important;
-    }
-
-    /* Section spacing */
-    .resume-section { margin-bottom: 6pt !important; }
-    .resume-entry {
-      padding-top: 4pt !important;
-      break-inside: avoid;
-    }
-    .resume-logo {
-      width: 24px !important;
-      height: 24px !important;
-    }
-    .resume-summary {
-      font-size: 8pt !important;
-      margin-bottom: 5pt !important;
-      padding-top: 4pt !important;
-    }
-
-    /* Section header bands */
-    .surface-cyan  { background: oklch(72% 0.18 195) !important; padding: 3pt 6pt !important; margin-bottom: 4pt !important; }
-    .surface-amber { background: oklch(78% 0.16 72)  !important; padding: 3pt 6pt !important; margin-bottom: 4pt !important; }
-    .surface-cyan h2, .surface-amber h2 { color: oklch(9% 0.01 258) !important; font-size: 11pt !important; }
-
-    /* Type scale */
-    h3, h4  { font-size: 8pt !important; break-after: avoid; color: oklch(96% 0.005 258) !important; }
-    p, li   { font-size: 7.5pt !important; }
-    .font-mono { font-size: 6.5pt !important; }
-
-    /* Accent colors */
-    .text-signal-cyan   { color: oklch(72% 0.18 195) !important; }
-    .text-signal-amber  { color: oklch(78% 0.16 72)  !important; }
-    .text-signal-orange { color: oklch(68% 0.21 46)  !important; }
-    .text-signal-white\/55, .text-signal-white\/70 { color: oklch(96% 0.005 258 / 0.65) !important; }
-    .text-signal-white\/25, .text-signal-white\/30 { color: oklch(96% 0.005 258 / 0.4)  !important; }
-    .text-signal-white  { color: oklch(96% 0.005 258) !important; }
-    .text-signal-cyan\/60 { color: oklch(72% 0.18 195 / 0.7) !important; }
-    .text-signal-amber\/60 { color: oklch(78% 0.16 72 / 0.75) !important; }
-
-    /* Tech tag */
-    .bg-signal-cyan\/5   { background: oklch(72% 0.18 195 / 0.06) !important; }
-    .border-signal-cyan\/15 { border-color: oklch(72% 0.18 195 / 0.2) !important; }
-    .bg-signal-white\/5  { background: oklch(96% 0.005 258 / 0.04) !important; }
-    .bg-signal-black { background: oklch(9% 0.01 258) !important; }
-
-    /* Spacing */
-    .space-y-6 > * + * { margin-top: 4pt !important; }
-    .space-y-4 > * + * { margin-top: 3pt !important; }
-    .gap-px { gap: 0.5pt !important; }
-    .p-4   { padding: 4pt !important; }
-    .mb-2  { margin-bottom: 1.5pt !important; }
-    .mb-6  { margin-bottom: 4pt !important; }
-    .mb-0\.5 { margin-bottom: 1pt !important; }
-    .mb-1\.5  { margin-bottom: 1pt !important; }
-    .mt-1\.5  { margin-top: 1pt !important; }
-    .pt-4   { padding-top: 3pt !important; }
-    .pt-5   { padding-top: 4pt !important; }
-    .px-5   { padding-left: 0 !important; padding-right: 0 !important; }
-    .gap-3  { gap: 2pt !important; }
-    .gap-1  { gap: 1pt !important; }
-
-    /* Page breaks — never force entire sections to a new page */
-    h2 { break-after: avoid; }
-
-    /* Links */
-    a[href] { color: oklch(96% 0.005 258 / 0.5) !important; text-decoration: none !important; }
-
-    /* Misc */
-    * { box-shadow: none !important; text-shadow: none !important; overflow-wrap: break-word !important; }
-    .overflow-hidden { overflow: visible !important; }
-    .border-t { border-color: oklch(96% 0.005 258 / 0.1) !important; }
-
-    /* Scroll reveal fix */
-    .scroll-reveal, .scroll-reveal-stagger .scroll-reveal {
-      opacity: 1 !important; transform: none !important; animation: none !important;
-    }
-
-    /* Stack bento: component handles its own print (flex tag-cloud) */
-    .stack-bento { break-inside: avoid; }
-  }
-</style>
+<script>
+  document.querySelector("[data-print]")?.addEventListener("click", () => {
+    window.print();
+  });
+</script>

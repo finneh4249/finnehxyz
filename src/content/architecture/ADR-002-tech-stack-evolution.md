@@ -1,61 +1,63 @@
 ---
-title: "ADR-002: Tech Stack Evolution (HTML -> React -> Astro)"
+title: "ADR-002: Tech stack evolution (static HTML to Astro 7)"
+description: "Why the site moved from static HTML and React to Astro, and why it stays static."
 status: "ACCEPTED"
-date: "2025-11-27"
+date: 2025-11-27
+updatedDate: 2026-11-09
 author: "Ethan Cornwill"
-tags: ["Architecture", "Tech Stack", "React", "Astro", "Migration"]
+tags: ["Architecture", "Tech Stack", "Astro", "Migration"]
 ---
 
 ## Context
 
-The portfolio project has undergone significant evolution since its inception. Understanding this history is crucial for current maintenance and future architectural decisions.
+The site has changed shape four times.
 
-### Phase 1: Static HTML/CSS/JS (2024)
+### Phase 1: Static HTML, CSS and JavaScript (2024)
 
-**Initial State:** The project started as a simple, static website built with vanilla HTML, CSS, and JavaScript.
-**Pros:** Extremely fast, zero build step, simple deployment.
-**Cons:** Hard to maintain as the site grew, code duplication (header/footer), lack of component reusability.
+The first version was a set of hand-written pages. It loaded fast and had no build step. It also duplicated navigation, metadata and project markup on every page.
 
-### Phase 2: React Integration (Early 2025)
+### Phase 2: React (early 2025)
 
-**Transition:** To address maintainability and enable more complex interactions, the project was refactored to use React.
-**Pros:** Component-based architecture, rich ecosystem, declarative UI state management.
-**Cons:** Introduced a heavy JavaScript bundle, client-side rendering (CSR) impact on SEO and initial load performance, complex build configuration.
+React made reusable components possible. It also added a framework runtime and a build pipeline to a site with no stateful islands. The bundle was shipped whether a page needed it or not.
 
-### Phase 3: Astro Migration (Late 2025)
+### Phase 3: Astro 5 (late 2025)
 
-**Current State:** The project was migrated to Astro to combine the best of both worlds.
-**Pros:**
+Astro moved rendering to build time and kept client JavaScript for genuinely interactive components. The site adopted MDX for writing, content collections and a static output. Three design systems accumulated during this period, and only one of them was still reachable.
 
-- **Islands Architecture:** Zero JavaScript by default, hydrating only interactive components (React) when needed.
-- **Performance:** Static Site Generation (SSG) ensures optimal performance and SEO.
-- **Flexibility:** Ability to use React components (`<ProjectModal />`, `<SearchFilter />`) alongside static Astro components (`<Hero />`, `<SEO />`).
-- **Content Collections:** Type-safe content management for blog posts and architectural records.
+### Phase 4: Astro 7 and Tailwind 4 (2026)
+
+Astro 5 carried a critical XSS advisory. Tailwind 3 needed a PostCSS pipeline and a second token file. The presentation layer had 29 unreachable components and classes from abandoned palettes still referenced by live pages.
 
 ## Decision
 
-We have standardized on **Astro** as the core framework, with **React** used selectively for interactive islands.
+The site is a static Astro 7 build, styled with Tailwind 4 through `@tailwindcss/vite`.
 
-**Key Architectural Principles:**
+- No React runtime. There are no React islands.
+- One OKLCH token set in `src/styles/global.css`.
+- Astro-native components derived from shadcn/ui patterns where those patterns fit, without installing React.
+- MDX content collections for work, writing and notes.
+- Cloudflare Pages for hosting, with Pages Functions for the enquiry endpoint and the first-party event beacon.
+- Self-hosted Geist and JetBrains Mono. No Google Fonts request.
+- No client JavaScript except the mobile menu, the form, analytics and a print action.
 
-1.  **Static First:** Default to static HTML generation (`.astro` components).
-2.  **Interactive Islands:** Use React only for components requiring complex state or user interaction (e.g., filtering, modals).
-3.  **Type Safety:** Enforce TypeScript across all data layers (Content Collections, Props).
-4.  **Asset Optimization:** Leverage Astro's built-in asset processing.
+The shadcn recommendation was evaluated and adapted. shadcn's React implementation is not appropriate for a site with no React islands. Its component anatomy, variant conventions and accessible interaction states are useful, so the components in `src/components/` follow those patterns in Astro.
 
 ## Consequences
 
 ### Positive
 
-- **Best-in-Class Performance:** Near-perfect Lighthouse scores due to minimal JS payload.
-- **Maintainability:** Clear separation of concerns between content (Markdown/MDX) and presentation.
-- **Scalability:** The architecture supports adding new sections (like this Architecture log) without increasing bundle size.
+- The build is smaller and has fewer moving parts.
+- One token system and one component layer replace three palettes.
+- The content model is deterministic; no GitHub API call during the build.
+- Dependency upgrades are reviewable and the lockfile is committed.
+- The site can be hosted for free on Cloudflare Pages.
 
 ### Negative
 
-- **Learning Curve:** Requires understanding the "Islands" mental model (server vs. client execution).
-- **Complexity:** Managing communication between islands can be more complex than a single-page app (SPA).
+- Some interactive primitives are hand-written rather than imported. They need accessibility testing.
+- MDX content authors are tied to the frontmatter schema.
+- A future interactive case-study demo may justify a small client island, but not a React application.
 
 ## Status
 
-Accepted and Implemented.
+Accepted. Phase 2 implemented the migration on a branch. Production deployment requires a separate release approval.

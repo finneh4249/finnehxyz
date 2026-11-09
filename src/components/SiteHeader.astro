@@ -1,0 +1,162 @@
+---
+import Logo from "./Logo.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+
+const path = Astro.url.pathname;
+const links = [
+  { href: "/work/", label: "Work" },
+  { href: "/services/", label: "Services" },
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/about/", label: "About" },
+  { href: "/writing/", label: "Writing" },
+];
+
+function isActive(href: string) {
+  return href === "/" ? path === "/" : path.startsWith(href);
+}
+---
+
+<header class="site-header sticky top-0 z-50 border-b border-line bg-bg/92 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-5 md:px-8">
+    <a href="/" class="inline-flex min-h-11 items-center">
+      <Logo />
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "inline-flex min-h-11 items-center text-small transition-colors duration-150",
+              isActive(link.href) ? "text-text" : "text-muted hover:text-text",
+            ]}
+            aria-current={isActive(link.href) ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden lg:block">
+      <Button href="/contact/" size="sm" analytics="Work with me" analyticsLocation="header">
+        Work with me
+        <Icon name="arrow-right" class="size-4" />
+      </Button>
+    </div>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <div class="hidden sm:block">
+        <Button
+          href="/contact/"
+          size="sm"
+          analytics="Work with me"
+          analyticsLocation="header-mobile"
+        >
+          Work with me
+        </Button>
+      </div>
+      <button
+        type="button"
+        id="menu-open"
+        class="grid size-11 place-items-center rounded-control border border-line text-muted hover:border-accent hover:text-text"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" class="size-5" />
+      </button>
+    </div>
+  </div>
+
+  <noscript>
+    <nav class="flex gap-4 overflow-x-auto border-t border-line px-5 py-3 lg:hidden" aria-label="Main navigation">
+      {links.map((link) => <a href={link.href} class="whitespace-nowrap py-2 text-small text-muted">{link.label}</a>)}
+      <a href="/contact/" class="whitespace-nowrap py-2 text-small text-accent">Work with me</a>
+    </nav>
+  </noscript>
+</header>
+
+<dialog
+  id="mobile-menu"
+  class="m-0 ml-auto h-dvh w-full max-w-sm border-l border-line bg-bg p-5 text-text"
+  aria-labelledby="mobile-menu-title"
+>
+  <div class="flex items-center justify-between">
+    <h2 id="mobile-menu-title" class="font-mono text-label uppercase tracking-[0.14em] text-muted">Menu</h2>
+    <button
+      type="button"
+      id="menu-close"
+      class="grid size-11 place-items-center rounded-control border border-line text-muted hover:border-accent hover:text-text"
+      aria-label="Close menu"
+    >
+      <Icon name="close" class="size-5" />
+    </button>
+  </div>
+
+  <nav class="mt-8 flex flex-col" aria-label="Mobile navigation">
+    {
+      links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "flex min-h-12 items-center border-b border-line text-[1.125rem]",
+            isActive(link.href) ? "text-text" : "text-muted",
+          ]}
+          aria-current={isActive(link.href) ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="mt-8 space-y-4">
+    <Button href="/contact/" class="w-full" analytics="Work with me" analyticsLocation="mobile-menu">
+      Work with me
+      <Icon name="arrow-right" class="size-4" />
+    </Button>
+    <a href="mailto:ethan@finneh.xyz" class="flex min-h-11 items-center gap-2 text-small text-muted hover:text-text" data-analytics="email_click" data-analytics-location="mobile-menu">
+      <Icon name="mail" class="size-4" />
+      ethan@finneh.xyz
+    </a>
+    <a href="/resume/" class="flex min-h-11 items-center gap-2 text-small text-muted hover:text-text">Resume</a>
+  </div>
+</dialog>
+
+<style>
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(2px);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#mobile-menu");
+  const openButton = document.querySelector<HTMLButtonElement>("#menu-open");
+  const closeButton = document.querySelector<HTMLButtonElement>("#menu-close");
+
+  function openMenu() {
+    dialog?.showModal();
+    document.documentElement.classList.add("overflow-hidden");
+    closeButton?.focus();
+  }
+
+  function closeMenu() {
+    dialog?.close();
+    document.documentElement.classList.remove("overflow-hidden");
+    openButton?.focus();
+  }
+
+  openButton?.addEventListener("click", openMenu);
+  closeButton?.addEventListener("click", closeMenu);
+  dialog?.addEventListener("close", () => {
+    document.documentElement.classList.remove("overflow-hidden");
+    openButton?.focus();
+  });
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) closeMenu();
+  });
+</script>

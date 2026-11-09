@@ -1,47 +1,46 @@
 ---
-title: "ADR-001: Migrate to Astro Image Component"
+title: "ADR-001: Self-hosted images through Astro's asset pipeline"
+description: "Use Astro's image pipeline for local assets, with explicit dimensions and no onerror fallbacks."
 status: "ACCEPTED"
-date: "2025-11-27"
+date: 2025-11-27
+updatedDate: 2026-11-09
 author: "Ethan Cornwill"
 tags: ["Architecture", "Performance", "Images", "Astro"]
 ---
 
 ## Context
 
-The portfolio website previously used standard HTML `<img>` tags for displaying images, including the main profile image in the Hero section. This approach lacked automatic optimization features such as:
+An earlier version of this record claimed the site had migrated to Astro's `<Image />` component. It had not. Production still used raw `<img>` tags, several image paths returned 404, and project cards hid the failure with `onerror`. The favicon and Open Graph image pointed at the same missing file.
 
-- **Format conversion:** Serving modern formats like WebP or AVIF based on browser support.
-- **Responsive sizing:** Generating multiple resolutions for different device pixel ratios (DPR) and screen sizes.
-- **Lazy loading:** Deferring off-screen images to improve initial page load time.
-- **Layout Shift Prevention:** Explicitly defining dimensions to prevent Cumulative Layout Shift (CLS).
-
-The profile image (`ethan.jpg`) was a static asset that was not optimized for performance, potentially impacting Core Web Vitals.
+The problem was not the decision. It was that the decision was recorded without being implemented or verified.
 
 ## Decision
 
-We decided to migrate the image handling strategy to use **Astro's built-in `<Image />` component** (`astro:assets`).
+All content images are local assets imported through Astro's asset pipeline. Pages use `<Image />` from `astro:assets` with:
 
-Specifically, we:
+- explicit width and height, or an aspect-ratio container;
+- responsive `widths` and a `sizes` value;
+- WebP output for photographic content;
+- meaningful alt text, or `alt=""` for decoration;
+- no `onerror` handlers.
 
-1.  Moved the source image from `public/` to `src/assets/images/` to enable build-time processing.
-2.  Replaced the `<img>` tag in `src/components/sections/Hero.astro` with the `<Image />` component.
-3.  Configured the component with explicit `width` and `height` attributes.
-4.  Utilized the `densities` prop to generate 1.5x and 2x variants for high-DPI displays.
+The genuine headshot is stored in `src/assets/images/`. Project covers that have no real screenshot use a typographic cover rendered in HTML rather than a fabricated image.
 
 ## Consequences
 
 ### Positive
 
-- **Improved Performance:** Images are now automatically optimized and served in the most efficient format (WebP/AVIF).
-- **Better UX:** High-DPI support ensures crisp images on Retina displays without serving unnecessarily large files to standard screens.
-- **Reduced CLS:** Explicit dimensions prevent layout shifts during loading.
-- **Developer Experience:** Astro handles the complexity of generating `srcset` and `sizes` attributes automatically.
+- The build fails if an imported asset is missing, instead of shipping a broken image.
+- Images have dimensions, so they no longer collapse or shift the layout.
+- Modern formats and responsive sources are generated once at build time.
+- The favicon and Open Graph image are real files in `public/`, checked by the build.
 
 ### Negative
 
-- **Build Time:** Image processing happens at build time, which may slightly increase the build duration, though this is negligible for the current number of assets.
-- **Migration Effort:** Requires moving assets to `src/` and updating import paths.
+- Content authors must import images rather than pasting a public path.
+- The build is slower when many image variants are generated.
+- A genuine screenshot still has to be supplied for a project before it can look like one.
 
 ## Status
 
-Accepted and Implemented.
+Accepted and implemented in the Phase 2 redesign. The production build is checked for asset references and broken paths.

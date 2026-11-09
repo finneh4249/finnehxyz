@@ -31,3 +31,6 @@ dist-ssr
 
 **/sparc/**
 
+
+# Wrangler local state
+.wrangler

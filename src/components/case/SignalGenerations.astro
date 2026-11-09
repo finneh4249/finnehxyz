@@ -1,0 +1,66 @@
+---
+const generations = [
+  {
+    name: "Meat Grinder",
+    years: "Jul 2026",
+    runtime: "Single Node process",
+    state: "Local process state",
+    publishing: "Generate, render, publish",
+    boundary: "No queue or durable recovery",
+  },
+  {
+    name: "Signal 1.x",
+    years: "Jul 2026 →",
+    runtime: "Cloudflare Worker + Hono",
+    state: "D1 posts and approvals, KV cursors",
+    publishing: "Scheduler + Mastodon, Bluesky, Facebook",
+    boundary: "Live; repository revision not verified",
+  },
+  {
+    name: "Signal 2.0",
+    years: "Nov 2026",
+    runtime: "Bun API + worker + web",
+    state: "PostgreSQL, Drizzle, BullMQ outbox",
+    publishing: "Sandbox adapter + reconciliation",
+    boundary: "Verified in sandbox, not live",
+  },
+];
+---
+
+<div class="not-prose my-8 overflow-hidden rounded-card border border-line bg-surface">
+  <div class="border-b border-line px-5 py-4">
+    <p class="font-mono text-label uppercase tracking-[0.12em] text-subtle">Architecture comparison</p>
+    <p class="mt-1 text-small text-muted">Three generations, three operating models. The 2.0 rebuild removed Redis and kept the queue beside the data.</p>
+  </div>
+  <div class="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+    {
+      generations.map((generation, index) => (
+        <div class:list={["p-5", index === 2 && "md:border-l-accent/40"]}>
+          <div class="flex items-baseline justify-between gap-3">
+            <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-accent">0{index + 1}</p>
+            <p class="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-subtle">{generation.years}</p>
+          </div>
+          <p class="mt-2 text-h3 text-text">{generation.name}</p>
+          <dl class="mt-4 space-y-3 text-small">
+            <div>
+              <dt class="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-subtle">Runtime</dt>
+              <dd class="mt-0.5 text-muted">{generation.runtime}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-subtle">State</dt>
+              <dd class="mt-0.5 text-muted">{generation.state}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-subtle">Publishing</dt>
+              <dd class="mt-0.5 text-muted">{generation.publishing}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-subtle">Boundary</dt>
+              <dd class="mt-0.5 text-muted">{generation.boundary}</dd>
+            </div>
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+</div>

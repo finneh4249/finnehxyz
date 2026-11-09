@@ -1,0 +1,61 @@
+---
+title: "Zetto"
+summary: "Voice-first Japanese practice built on a persistent WebSocket to Gemini 2.5 Flash, with per-word mastery tracking."
+role: "Design, implementation"
+timeline: "2025, ongoing"
+status: "development"
+stack: ["Next.js", "TypeScript", "Gemini 2.5 Flash", "Cloudflare KV"]
+repo: "https://github.com/Axion-AU/zetto"
+order: 5
+year: 2025
+discipline: "AI"
+evidence:
+  - "Public repository"
+  - "Working application in active development"
+---
+
+## Problem
+
+Most language apps test recognition. A multiple-choice quiz can tell you that a learner recognises a word without telling you whether they can produce it in a conversation. Zetto is built around speaking: one sentence at a time, with the model responding in a persistent audio stream.
+
+The learning loop runs three tracks in parallel: fill-in-the-blank exercises, semantic prompts and open roleplay. Per-word mastery is stored against the learner, and the difficulty mix is recalibrated weekly.
+
+## Constraints
+
+Conversational rhythm breaks if every turn waits for a request and response. Audio has to stream over a persistent connection. The latency measurement has to run client-side, or the measurement itself adds the delay it is trying to detect. The UI has to track which kanji have already shown reading aids without re-rendering the conversation.
+
+## My contribution
+
+I designed and built Zetto. The repository is public. The application is in active development as a personal study tool, not a launched commercial product.
+
+## Architecture and decisions
+
+### Stream audio over a WebSocket
+
+Zetto uses Gemini 2.5 Flash over a persistent WebSocket rather than a REST request per turn. REST adds a round trip that is visible in conversation. The trade is more connection state and a harder recovery path when the socket drops.
+
+### Measure response latency in the client
+
+How quickly a learner answers is part of the difficulty signal. The timer runs in an AudioWorklet so it does not add a network round trip to the number it is measuring. Fast replies escalate complexity; slow replies trigger a hint without stopping the conversation.
+
+### Store mastery per word, not per lesson
+
+Cloudflare KV holds per-word mastery scores. The UI logs a struggle when a learner taps a word, and furigana hides after the second appearance of a kanji in a session. The goal is active recall rather than passive recognition.
+
+### Calibrate weekly
+
+A short weekly session adjusts the N4/N5 difficulty ratio from the previous week's performance. The learner sees the change; the system does not silently move the goalposts.
+
+## Implementation
+
+Next.js 15 and TypeScript provide the app. Gemini 2.5 Flash handles the conversation. Cloudflare KV stores mastery. TanStack Query manages server state. Supabase provides persistence. The interface shows one sentence at a time and keeps the audio path separate from the render path.
+
+## Verification and limits
+
+The repository is public and the app runs. The architecture demonstrates sub-second conversational audio in a web app without native infrastructure.
+
+Not proven on this page: a measured latency benchmark, a measured cost comparison with Gemini Live, or learning outcomes. The cost architecture was an estimate, not a published benchmark. Zetto is a personal tool in development, not evidence of commercial traction.
+
+## Lessons
+
+Latency is an architecture decision, not a prompt setting. If the measurement runs through the same round trip as the conversation, you are measuring the wrong thing.

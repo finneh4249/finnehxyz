@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /thanks/
+Disallow: /403/
+Disallow: /404
+Disallow: /500
+Disallow: /503/
+
+Sitemap: https://finneh.xyz/sitemap-index.xml

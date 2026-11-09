@@ -1,0 +1,282 @@
+---
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  defaultType?: "project" | "career";
+}
+
+const { defaultType = "project" } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<form id="enquiry-form" action="/api/enquiry" method="post" novalidate class="space-y-5">
+  <input type="hidden" name="startedAt" value="" data-started-at />
+  <input type="hidden" name="context" value="" data-context />
+
+  <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+    <label for="company">Company</label>
+    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div
+    data-form-error
+    role="alert"
+    hidden
+    class="rounded-control border border-danger/50 bg-danger/10 px-4 py-3 text-small text-text"
+  >
+    <p data-form-error-message>That did not send. Try again, or email <a class="text-accent underline" href="mailto:ethan@finneh.xyz">ethan@finneh.xyz</a> directly.</p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="mb-2 block text-small text-muted">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        maxlength="120"
+        autocomplete="name"
+        aria-describedby="name-error"
+        class="h-11 w-full rounded-[8px] border border-line bg-surface-2 px-3 text-body text-text placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+      />
+      <p id="name-error" data-error-for="name" class="mt-1.5 hidden text-small text-danger"></p>
+    </div>
+
+    <div>
+      <label for="email" class="mb-2 block text-small text-muted">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        maxlength="254"
+        autocomplete="email"
+        aria-describedby="email-error"
+        class="h-11 w-full rounded-[8px] border border-line bg-surface-2 px-3 text-body text-text placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+      />
+      <p id="email-error" data-error-for="email" class="mt-1.5 hidden text-small text-danger"></p>
+    </div>
+  </div>
+
+  <div>
+    <label for="type" class="mb-2 block text-small text-muted">This is about</label>
+    <select
+      id="type"
+      name="type"
+      class="h-11 w-full rounded-[8px] border border-line bg-surface-2 px-3 text-body text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+    >
+      <option value="project" selected={defaultType === "project"}>A project or piece of work</option>
+      <option value="career" selected={defaultType === "career"}>A role or hiring conversation</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class="mb-2 block text-small text-muted">What are you trying to build?</label>
+    <textarea
+      id="message"
+      name="message"
+      required
+      minlength="20"
+      maxlength="5000"
+      rows="6"
+      aria-describedby="message-help message-error"
+      class="w-full rounded-[8px] border border-line bg-surface-2 px-3 py-3 text-body text-text placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+      placeholder="The problem, the deadline, and anything already in place. A short brief is enough."
+    ></textarea>
+    <p id="message-help" class="mt-1.5 text-small text-subtle">A few sentences is enough. Do not include passwords or personal records.</p>
+    <p id="message-error" data-error-for="message" class="mt-1.5 hidden text-small text-danger"></p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="budget" class="mb-2 block text-small text-muted">Budget range <span class="text-subtle">(optional)</span></label>
+      <select
+        id="budget"
+        name="budget"
+        class="h-11 w-full rounded-[8px] border border-line bg-surface-2 px-3 text-body text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+      >
+        <option value="">Not sure yet</option>
+        <option value="under-3k">Under A$3,000</option>
+        <option value="3k-10k">A$3,000 to A$10,000</option>
+        <option value="10k-30k">A$10,000 to A$30,000</option>
+        <option value="30k-plus">A$30,000+</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="source" class="mb-2 block text-small text-muted">How did you find me? <span class="text-subtle">(optional)</span></label>
+      <input
+        id="source"
+        name="source"
+        type="text"
+        maxlength="200"
+        autocomplete="off"
+        class="h-11 w-full rounded-[8px] border border-line bg-surface-2 px-3 text-body text-text placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+        placeholder="Referral, search, LinkedIn, a project"
+      />
+    </div>
+  </div>
+
+  {
+    turnstileSiteKey && (
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark"></div>
+    )
+  }
+
+  <div class="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+    <Button type="submit" analytics="Send enquiry" analyticsLocation="contact-form">
+      <span data-submit-label>Send enquiry</span>
+      <Icon name="arrow-right" class="size-4" />
+    </Button>
+    <p class="max-w-[36ch] text-small text-subtle">
+      I reply within two business days. No newsletter, no sequence.
+    </p>
+  </div>
+
+  <p class="text-small text-subtle">
+    Your message goes to my inbox and nowhere else. See the
+    <a href="/privacy/" class="text-accent underline underline-offset-2 hover:no-underline">privacy note</a>.
+  </p>
+</form>
+
+<div
+  data-form-success
+  role="status"
+  tabindex="-1"
+  hidden
+  class="rounded-card border border-terminal/40 bg-surface p-6"
+>
+  <p class="font-mono text-label uppercase tracking-[0.14em] text-terminal">Enquiry received</p>
+  <h2 class="mt-3 text-h3 text-text">Thanks. Your message is with me.</h2>
+  <p class="mt-2 max-w-[52ch] text-body text-muted">
+    I reply within two business days. If it is urgent, email
+    <a href="mailto:ethan@finneh.xyz" class="text-accent underline underline-offset-2">ethan@finneh.xyz</a>.
+  </p>
+</div>
+
+{
+  turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  )
+}
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#enquiry-form");
+  const success = document.querySelector<HTMLElement>("[data-form-success]");
+  const errorBox = document.querySelector<HTMLElement>("[data-form-error]");
+  const errorMessage = document.querySelector<HTMLElement>("[data-form-error-message]");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const submitLabel = form?.querySelector<HTMLElement>("[data-submit-label]");
+
+  if (form) {
+    const startedAt = form.querySelector<HTMLInputElement>("[data-started-at]");
+    if (startedAt) startedAt.value = String(Date.now());
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedType = params.get("type");
+    const typeField = form.elements.namedItem("type") as HTMLSelectElement | null;
+    if (typeField && (requestedType === "project" || requestedType === "career")) {
+      typeField.value = requestedType;
+    }
+    const contextField = form.querySelector<HTMLInputElement>("[data-context]");
+    if (contextField) contextField.value = params.get("source") ?? params.get("context") ?? "";
+
+    function showFieldError(field: string, message: string) {
+      const node = form?.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+      const input = form?.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${field}"]`);
+      if (node) {
+        node.textContent = message;
+        node.hidden = false;
+      }
+      input?.setAttribute("aria-invalid", "true");
+    }
+
+    function clearFieldErrors() {
+      form?.querySelectorAll<HTMLElement>("[data-error-for]").forEach((node) => {
+        node.hidden = true;
+        node.textContent = "";
+      });
+      form?.querySelectorAll("[aria-invalid]").forEach((node) => node.removeAttribute("aria-invalid"));
+    }
+
+    function validate() {
+      clearFieldErrors();
+      if (errorBox) errorBox.hidden = true;
+      let valid = true;
+      const name = form?.elements.namedItem("name") as HTMLInputElement | null;
+      const email = form?.elements.namedItem("email") as HTMLInputElement | null;
+      const message = form?.elements.namedItem("message") as HTMLTextAreaElement | null;
+
+      if (!name?.value.trim()) {
+        showFieldError("name", "Enter your name.");
+        valid = false;
+      }
+      if (!email?.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        showFieldError("email", "Enter an email address I can reply to.");
+        valid = false;
+      }
+      if (!message?.value.trim() || message.value.trim().length < 20) {
+        showFieldError("message", "Add a little more detail, at least 20 characters.");
+        valid = false;
+      }
+      return valid;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!validate()) {
+        form.querySelector<HTMLElement>("[aria-invalid='true']")?.focus();
+        return;
+      }
+
+      if (submit) submit.disabled = true;
+      if (submit) submit.setAttribute("aria-busy", "true");
+      if (submitLabel) submitLabel.textContent = "Sending";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+
+        const payload = await response.json().catch(() => ({}));
+
+        if (!response.ok || !payload.ok) {
+          const code = payload.code;
+          if (errorBox && errorMessage) {
+            errorMessage.textContent =
+              code === "delivery_unconfigured"
+                ? "The form is not connected to email delivery yet. Email ethan@finneh.xyz directly and I will reply."
+                : payload.error || "That did not send. Try again, or email ethan@finneh.xyz directly.";
+            errorBox.hidden = false;
+          }
+          return;
+        }
+
+        const data = new FormData(form);
+        window.finnehTrack?.("enquiry_submitted", {
+          type: data.get("type"),
+          budget: data.get("budget"),
+        });
+
+        form.hidden = true;
+        if (success) {
+          success.hidden = false;
+          success.focus();
+        }
+      } catch {
+        if (errorBox && errorMessage) {
+          errorMessage.textContent = "That did not send. Check your connection or email ethan@finneh.xyz directly.";
+          errorBox.hidden = false;
+        }
+      } finally {
+        if (submit) submit.disabled = false;
+        if (submit) submit.removeAttribute("aria-busy");
+        if (submitLabel) submitLabel.textContent = "Send enquiry";
+      }
+    });
+  }
+</script>

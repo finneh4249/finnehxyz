@@ -1,0 +1,62 @@
+---
+const steps = [
+  {
+    from: "Editor",
+    to: "API",
+    text: "Approve the exact Post revision, variants and media hash.",
+  },
+  {
+    from: "API",
+    to: "PostgreSQL",
+    text: "Write the publication intent and an outbox row in one transaction.",
+  },
+  {
+    from: "Dispatcher",
+    to: "PostgreSQL",
+    text: "Claim due outbox rows with FOR UPDATE SKIP LOCKED.",
+  },
+  {
+    from: "Dispatcher",
+    to: "BullMQ",
+    text: "Enqueue a stable job ID. A recovery sweep re-enqueues missing jobs and expired leases.",
+  },
+  {
+    from: "Worker",
+    to: "Platform",
+    text: "Call the account adapter and record every attempt.",
+  },
+  {
+    from: "Worker",
+    to: "PostgreSQL",
+    text: "Write the receipt, or hold an ambiguous outcome instead of retrying blindly.",
+  },
+  {
+    from: "Operator",
+    to: "PostgreSQL",
+    text: "Reconcile the hold, then reschedule, retry or cancel with a recorded reason.",
+  },
+];
+---
+
+<div class="not-prose my-8 overflow-hidden rounded-card border border-line bg-surface">
+  <div class="border-b border-line px-5 py-4">
+    <p class="font-mono text-label uppercase tracking-[0.12em] text-subtle">Publication sequence</p>
+    <p class="mt-1 text-small text-muted">The queue is an envelope, not the source of truth. Failure stays visible.</p>
+  </div>
+  <ol class="divide-y divide-line">
+    {
+      steps.map((step, index) => (
+        <li class="grid gap-2 px-5 py-4 sm:grid-cols-[2.25rem_11rem_1fr] sm:items-baseline sm:gap-4">
+          <span class="font-mono text-[0.7rem] text-accent">0{index + 1}</span>
+          <span class="font-mono text-[0.65rem] uppercase leading-snug tracking-[0.08em] text-subtle">
+            {step.from} <span class="text-subtle">→</span> {step.to}
+          </span>
+          <span class="max-w-[58ch] text-small text-muted">{step.text}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="border-t border-line px-5 py-3 text-small text-subtle">
+    An ambiguous platform result becomes a hold. A lost response is not proof of failure, and a retry is not proof of success.
+  </p>
+</div>

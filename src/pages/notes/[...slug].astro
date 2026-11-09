@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Prose from "../../components/Prose.astro";
+import Tag from "../../components/Tag.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("notes");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+
+const isoDate = data.pubDate.toISOString().slice(0, 10);
+const updated = data.updatedDate?.toISOString().slice(0, 10);
+
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://finneh.xyz/" },
+      { "@type": "ListItem", position: 2, name: "Notes", item: "https://finneh.xyz/notes/" },
+      { "@type": "ListItem", position: 3, name: data.title, item: `https://finneh.xyz/notes/${post.id}/` },
+    ],
+  },
+  {
+    "@type": "Article",
+    headline: data.title,
+    description: data.description,
+    author: { "@id": "https://finneh.xyz/#person" },
+    publisher: { "@id": "https://finneh.xyz/#person" },
+    datePublished: isoDate,
+    dateModified: updated ?? isoDate,
+    mainEntityOfPage: `https://finneh.xyz/notes/${post.id}/`,
+    keywords: data.tags,
+  },
+];
+---
+
+<BaseLayout title={`${data.title} | Ethan Cornwill`} description={data.description} type="article" schema={schema}>
+  <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
+    <Breadcrumbs
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Notes", href: "/notes/" },
+        { label: data.title },
+      ]}
+    />
+  </div>
+
+  <article class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <header class="max-w-[68ch]">
+      <div class="flex flex-wrap items-center gap-3">
+        <time datetime={data.pubDate.toISOString()} class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+          {isoDate}
+        </time>
+        {data.tags.slice(0, 3).map((tag) => <Tag label={tag} />)}
+      </div>
+      <h1 class="mt-4 text-h1 text-text">{data.title}</h1>
+      <p class="mt-4 text-body-lg text-muted">{data.description}</p>
+      <p class="mt-4 text-small text-subtle">
+        Personal writing. The engineering work is at <a href="/work/" class="text-muted underline underline-offset-2 hover:text-text">Work</a>.
+      </p>
+    </header>
+
+    <div class="mt-10 border-t border-line pt-8">
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+  </article>
+</BaseLayout>

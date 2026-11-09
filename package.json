@@ -1,45 +1,36 @@
 {
-  "name": "portfolio-astro",
+  "name": "finnehxyz",
   "private": true,
-  "version": "1.4.0",
+  "version": "2.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:cf": "wrangler pages dev dist",
     "check": "astro check",
+    "check:links": "node scripts/check-links.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "verify": "npm run check && npm run build && npm run check:links && npm run check:seo && npm run check:redirects",
+    "assets": "node scripts/generate-assets.mjs",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.6",
-    "@astrojs/mdx": "^4.3.10",
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/tailwind": "^6.0.2",
-    "astro": "^5.15.7",
-    "astro-icon": "^1.1.5",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "swiper": "^11.2.5",
-    "typescript": "^5.9.3"
+    "@astrojs/mdx": "^8.1.3",
+    "@astrojs/rss": "^4.0.12",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.7"
   },
   "devDependencies": {
-    "@eslint/js": "^9.21.0",
-    "@iconify-json/mdi": "^1.2.3",
-    "@nuasite/agent-summary": "^0.0.37",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "@vitejs/plugin-react": "^4.2.1",
-    "autoprefixer": "^10.4.21",
-    "daisyui": "^5.0.6",
-    "eslint": "^9.21.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "globals": "^15.15.0",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^3.3.5",
-    "vite": "^6.2.0"
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.114.0"
   }
 }

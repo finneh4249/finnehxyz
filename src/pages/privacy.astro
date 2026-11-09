@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+---
+
+<BaseLayout
+  title="Privacy note"
+  description="What this site collects, why, and where it goes. No cookies and no advertising trackers."
+>
+  <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Privacy" }]} />
+  </div>
+
+  <article class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <h1 class="text-h1 text-text">Privacy</h1>
+    <div class="prose-article mt-6">
+      <p>
+        This site does not use cookies, advertising trackers or cross-site fingerprinting. It does
+        not sell or share personal information.
+      </p>
+
+      <h2>Enquiries</h2>
+      <p>
+        The contact form collects the name, email address and message you provide, plus any
+        optional budget range or source you choose to add. It also records the page you came from
+        so I know which work led to the enquiry. The message is delivered to my email inbox.
+      </p>
+      <p>
+        A structured record of the submission may be written to Cloudflare Worker logs for
+        reliability and spam checks. It contains the same fields as the form and no additional
+        tracking identifiers. I keep enquiries only as long as needed to respond and maintain a
+        record of the work.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        Pageviews, referrers, countries and Core Web Vitals are measured with Cloudflare Web
+        Analytics, which is cookieless and aggregated. Deliberate conversion actions, such as a
+        contact call to action or an email link, are recorded by a first-party endpoint. Those
+        records contain the event name, page path and button label. They do not contain an IP
+        address, a user ID or a cross-site identifier.
+      </p>
+
+      <h2>Third parties</h2>
+      <p>
+        The site is hosted on Cloudflare. Outbound links to GitHub and LinkedIn are governed by
+        those services' own privacy policies. No advertising network runs on this site.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For a privacy question or a request to delete an enquiry, email
+        <a href="mailto:ethan@finneh.xyz">ethan@finneh.xyz</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import WorkCard from "./WorkCard.astro";
+
+interface Props {
+  items: CollectionEntry<"work">[];
+  featuredFirst?: boolean;
+}
+
+const { items, featuredFirst = true } = Astro.props;
+const ordered = [...items].sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-6">
+  {
+    ordered.map((work, index) => (
+      <WorkCard work={work} featured={featuredFirst && index === 0} defer={index > 1} />
+    ))
+  }
+</div>

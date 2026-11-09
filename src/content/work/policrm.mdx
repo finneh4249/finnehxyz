@@ -1,0 +1,65 @@
+---
+title: "PoliCRM"
+summary: "Electoral-roll verification and member management built under a compliance deadline, with encrypted PII and a local-first workflow."
+role: "Architecture, implementation, operations"
+timeline: "2024, maintained"
+status: "maintained"
+stack: ["Python", "Rust", "SQLite", "Selenium", "Django", "Wagtail"]
+order: 6
+year: 2024
+discipline: "Integrations"
+evidence:
+  - "Production system used in campaign operations"
+  - "Source and member data private"
+  - "Architecture described without personal information"
+---
+
+## Problem
+
+A political campaign needed to verify a large membership list against the Australian Electoral Commission roll before a compliance deadline. The work was previously manual, inconsistent and slow. The data is some of the most sensitive a campaign holds: names, addresses and enrolment status.
+
+PoliCRM started as an emergency script and became a local-first member management system. It provides two verification paths: Electoral Roll Access file matching for instant local checks, and a Selenium fallback against the AEC's public check page.
+
+## Constraints
+
+Address formats are inconsistent and the AEC data is not normalised to match a campaign's spreadsheet. The fallback check has to deal with anti-bot measures, VPN blocks and CAPTCHAs. PII cannot sit in cleartext. The campaign cannot wait for a six-month platform build.
+
+The operating environment is a campaign office, not a data centre. The system has to run locally, survive unreliable connectivity and be usable by people who are not engineers.
+
+## My contribution
+
+I designed and built the system, then maintained it through campaign use. The source and member data are private. This page describes the architecture without publishing personal information.
+
+## Architecture and decisions
+
+### Local-first matching
+
+The primary path loads an Electoral Roll Access file and matches records locally. It is fast, deterministic and does not send member data to a third party. The fallback check is only used when local matching cannot resolve a record.
+
+The rejected alternative was to make the web check the default. It is slower, rate-limited and depends on a public service that was not designed for bulk verification.
+
+### Encrypt PII at rest, keep it queryable
+
+Sensitive fields are encrypted with AES-256-GCM. Email lookup uses a SHA-256 blind index, so the system can find a record without storing a cleartext searchable value. The encryption model is part of the schema, not a middleware afterthought.
+
+### Give operators two interfaces
+
+The system has an interactive terminal interface for bulk operations and a Django/Wagtail web CRM for day-to-day work. The TUI is faster for imports and verification runs. The web interface is usable by campaign staff who should not need to remember a command.
+
+### Rewrite when the shape changes
+
+The first version was Python automation. The later rewrite moved the record store to Rust and SQLite with encryption and soft deletes. The rewrite was justified by the security model, not by a preference for a different language.
+
+## Implementation
+
+Python handles the AEC fallback and campaign automation. Rust handles the encrypted record store and blind indexing. SQLite keeps the data local. Selenium drives the public check page when needed. Django and Wagtail provide the staff-facing CRM.
+
+## Verification and limits
+
+The system was used in campaign operations. It supports campaign compliance work; it is not an official AEC product and does not claim AEC endorsement.
+
+Not published: the number of records processed, the funding outcome, individual campaign details or any member information. Those numbers are either private or not measured in a form that belongs on a public page.
+
+## Lessons
+
+Security is a data-model decision. If the sensitive fields are ordinary columns with an encryption wrapper, the first reporting query will find a way around it.

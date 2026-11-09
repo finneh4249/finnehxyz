@@ -1,0 +1,35 @@
+---
+import Icon from "./Icon.astro";
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    {
+      items.map((item, index) => (
+        <li class="flex items-center gap-1.5">
+          {index > 0 && <Icon name="arrow-right" class="size-3 text-line" />}
+          {item.href ? (
+            <a href={item.href} class="inline-flex min-h-6 items-center hover:text-text">
+              {item.label}
+            </a>
+          ) : (
+            <span aria-current="page" class="text-muted">
+              {item.label}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

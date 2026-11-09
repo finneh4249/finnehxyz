@@ -1,77 +1,45 @@
 ---
-import '../index.css';
-import '../styles/print.css';
-import SEO from '../components/SEO.astro';
+import "../styles/global.css";
+import Seo from "../components/Seo.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Analytics from "../components/Analytics.astro";
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   image?: string;
-  url?: string;
+  type?: "website" | "article" | "profile";
+  noindex?: boolean;
+  canonicalPath?: string;
+  schema?: Record<string, unknown>[];
 }
 
-const {
-  title = "Ethan Cornwill | Technical Lead & AI Developer",
-  description = "Ethan Cornwill — Technical Lead & AI Developer. Bridging operational leadership and software engineering to build scalable, intelligent systems.",
-  image = "/images/me.jpeg",
-  url = "https://finneh.xyz"
-} = Astro.props;
-
-// Structured data for SEO
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Ethan Cornwill",
-  jobTitle: "Technical Lead & AI Developer",
-  url: url,
-  image: image,
-  sameAs: [
-    "https://github.com/finneh4249",
-    "https://twitter.com/melbPAT",
-    "https://www.linkedin.com/in/ethancornwill/"
-  ]
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Ethan Cornwill Portfolio",
-  url: url
-};
+const { title, description, image, type, noindex, canonicalPath, schema } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-54MHDEV8X7"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-54MHDEV8X7');
-    </script>
-    <link rel="icon" type="image/svg+xml" href="/images/me.jpeg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <SEO 
-      title={title} 
-      description={description} 
-      image={image} 
-      url={url} 
+    <Seo
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      noindex={noindex}
+      canonicalPath={canonicalPath}
+      schema={schema}
     />
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1380962808933314"
-     crossorigin="anonymous"></script>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   </head>
-  <body class="bg-signal-black text-signal-white min-h-screen">
-    <slot />
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <Analytics />
   </body>
 </html>

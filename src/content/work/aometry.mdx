@@ -1,0 +1,64 @@
+---
+title: "Aometry"
+summary: "A modular Discord bot platform where extensions are installed as standalone repositories, not compiled into the core."
+role: "Creator and maintainer"
+timeline: "2021 to 2024"
+status: "open-source"
+stack: ["TypeScript", "Node.js", "discord.js", "Docker"]
+repo: "https://github.com/Aometry/Aometry"
+order: 8
+year: 2024
+discipline: "Systems"
+evidence:
+  - "Public repository"
+  - "46 GitHub stars"
+  - "External contributors"
+---
+
+## Problem
+
+Discord bots tend to grow by accretion. Every feature becomes another command in the core, another dependency in the same process and another reason a small change requires a full redeploy. Aometry was built around a different question: can the core know nothing about the features installed on top of it?
+
+Modules are standalone repositories with a manifest. They are installed dynamically, hot-reloaded and written by people who never need to read the platform core.
+
+## Constraints
+
+The platform has no compile-time knowledge of its modules. Hot reload has to work without restarting the Node process. The remote dashboard needs an API token model that does not expose the bot token. Self-hosted instances may be behind NAT or a tunnel. The project has external contributors, so the extension contract has to be documented and stable.
+
+## My contribution
+
+I created and maintained Aometry. The TypeScript rebuild was partly a learning exercise, and the project is presented that way rather than as a large engineering team. The repository is public and the contribution history is inspectable.
+
+## Architecture and decisions
+
+### Manifest-driven modules
+
+Each module declares its commands and events in an `info.json` manifest. The core loads the manifest, validates it and registers the module. A module can be installed from a git repository without changing the core.
+
+The rejected alternative was a plugin folder with implicit file loading. It is easier to write and impossible to version, validate or hot-reload safely.
+
+### Hot reload without restarting the process
+
+Modules are loaded into an isolated module registry. A reload replaces the registry entry and re-registers listeners without dropping the gateway connection. The trade is more careful cleanup: every listener and interval has to be attributed to its module.
+
+### Separate the dashboard from the bot
+
+The management dashboard uses a token architecture rather than sharing the bot token with a browser. The dashboard talks to a REST API, and the API enforces permissions. This is a small security boundary that prevents a dashboard compromise from becoming a bot takeover.
+
+### Accept the maintenance cost of a platform
+
+A platform is more work than a bot. The core has to keep working when a third-party module is broken. Error isolation, timeouts and clear logs matter more than feature count. The project reached 46 stars and 6 forks with contributors extending it without touching the core, which is the outcome the architecture was designed for.
+
+## Implementation
+
+TypeScript and Node.js. discord.js v14 handles the gateway. Docker packages a self-hosted instance. A REST API backs the dashboard. A six-hour heartbeat checks for module updates and applies hot reloads. The module manifest is the contract.
+
+## Verification and limits
+
+The repository is public and has external contributors. The star count is verifiable on GitHub.
+
+Not proven: uptime, active server counts or revenue. The project is open source and was maintained through 2024. The TypeScript rebuild was partly a learning exercise; the page does not claim a production team or commercial support.
+
+## Lessons
+
+A plugin system is a promise about failure isolation. If one module can crash the process, the architecture is a folder structure, not a platform.

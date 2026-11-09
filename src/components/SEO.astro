@@ -1,60 +1,115 @@
 ---
+import JsonLd from "./JsonLd.astro";
+
 interface Props {
   title: string;
   description: string;
   image?: string;
-  url?: string;
+  type?: "website" | "article" | "profile";
+  noindex?: boolean;
+  canonicalPath?: string;
+  schema?: Record<string, unknown>[];
 }
 
 const {
   title,
   description,
-  image = "/images/me.jpeg",
-  url = "https://finneh.xyz"
+  image = "/og/default.png",
+  type = "website",
+  noindex = false,
+  canonicalPath,
+  schema = [],
 } = Astro.props;
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Ethan Cornwill",
-  jobTitle: "Technical Lead & AI Developer",
-  url: url,
-  image: image,
-  sameAs: [
-    "https://github.com/finneh4249",
-    "https://twitter.com/melbPAT",
-    "https://www.linkedin.com/in/ethancornwill/"
-  ]
-};
+const site = Astro.site ?? new URL("https://finneh.xyz");
+const path = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = path.endsWith("/") || path.endsWith(".xml") ? path : `${path}/`;
+const canonical = new URL(normalizedPath, site).href;
+const imageUrl = new URL(image, site).href;
 
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Ethan Cornwill Portfolio",
-  url: url
-};
+const personId = new URL("/#person", site).href;
+const websiteId = new URL("/#website", site).href;
+
+const graph = [
+  {
+    "@type": "Person",
+    "@id": personId,
+    name: "Ethan Cornwill",
+    url: site.href,
+    image: imageUrl,
+    jobTitle: "Senior Software Engineer / Forward Deployed Engineer",
+    description:
+      "Independent senior software engineer in Melbourne. Designs, builds and operates custom software, AI systems and integrations.",
+    email: "ethan@finneh.xyz",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Melbourne",
+      addressRegion: "VIC",
+      addressCountry: "AU",
+    },
+    sameAs: ["https://github.com/finneh4249", "https://www.linkedin.com/in/ethancornwill/"],
+    knowsAbout: [
+      "Software engineering",
+      "Systems architecture",
+      "AI systems",
+      "Agentic workflows",
+      "TypeScript",
+      "Rust",
+      "Python",
+      "PostgreSQL",
+      "Cloudflare Workers",
+    ],
+  },
+  {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: site.href,
+    name: "Ethan Cornwill",
+    description,
+    inLanguage: "en-AU",
+    publisher: { "@id": personId },
+  },
+  ...schema,
+];
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="keywords" content="Ethan Cornwill, web developer, portfolio, team leader, digital solutions, user-focused design" />
 <meta name="author" content="Ethan Cornwill" />
-<meta name="google-adsense-account" content="ca-pub-1380962808933314">
+<meta
+  name="robots"
+  content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"}
+/>
+{!noindex && <link rel="canonical" href={canonical} />}
 
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content={url} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Ethan Cornwill" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={image} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ethan Cornwill, senior software engineer in Melbourne" />
+<meta property="og:locale" content="en_AU" />
 
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content="Ethan Cornwill, senior software engineer in Melbourne" />
 
-<!-- Structured Data -->
-<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+<meta name="theme-color" content="#0a0a14" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link
+  rel="preload"
+  href="/fonts/geist-latin-wght-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link rel="alternate" type="application/rss+xml" title="Ethan Cornwill, Writing" href="/rss.xml" />
+
+<JsonLd graph={graph} />

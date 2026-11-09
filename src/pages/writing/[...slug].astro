@@ -1,0 +1,126 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Prose from "../../components/Prose.astro";
+import Tag from "../../components/Tag.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("writing");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+
+const relatedBySlug: Record<string, { work: string; workLabel: string; service: string; serviceLabel: string }> = {
+  "i-wrote-3000-lines-of-prompts": {
+    work: "/work/signal/",
+    workLabel: "Signal",
+    service: "/services/#ai-systems",
+    serviceLabel: "AI systems and agentic workflows",
+  },
+  "temperature-settings-prompt-engineering": {
+    work: "/work/zetto/",
+    workLabel: "Zetto",
+    service: "/services/#ai-systems",
+    serviceLabel: "AI systems and agentic workflows",
+  },
+  "the-last-wrench-turners": {
+    work: "/work/transport-inequality-engine/",
+    workLabel: "Transport Inequality Engine",
+    service: "/services/#modernisation",
+    serviceLabel: "Modernisation and rescue",
+  },
+};
+
+const related = relatedBySlug[post.id];
+const isoDate = data.pubDate.toISOString().slice(0, 10);
+const updated = data.updatedDate?.toISOString().slice(0, 10);
+
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://finneh.xyz/" },
+      { "@type": "ListItem", position: 2, name: "Writing", item: "https://finneh.xyz/writing/" },
+      { "@type": "ListItem", position: 3, name: data.title, item: `https://finneh.xyz/writing/${post.id}/` },
+    ],
+  },
+  {
+    "@type": "Article",
+    headline: data.title,
+    description: data.description,
+    author: { "@id": "https://finneh.xyz/#person" },
+    publisher: { "@id": "https://finneh.xyz/#person" },
+    datePublished: isoDate,
+    dateModified: updated ?? isoDate,
+    mainEntityOfPage: `https://finneh.xyz/writing/${post.id}/`,
+    keywords: data.tags,
+  },
+];
+---
+
+<BaseLayout title={`${data.title} | Ethan Cornwill`} description={data.description} type="article" schema={schema}>
+  <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
+    <Breadcrumbs
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Writing", href: "/writing/" },
+        { label: data.title },
+      ]}
+    />
+  </div>
+
+  <article class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <header class="max-w-[68ch]">
+      <div class="flex flex-wrap items-center gap-3">
+        <time datetime={data.pubDate.toISOString()} class="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-subtle">
+          {isoDate}
+        </time>
+        {data.tags.slice(0, 3).map((tag) => <Tag label={tag} />)}
+      </div>
+      <h1 class="mt-4 text-h1 text-text">{data.title}</h1>
+      <p class="mt-4 text-body-lg text-muted">{data.description}</p>
+      <p class="mt-4 text-small text-subtle">
+        By <a href="/about/" class="text-muted underline underline-offset-2 hover:text-text">Ethan Cornwill</a>
+        {updated && <span> · Updated {updated}</span>}
+      </p>
+    </header>
+
+    <div class="mt-10 border-t border-line pt-8">
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+
+    {
+      related && (
+        <div class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+          <a href={related.work} class="rounded-card border border-line bg-surface p-5 hover:border-accent">
+            <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Related work</p>
+            <p class="mt-2 text-h3 text-text">{related.workLabel}</p>
+          </a>
+          <a href={related.service} class="rounded-card border border-line bg-surface p-5 hover:border-accent">
+            <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Related service</p>
+            <p class="mt-2 text-h3 text-text">{related.serviceLabel}</p>
+          </a>
+        </div>
+      )
+    }
+
+    <div class="mt-10 flex flex-wrap items-center gap-3">
+      <Button href="/contact/" analytics="Discuss a project" analyticsLocation={`writing:${post.id}`}>
+        Discuss a project
+        <Icon name="arrow-right" class="size-4" />
+      </Button>
+      <Button href="/writing/" variant="secondary">More writing</Button>
+    </div>
+  </article>
+</BaseLayout>

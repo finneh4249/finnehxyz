@@ -1,0 +1,77 @@
+---
+title: "Transport Inequality Engine"
+summary: "Every Melbourne public transport stop scored 0 to 100 from the full PTV GTFS timetable, with a methodology a hostile reader can reproduce."
+role: "Architecture, data pipeline, frontend, deployment"
+timeline: "2026"
+status: "live"
+stack: ["Rust", "TypeScript", "GTFS", "OpenStreetMap Nominatim"]
+cover: "../../assets/images/work/transport.png"
+coverAlt: "The Transport Score homepage, headed 'How good is public transport at your address?'"
+live: "https://transportscore.fusionparty.org.au"
+methodology: "https://transportscore.fusionparty.org.au/methodology"
+repo: "https://github.com/Axion-AU/TransportMap"
+featured: true
+order: 1
+year: 2026
+discipline: "Systems"
+evidence:
+  - "Live public tool"
+  - "Public repository"
+  - "Published methodology"
+---
+
+## Problem
+
+Melbourne transport arguments run on averages. A suburb can look adequately served while most of its residents live nowhere near the stop that makes the average look acceptable. The useful unit is the stop a person actually walks to, not the council area drawn around it.
+
+The tool scores every stop from 0 to 100 on frequency, coverage and reliability, then rolls those scores up to suburbs and routes. A resident can look up an address, see the number, and read how it was produced.
+
+## Constraints
+
+The full PTV GTFS corpus is large, inconsistent at the edges, and changes between releases. Census population data is stale and coarse. The scores are politically load-bearing, so the methodology has to survive people who disagree with the conclusion. Address lookups cannot become a privacy problem. The output has to run as a static site with no server holding user data.
+
+## My contribution
+
+I conceived, architected and built the system independently. It is deployed under Fusion Party branding as Transport Score. The public repository contains the scoring toolkit; the branded deployment and its content are separate.
+
+## Architecture and decisions
+
+### Stop-level scores come first
+
+The pipeline scores each stop from the timetable, then derives suburb and route scores from those stop records. Aggregating first would hide the stop that is doing all the work. It also makes every suburb score explainable by the stops underneath it.
+
+The rejected alternative was a suburb-level model that treated the suburb as one service area. It is simpler, and it produces exactly the misleading averages the tool exists to challenge.
+
+### Weight population by where people live
+
+Naive averaging treats every stop as equally representative of a suburb. A suburb with one excellent stop at its edge can average well while most residents have no service. The fix is dasymetric weighting: redistribute census population to the land people actually occupy, then weight stops against that distribution.
+
+The alternative, raw population per suburb, is easier to explain and wrong in the places that matter most.
+
+### Keep geocoding in the browser
+
+Address lookups use OpenStreetMap Nominatim from the browser. No address is sent to or stored on the server. The site counts lookups per suburb, not per person, and carries no cookies or advertising pixels.
+
+This constrains the UX: there is no server-side geocoding fallback, and rate limits are visible to the user. It is the correct trade for a public tool asking people to type where they live.
+
+### Publish the methodology, not just the number
+
+Every score decomposes into frequency, coverage and reliability components. Every published number traces to a versioned GTFS snapshot and a methodology version. If the timetable changes, the score can change, and the record says which inputs produced it.
+
+The alternative was a single opaque index with a marketing label. That would have been faster to build and impossible to defend.
+
+## Implementation
+
+A Rust pipeline ingests the GTFS feed, scores each stop, aggregates to suburbs and routes, and exports a static dataset. A TypeScript frontend reads the precomputed data, renders the lookup and exposes the methodology. Address geocoding runs client-side against Nominatim.
+
+The static output keeps hosting cheap and removes a class of runtime failure. There is no API to fall over, no database to tune and no user session to secure.
+
+## Verification and limits
+
+The live tool and its methodology are public. The repository is public. The scores are reproducible from a versioned GTFS snapshot.
+
+Not proven: official adoption, causal impact on policy, or usage numbers. The tool is advocacy infrastructure, not a government dataset. The methodology page states its assumptions and the version of the data it used.
+
+## Lessons
+
+A score people can interrogate is more useful than a score that looks authoritative. The work is mostly in the aggregation decisions, not the UI.

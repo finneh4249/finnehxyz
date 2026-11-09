@@ -1,0 +1,63 @@
+---
+title: "Underground CRM"
+summary: "A Django and Wagtail CRM layer for membership organisations, with explicit boundaries between public content and private records."
+role: "Contributor and maintainer, not the original architect"
+timeline: "2026, ongoing"
+status: "maintained"
+stack: ["Python", "Django", "Wagtail", "PostgreSQL"]
+order: 7
+year: 2026
+discipline: "Product"
+evidence:
+  - "Private repositories"
+  - "Compatibility tests in the Horizon integration"
+  - "Public and private API boundary"
+---
+
+## Problem
+
+Membership organisations need a CRM and a public website. Those two systems want different things. The website needs pages, policy and media. The CRM needs people, tags, membership state and private history. Putting both in one Django project is convenient until the public site starts leaking assumptions about private records.
+
+Underground CRM is the shared CRM layer. Horizon is a theme and content system built on top of it, so a party site can use CRM models without turning member records into public content.
+
+## Constraints
+
+Multiple organisations and deployments share the library. Themes must be replaceable without editing the CRM. Public content endpoints must not expose people. Existing Django admin and Wagtail admin flows have to keep working. Member data is private.
+
+## My contribution
+
+I contribute to the CRM layer and the Horizon integration. I am not the original architect. The repositories are private, so this page describes the boundaries and the tests rather than republishing code.
+
+## Architecture and decisions
+
+### Keep the CRM in a library, keep themes separate
+
+The CRM models live in a reusable package. A theme adds branding, templates and page models without forking the person and tag tables. That split is what lets the same CRM support different organisations.
+
+The alternative was a single project per organisation. It is easy to start and expensive to maintain once there are three of them.
+
+### No public people endpoint
+
+The public content API can resolve pages, policy and site settings. It cannot resolve a person. The compatibility test asserts that `/content-api/v2/people/` returns 404. The boundary is tested, not just documented.
+
+### Preserve the admin paths people already use
+
+Wagtail admin, Django admin and account login remain available. A rewrite that looks clean but breaks the staff workflow is not an improvement. Compatibility tests cover the login paths and the person/tag relationship.
+
+### Treat integration points as interfaces
+
+Horizon consumes CRM models through the library. Signal and Engage integrations are separate and are in development. Applications are designed with integration boundaries; specific operational integrations must be verified individually rather than assumed from the shared stack.
+
+## Implementation
+
+Django provides the models and admin. Wagtail provides page editing for the theme layer. PostgreSQL is the datastore. The Horizon theme adds Fusion-specific page models, branding and templates. The CRM library remains the owner of person and tag data.
+
+## Verification and limits
+
+The Horizon test suite covers CRM compatibility, the public API boundary, policy pages, redirects and site settings. The CRM is maintained as a shared library rather than a one-off campaign project.
+
+Not published: member counts, organisational data, uptime or adoption metrics. The repositories are private. The Horizon, Signal and Engage integrations are at different stages; this page does not describe a planned integration as complete.
+
+## Lessons
+
+A shared library earns its keep through the boundary it enforces, not the features it accumulates. The 404 on the people endpoint is more valuable than another dashboard.

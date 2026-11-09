@@ -1,0 +1,73 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WorkGrid from "../../components/WorkGrid.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
+
+const work = await getCollection("work");
+
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://finneh.xyz/" },
+      { "@type": "ListItem", position: 2, name: "Work", item: "https://finneh.xyz/work/" },
+    ],
+  },
+  {
+    "@type": "CollectionPage",
+    name: "Work: software and AI systems I have shipped",
+    description:
+      "Eight case studies with the constraints, architecture and outcomes behind them.",
+    url: "https://finneh.xyz/work/",
+    hasPart: work
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((entry) => ({
+        "@type": "CreativeWork",
+        name: entry.data.title,
+        description: entry.data.summary,
+        url: `https://finneh.xyz/work/${entry.id}/`,
+      })),
+  },
+];
+---
+
+<BaseLayout
+  title="Work: software and AI systems I have shipped"
+  description="Eight case studies with the constraints, architecture and outcomes behind them. TypeScript, Rust, Python, Postgres."
+  schema={schema}
+>
+  <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Work" }]} />
+  </div>
+
+  <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <h1 class="text-h1 text-text">Work</h1>
+    <p class="mt-4 max-w-[62ch] text-body-lg text-muted">
+      Eight systems, with the constraints and decisions that shaped them. Screenshots and code
+      where the project allows it.
+    </p>
+    <h2 class="sr-only">Case studies</h2>
+    <div class="mt-10">
+      <WorkGrid items={work} />
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface">
+    <div class="mx-auto flex max-w-content flex-col gap-6 px-5 py-14 md:flex-row md:items-center md:justify-between md:px-8">
+      <div>
+        <h2 class="text-h3 text-text">Have a similar problem?</h2>
+        <p class="mt-1.5 text-small text-muted">Tell me what is broken and what a good outcome looks like.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Button href="/contact/" analytics="Discuss a project" analyticsLocation="work-bottom">
+          Discuss a project
+          <Icon name="arrow-right" class="size-4" />
+        </Button>
+        <Button href="/services/" variant="secondary">See how I work</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

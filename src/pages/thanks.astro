@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<BaseLayout
+  title="Thanks. Your message is with me."
+  description="Your enquiry has been received."
+  noindex
+>
+  <section class="mx-auto flex min-h-[60vh] max-w-content flex-col justify-center px-5 py-16 md:px-8">
+    <p class="font-mono text-label uppercase tracking-[0.14em] text-terminal">Enquiry received</p>
+    <h1 class="mt-4 max-w-[20ch] text-h1 text-text">Thanks. Your message is with me.</h1>
+    <p class="mt-4 max-w-[58ch] text-body-lg text-muted">
+      I reply within two business days. If it is urgent, email
+      <a href="mailto:ethan@finneh.xyz" class="text-accent underline underline-offset-2">ethan@finneh.xyz</a>.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button href="/work/" variant="secondary">
+        See the work
+        <Icon name="arrow-right" class="size-4" />
+      </Button>
+      <Button href="/" variant="ghost">Back home</Button>
+    </div>
+  </section>
+</BaseLayout>

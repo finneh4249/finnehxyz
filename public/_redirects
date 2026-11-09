@@ -1,0 +1,86 @@
+# Phase 2 URL migration. First match wins.
+# Specific rules come before splats.
+
+# SPARC project pages merge into the prompt-architecture note.
+/projects/sparc-framework/ /writing/i-wrote-3000-lines-of-prompts/ 301
+/projects/sparc-framework /writing/i-wrote-3000-lines-of-prompts/ 301
+/projects/sparc-engine/ /writing/i-wrote-3000-lines-of-prompts/ 301
+/projects/sparc-engine /writing/i-wrote-3000-lines-of-prompts/ 301
+
+# Retired project pages with a relevant destination.
+/projects/finnehxyz-portfolio/ /about/ 301
+/projects/finnehxyz-portfolio /about/ 301
+
+# Project pages that map to a new case study.
+/projects/transport-inequality-engine/ /work/transport-inequality-engine/ 301
+/projects/transport-inequality-engine /work/transport-inequality-engine/ 301
+/projects/zetto/ /work/zetto/ 301
+/projects/zetto /work/zetto/ 301
+/projects/policrm/ /work/policrm/ 301
+/projects/policrm /work/policrm/ 301
+/projects/aometry/ /work/aometry/ 301
+/projects/aometry /work/aometry/ 301
+
+# New case studies that may have picked up aliases.
+/projects/signal/ /work/signal/ 301
+/projects/signal /work/signal/ 301
+/projects/engage/ /work/engage/ 301
+/projects/engage /work/engage/ 301
+/projects/horizon/ /work/horizon/ 301
+/projects/horizon /work/horizon/ 301
+/projects/underground-crm/ /work/underground-crm/ 301
+/projects/underground-crm /work/underground-crm/ 301
+
+# Retired projects with no dedicated page.
+/projects/finnehspoof/ /work/ 301
+/projects/finnehspoof /work/ 301
+/projects/nexus/ /work/ 301
+/projects/nexus /work/ 301
+/projects/munchrun/ /work/ 301
+/projects/munchrun /work/ 301
+/projects/merry-berry-acai/ /work/ 301
+/projects/merry-berry-acai /work/ 301
+/projects/city-loopers/ /work/ 301
+/projects/city-loopers /work/ 301
+/projects/pokerbo/ /work/ 301
+/projects/pokerbo /work/ 301
+/projects/f1-results-tracker/ /work/ 301
+/projects/f1-results-tracker /work/ 301
+/projects/weatherwise/ /work/ 301
+/projects/weatherwise /work/ 301
+/projects/opennewpos6/ /work/ 301
+/projects/opennewpos6 /work/ 301
+/projects/edgebrowser/ /work/ 301
+/projects/edgebrowser /work/ 301
+/projects/stop-slop/ /work/ 301
+/projects/stop-slop /work/ 301
+
+# Personal posts move to /notes/.
+/blog/from-twig-to-waddle/ /notes/from-twig-to-waddle/ 301
+/blog/from-twig-to-waddle /notes/from-twig-to-waddle/ 301
+/blog/tokyo-on-the-horizon/ /notes/tokyo-on-the-horizon/ 301
+/blog/tokyo-on-the-horizon /notes/tokyo-on-the-horizon/ 301
+/blog/western-freeway-upgrade/ /notes/western-freeway-upgrade/ 301
+/blog/western-freeway-upgrade /notes/western-freeway-upgrade/ 301
+/blog/westgate-discovery-day/ /notes/westgate-discovery-day/ 301
+/blog/westgate-discovery-day /notes/westgate-discovery-day/ 301
+
+# Engineering posts move to /writing/.
+/blog/i-wrote-3000-lines-of-prompts/ /writing/i-wrote-3000-lines-of-prompts/ 301
+/blog/i-wrote-3000-lines-of-prompts /writing/i-wrote-3000-lines-of-prompts/ 301
+/blog/temperature-settings-prompt-engineering/ /writing/temperature-settings-prompt-engineering/ 301
+/blog/temperature-settings-prompt-engineering /writing/temperature-settings-prompt-engineering/ 301
+/blog/the-last-wrench-turners/ /writing/the-last-wrench-turners/ 301
+/blog/the-last-wrench-turners /writing/the-last-wrench-turners/ 301
+
+# The secret page was a hiring pitch. Send it to the honest version.
+/secret/ /about/ 301
+/secret /about/ 301
+
+# Exact index routes before the splats.
+/projects /work/ 301
+/blog /writing/ 301
+
+# Catch-alls last. Anything unrecognised goes to the relevant index.
+/projects/* /work/ 301
+/blog/* /writing/ 301

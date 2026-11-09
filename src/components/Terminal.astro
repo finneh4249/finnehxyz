@@ -1,0 +1,36 @@
+---
+interface TerminalLine {
+  prompt?: string;
+  text: string;
+  tone?: "default" | "terminal" | "muted" | "warn";
+}
+
+interface Props {
+  title?: string;
+  lines: TerminalLine[];
+}
+
+const { title = "ethan@finneh", lines } = Astro.props;
+
+const toneClass = {
+  default: "text-text",
+  terminal: "text-terminal",
+  muted: "text-muted",
+  warn: "text-warn",
+};
+---
+
+<div class="overflow-hidden rounded-control border border-line bg-surface-2">
+  <div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
+    <span class="size-2.5 rounded-full bg-danger" aria-hidden="true"></span>
+    <span class="size-2.5 rounded-full bg-warn" aria-hidden="true"></span>
+    <span class="size-2.5 rounded-full bg-terminal" aria-hidden="true"></span>
+    <span class="ml-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">{title}</span>
+  </div>
+  <pre class="terminal-scroll overflow-x-auto px-4 py-4 font-mono text-code leading-[1.75]">{lines.map((line) => (
+      <span class="block whitespace-pre">
+        {line.prompt && <span class="text-terminal">{line.prompt} </span>}
+        <span class={toneClass[line.tone ?? "default"]}>{line.text}</span>
+      </span>
+    ))}</pre>
+</div>

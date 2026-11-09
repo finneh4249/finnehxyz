@@ -1,0 +1,173 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CaseSummary from "../../components/CaseSummary.astro";
+import Button from "../../components/Button.astro";
+import Prose from "../../components/Prose.astro";
+import Icon from "../../components/Icon.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("work");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const serviceByDiscipline: Record<string, { href: string; label: string }> = {
+  Systems: { href: "/services/#integrations", label: "Integrations and data plumbing" },
+  AI: { href: "/services/#ai-systems", label: "AI systems and agentic workflows" },
+  Integrations: { href: "/services/#integrations", label: "Integrations and data plumbing" },
+  Product: { href: "/services/#custom-software", label: "Custom software and internal tools" },
+};
+
+const relatedService = serviceByDiscipline[data.discipline];
+const contactHref = `/contact/?type=project&source=work/${entry.id}`;
+
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://finneh.xyz/" },
+      { "@type": "ListItem", position: 2, name: "Work", item: "https://finneh.xyz/work/" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: data.title,
+        item: `https://finneh.xyz/work/${entry.id}/`,
+      },
+    ],
+  },
+  {
+    "@type": "Article",
+    headline: data.title,
+    description: data.summary,
+    author: { "@id": "https://finneh.xyz/#person" },
+    publisher: { "@id": "https://finneh.xyz/#person" },
+    mainEntityOfPage: `https://finneh.xyz/work/${entry.id}/`,
+    datePublished: String(data.year),
+    about: data.stack,
+    genre: "Case study",
+  },
+];
+---
+
+<BaseLayout title={`${data.title}: case study | Ethan Cornwill`} description={data.summary} type="article" schema={schema}>
+  <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
+    <Breadcrumbs
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Work", href: "/work/" },
+        { label: data.title },
+      ]}
+    />
+  </div>
+
+  <header class="mx-auto max-w-content px-5 pb-8 pt-8 md:px-8 md:pb-10">
+    <p class="font-mono text-label uppercase tracking-[0.14em] text-accent">
+      {data.discipline} <span class="text-line">/</span> {data.year}
+    </p>
+    <h1 class="mt-4 max-w-[20ch] text-h1 text-text">{data.title}</h1>
+    <p class="mt-4 max-w-[62ch] text-body-lg text-muted">{data.summary}</p>
+    {
+      data.outcome && (
+        <div class="mt-7 max-w-[64ch] border-l-2 border-accent pl-4">
+          <p class="text-h3 text-text">{data.outcome}</p>
+          {data.outcomeDetail && <p class="mt-2 text-body text-muted">{data.outcomeDetail}</p>}
+        </div>
+      )
+    }
+  </header>
+
+  {
+    data.cover && (
+      <div class="mx-auto max-w-content px-5 md:px-8">
+        <div class="overflow-hidden rounded-card border border-line bg-surface">
+          <Image
+            src={data.cover}
+            alt={data.coverAlt ?? ""}
+            widths={[800, 1200, 1600]}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            format="webp"
+            quality={84}
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[16/9] w-full object-cover object-top"
+          />
+        </div>
+      </div>
+    )
+  }
+
+  <div class="mx-auto max-w-content px-5 py-12 md:px-8 md:py-16">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-16">
+      <Prose>
+        <Content />
+      </Prose>
+
+      <aside class="lg:sticky lg:top-24">
+        <CaseSummary
+          role={data.role}
+          timeline={data.timeline}
+          stack={data.stack}
+          status={data.status}
+          statusLabel={data.statusLabel}
+          repo={data.repo}
+          live={data.live}
+          methodology={data.methodology}
+        />
+
+        {
+          relatedService && (
+            <div class="mt-4 rounded-card border border-line bg-surface p-5">
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Related service</p>
+              <a href={relatedService.href} class="mt-2 inline-flex text-small font-medium text-accent hover:text-accent-hover">
+                {relatedService.label}
+              </a>
+            </div>
+          )
+        }
+
+        {
+          data.evidence.length > 0 && (
+            <div class="mt-4 rounded-card border border-line bg-surface p-5">
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Evidence</p>
+              <ul class="mt-2 space-y-1.5">
+                {data.evidence.map((item) => (
+                  <li class="flex gap-2 text-small text-muted">
+                    <span class="mt-2 size-1 shrink-0 rounded-full bg-terminal" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+
+  <section class="border-t border-line bg-surface">
+    <div class="mx-auto flex max-w-content flex-col gap-6 px-5 py-14 md:flex-row md:items-center md:justify-between md:px-8">
+      <div>
+        <h2 class="text-h3 text-text">Discuss a similar project</h2>
+        <p class="mt-1.5 max-w-[52ch] text-small text-muted">
+          If this is close to your problem, send a short brief. I will tell you whether it is a fit.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <Button href={contactHref} analytics="Discuss a similar project" analyticsLocation={`work-bottom:${entry.id}`}>
+          Discuss a similar project
+          <Icon name="arrow-right" class="size-4" />
+        </Button>
+        <Button href="/services/" variant="secondary">See how I work</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

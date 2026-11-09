@@ -1,26 +1,30 @@
 import { defineConfig } from "astro/config";
-import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
 import mdx from "@astrojs/mdx";
-import { agentsSummary } from "@nuasite/agent-summary";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
 
-import icon from "astro-icon";
-
-// https://astro.build/config
+// The public site is static. Cloudflare Pages Functions in functions/ handle the
+// enquiry endpoint and the small first-party event beacon.
 export default defineConfig({
+  site: "https://finneh.xyz",
+  trailingSlash: "always",
+  build: {
+    format: "directory",
+    inlineStylesheets: "always",
+  },
+  markdown: {
+    syntaxHighlight: false,
+  },
   integrations: [
-    react(),
     mdx(),
-    tailwind({
-      // Disable injecting base styles since we have custom CSS
-      applyBaseStyles: false,
+    sitemap({
+      filter(page) {
+        const path = new URL(page).pathname;
+        return !["/thanks/", "/privacy/", "/403/", "/404/", "/500/", "/503/"].includes(path);
+      },
     }),
-    agentsSummary(),
-    icon(),
   ],
   vite: {
-    css: {
-      postcss: "./postcss.config.js",
-    },
+    plugins: [tailwindcss()],
   },
 });

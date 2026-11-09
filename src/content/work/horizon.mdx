@@ -1,0 +1,84 @@
+---
+title: "Horizon"
+summary: "A Wagtail and Django content system with an Astro frontend, a versioned public contract and a permission-checked draft preview."
+role: "Architecture and implementation"
+timeline: "2026, ongoing"
+status: "development"
+stack: ["Python", "Django", "Wagtail", "PostgreSQL", "Astro", "Cloudflare", "R2"]
+order: 4
+year: 2026
+discipline: "Systems"
+evidence:
+  - "Source inspected at Fusion-Party-Aus/Horizon, commit c622a50"
+  - "100 Django test methods across 13 modules; 15 Astro frontend tests pass"
+  - "Versioned /horizon-api/v1/ content contract and Cloudflare adapter frontend"
+  - "Draft preview, policy registry and indexability controls implemented"
+---
+
+## Problem
+
+Editors need to publish pages, policy and media without the public frontend knowing how Wagtail stores them. A frontend tied to page IDs and StreamField shapes breaks whenever an editor changes a component. A frontend that receives raw database rows leaks private concepts into a public API.
+
+Horizon is the content layer for Fusion Party sites. A Wagtail and Django backend resolves pages, policy and Site settings into a small versioned contract. A separate Astro frontend consumes that contract. The frontend never looks up a Wagtail page ID or reads a StreamField value.
+
+## Constraints
+
+Multiple Sites and jurisdictions share the same code. Some content is public, some is member-only, and some must never leave the CRM. Media lives in object storage. The deployment runs in Docker on an arm64 host with PostgreSQL, Redis and OpenSearch, and the public rendering target is Cloudflare.
+
+Editors also need to preview an unpublished revision without exposing it to crawlers or to the published content API.
+
+## My contribution
+
+I work on the content contract, the Django integration, the Astro frontend and the deployment path. The repository is private, so this page describes the architecture and the verified source structure rather than republishing code. Horizon is a theme on top of Underground CRM; I am not the original architect of the CRM library.
+
+## Architecture and decisions
+
+### A theme, not a fork of the CRM
+
+The Fusion theme adds page models, branding, templates and Horizon-specific settings on top of Underground CRM. The CRM owns people, authentication, tags and the Django and Wagtail administration. The theme does not patch the upstream library.
+
+The boundary is tested. `fusion/test/test_crm_compatibility.py` verifies the admin login paths and the person/tag relationship, and asserts that the public content API does not expose a people endpoint. The public API returns pages, policy and site settings, not member records.
+
+### A versioned contract instead of Wagtail's API
+
+The Astro frontend consumes `GET /horizon-api/v1/pages/`, `policies/`, `sitemap/`, `policy-feed/` and `policy-changes/`. A page record carries a contract version, a kind, resolved metadata, sections and site actions. The Django integration resolves media to URLs and dimensions, translates same-Site links into public Horizon paths, and returns redirect records with a status code when a Site redirect matches.
+
+The frontend does not consume Wagtail page IDs, StreamField values, image IDs or CRM records. That keeps a redesign from becoming a CMS schema migration.
+
+### Site-scoped content and explicit settings
+
+Wagtail Sites define separate public trees. A branch is an organisational identity, not a Site. Page resolution requires the selected Site root to be live and public, and nested Site roots are isolated. Header navigation, join and donate actions, and the footer tagline come from the Site's Horizon settings rather than being hard-coded in the frontend.
+
+### Draft preview is a security boundary
+
+Wagtail's native preview is permission-checked. The Horizon page types use `HorizonPreviewMixin` to serialize the selected revision into a one-time token stored for 120 seconds. Astro renders `/draft-preview/<token>/` with `no-store`, `noindex` and `no-referrer` headers. The token is consumed once, including under concurrent requests, and HEAD requests do not consume it. Published pages remain unchanged.
+
+The alternative was to let the editor preview against the published API. That would either expose drafts or produce a preview that does not match the selected revision.
+
+### Indexability is opt-in
+
+A deployment is indexable only when `HORIZON_INDEXABLE=true` and the request hostname matches `HORIZON_CANONICAL_HOSTNAME`. Otherwise the pages carry `noindex`, `robots.txt` disallows crawling and the sitemap is empty. Local, preview and prototype hosts therefore fail closed.
+
+### Policy is structured data, not a long page
+
+The Horizon policy model has domains, categories, typed T1 to T4 fields, a status (proposed, adopted, archived) and a version. The Astro frontend renders a generated policy catalogue and policy detail pages, plus adopted-only JSON and text feeds, a recorded-change feed, a site-specific sitemap and `llms.txt`. Public pages emit canonical metadata and Schema.org JSON-LD.
+
+The Django suite includes redirect tests. The implementation plan still records some SEO and AEO follow-up work as remaining rather than claiming it is complete.
+
+## Implementation
+
+The repository contains 19 Django migrations for the Fusion and Horizon models. The Astro frontend uses the Cloudflare adapter with `output: "server"`, a catch-all page route, policy routes, a preview route, a sitemap, robots and an `llms.txt` endpoint. The frontend reads Cloudflare Worker bindings through `cloudflare:workers` rather than the removed `Astro.locals.runtime.env` path.
+
+The Django test suite contains 100 test methods across 13 modules, covering the content contract, policy API, redirects, preview, Site settings, legacy blocks, splash pages, R2 uploads and CRM compatibility. The Astro frontend contains 15 tests across content, SEO and a fixture-backed preview smoke test.
+
+## Verification and limits
+
+The Astro frontend passes 15 of 15 tests and `astro check` reports 0 errors, 0 warnings and 0 hints. The implementation plan records 72 passing Django tests at the policy and preview checkpoint; the current checkout contains 100 test methods. A local Django run was not repeated here because this checkout has no Python virtualenv.
+
+The repository is private. No production traffic, editorial adoption, uptime or member data was inspected or is claimed.
+
+The Signal and Engage integrations are not present in this checkout. The brief describes the Horizon relationship to Signal and Engage as in development. Specific operational integrations must be verified individually rather than assumed from the shared stack.
+
+## Lessons
+
+A content contract is a product interface. The moment the frontend depends on CMS internals, every editor change becomes a frontend release. The second lesson is that preview and indexability are security features, not publishing conveniences.

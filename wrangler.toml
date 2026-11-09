@@ -1,0 +1,10 @@
+name = "finnehxyz"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+# Optional: bind Analytics Engine for the first-party conversion beacon.
+# Without this binding, /api/e writes structured records to Workers Logs.
+#
+# [[analytics_engine_datasets]]
+# binding = "ANALYTICS"
+# dataset = "finnehxyz_events"

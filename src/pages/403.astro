@@ -1,65 +1,16 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
 ---
 
-<BaseLayout title="403 - ACCESS DENIED">
-  <div class="signal-grid-bg" aria-hidden="true"></div>
-
-  <main class="min-h-screen flex flex-col items-center justify-center px-6 py-24 relative z-10">
-
-    <p class="font-mono text-[10px] text-signal-orange/70 uppercase tracking-[0.5em] mb-6">Signal Error</p>
-
-    <h1
-      class="font-display font-black text-signal-orange italic tracking-tighter leading-none mb-8"
-      style="font-size: clamp(7rem, 25vw, 18rem); text-shadow: 12px 12px 0px oklch(14% 0.01 258);"
-    >
-      403
-    </h1>
-
-    <div class="border border-signal-orange/30 bg-signal-orange/5 px-8 py-6 mb-10 max-w-md text-center">
-      <p class="font-mono text-[11px] text-signal-orange/70 uppercase tracking-[0.4em] mb-3">// Access Denied</p>
-      <p class="font-body text-signal-white/70 text-sm leading-relaxed">
-        Clearance level insufficient. This resource requires elevated permissions you don't have.
-      </p>
+<BaseLayout title="403: Access denied" description="This page is not available." noindex>
+  <section class="mx-auto flex min-h-[60vh] max-w-content flex-col justify-center px-5 py-16 md:px-8">
+    <p class="font-mono text-label uppercase tracking-[0.14em] text-accent">403</p>
+    <h1 class="mt-4 text-h1 text-text">Access denied.</h1>
+    <p class="mt-4 max-w-[52ch] text-body-lg text-muted">This page is not available.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button href="/">Home</Button>
+      <Button href="/contact/" variant="secondary">Contact</Button>
     </div>
-
-    <div class="font-mono text-[10px] text-signal-white/25 uppercase tracking-widest space-y-1.5 mb-10 text-left">
-      <p><span class="text-signal-orange mr-2">[ERR]</span> Authorization check failed</p>
-      <p><span class="text-signal-orange mr-2">[ERR]</span> Insufficient privilege level</p>
-      <p><span class="text-signal-amber mr-2">[WRN]</span> Incident logged</p>
-    </div>
-
-    <div class="flex flex-wrap gap-4 justify-center">
-      <a href="/" class="signal-btn group">
-        Home
-        <span class="ml-3 group-hover:translate-x-1 transition-transform inline-block">→</span>
-      </a>
-      <button onclick="history.back()" class="signal-btn-ghost">
-        Go back
-      </button>
-    </div>
-
-  </main>
+  </section>
 </BaseLayout>
-
-<style>
-  .signal-btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    font-family: 'Space Mono', monospace;
-    font-weight: 900;
-    font-size: 0.625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    padding: 1.25rem 2.5rem;
-    border: 1px solid oklch(96% 0.005 258 / 0.2);
-    color: oklch(96% 0.005 258 / 0.6);
-    background: transparent;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .signal-btn-ghost:hover {
-    border-color: var(--signal-white);
-    color: var(--signal-white);
-  }
-</style>

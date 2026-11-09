@@ -1,0 +1,113 @@
+---
+title: "Signal"
+summary: "An editorial operations system for AI-assisted publishing, with revision-bound approval, provenance and explicit failure boundaries."
+outcome: "From a single-process publishing tool to a fault-aware editorial platform."
+outcomeDetail: "Signal evolved through three architectures as its requirements expanded. The latest rebuild models approvals, provenance and publishing failures explicitly, making a substantially larger system easier to reason about."
+role: "Architecture, implementation, deployment"
+timeline: "2026, ongoing"
+status: "development"
+statusLabel: "1.x live · 2.0 in development"
+stack: ["TypeScript", "Hono", "Cloudflare Workers", "D1", "PostgreSQL", "Bun", "BullMQ"]
+live: "https://signal.fusionparty.org.au"
+featured: true
+order: 2
+year: 2026
+discipline: "AI"
+evidence:
+  - "Source inspected at Fusion-Party-Aus/social-media-meat-grinder and Fusion-Party-Aus/Signal"
+  - "Signal 1.x: 147 test files, 43 D1 migrations, live service"
+  - "Signal 2.0: PostgreSQL, Drizzle, BullMQ, Docker/Coolify, sandbox publishing verified"
+  - "Architecture, database, publishing and release documentation"
+---
+
+import SignalGenerations from "../../components/case/SignalGenerations.astro";
+import SignalPublicationSequence from "../../components/case/SignalPublicationSequence.astro";
+import SignalApprovalComparison from "../../components/case/SignalApprovalComparison.astro";
+
+## Problem
+
+Signal started as Meat Grinder, a tool for turning news and research into publishable social posts. The first version handled the happy path: generate a take, render a graphic, publish it. It worked until the editorial process grew around it.
+
+A real publishing system needs to answer harder questions. Which revision was approved? Which source supports this sentence? What happens when a platform accepts a post and loses the response? What stops a retry from publishing twice? How does an operator reconcile an ambiguous result without guessing? Signal is the answer to those questions, built in two distinct generations.
+
+## Constraints
+
+The system handles political publishing, so a wrong post is a public problem. Model calls cost money and fail unpredictably. Platform APIs can accept a post and time out before returning an identifier. Cloudflare D1, KV and an external platform cannot share one transaction. Human approval has to remain meaningful even when parts of the pipeline are automated. Live publishing credentials must never be required for development.
+
+## My contribution
+
+I built and maintain Signal. The repositories are private, so this page describes the architecture, the source structure and the trade-offs rather than republishing code. I inspected the current 1.x Worker implementation and the separate Signal 2.0 repository to write this case study.
+
+## Three generations, three architectures
+
+<SignalGenerations />
+
+### Meat Grinder: a single Node process
+
+The first commit (`16d2a9b`) is a Node application with one dependency, the Anthropic SDK. `server.js` serves a vanilla JavaScript frontend, `src/engine.js` builds the generation prompt, and the output is a quote card. State is local. There is no queue, no database migration history and no multi-account scheduler.
+
+It proved the editorial idea. It also made the limits obvious: one process, one model path, no durable state, no recovery.
+
+### Signal 1.x: Cloudflare Worker, D1 and KV
+
+The Worker runtime arrived in `20c9d97`, which added `src/worker-entry.js`, `src/worker-router.js` and `wrangler.toml`. The current 1.x system is a Hono application on Cloudflare Workers with D1 for authoritative posts, approvals, account configuration and outcomes, and KV for cursors, seen state and progress.
+
+The repository contains 43 D1 migrations and 147 test files. The supported publishing adapters are Mastodon, Bluesky and Facebook Pages. Account-scoped schedulers handle capacity, risk, freshness and pacing. A Publication Integrity Gate runs before approval and publication, with holds and reason codes for assistant responses, prompt leakage, placeholders, malformed copy and invalid platform threads. It is live at `signal.fusionparty.org.au`.
+
+The architecture is honest about its limits. KV and isolate-local locks do not provide global serialisation. The Worker and an external platform cannot commit together. Approval and publication are separated because a merged pull request is not proof of deployment, and a platform response is not proof of exactly-once delivery.
+
+### Signal 2.0: a separate service with PostgreSQL
+
+Signal 2.0 is a separate repository (`Fusion-Party-Aus/Signal`) tracked as a submodule. It is not a refactor of the Worker. It is a Bun monorepo with:
+
+- `apps/api`: a Hono HTTP API.
+- `apps/worker`: BullMQ consumers, outbox recovery and scheduler ticks.
+- `apps/web`: a React, Vite and shadcn interface.
+- `packages/core`: domain services, policies, queue, budgets and auth.
+- `packages/db`: Drizzle schema and SQL migrations `0001` to `0010`.
+- `packages/integrations`: AI, search, crawl, stock, storage and platform adapters.
+- `packages/render`: deterministic Horizon graphics.
+
+The runtime is Bun, the database is PostgreSQL 17, and the queue is BullMQ's PostgreSQL backend. Redis is deliberately absent. The transactional outbox is the durable handoff: a domain write and an outbox row commit together, a dispatcher claims due rows with `FOR UPDATE SKIP LOCKED`, and a recovery sweep re-enqueues work whose job or lease disappeared. The queue is an envelope, not the source of truth.
+
+<SignalPublicationSequence />
+
+The workflow is implemented end to end: opportunity, captured source, research with citations, take, Post revision, deterministic graphic, platform preview, revision-bound approval, durable publication intent, outbox, sandbox adapter and receipt. Live publishing is fail-closed: it requires `PUBLISHING_MODE=live`, an enabled live account, explicit feature enablement and credentials. Development uses fake providers and a sandbox adapter.
+
+## Architecture decisions
+
+### Model editorial states instead of inferring them
+
+Signal 1.x treats a Take as a batch and each platform delivery as a row with its own state: generated, approved, scheduled, posted, dismissed, expired. Signal 2.0 adds immutable Post revisions and approval bound to the exact revision, variants and media hashes. Editing invalidates approval.
+
+<SignalApprovalComparison />
+
+The alternative was to store a draft as text with metadata and infer its state from the UI. It reads well in a demo and fails under review.
+
+### Provenance is data
+
+Signal 1.x stores source, account, content class, model path and approval with the item. Signal 2.0 stores research evidence passages and inline citations, and resolves them to stable evidence IDs. "Where did this sentence come from" is a query, not an investigation.
+
+### Separate generation from publishing
+
+The watcher, generator, reviewer, scheduler and adapters are distinct boundaries. Generation writes candidates. Approval moves a row into the publishing queue. The scheduler claims an approved row, rechecks freshness and credentials, calls the platform, then records the result. Signal 2.0 adds receipts, append-only attempts, ambiguous holds and operator reconciliation.
+
+This does not create an exactly-once guarantee across an external API. It makes the failure visible and gives the operator a safe path. Claiming otherwise would be a lie about distributed systems.
+
+### Keep the live system isolated during a rebuild
+
+Signal 1.x remains the live system. Signal 2.0 uses separate state, credentials and deployment. The 2.0 deployment is verified in sandbox mode; it is not a live cutover. The documentation explicitly separates repository state from deployed state.
+
+## Verification and limits
+
+Signal 1.x has 147 test files, 43 migrations, documentation checks, a migration bundle check and a Worker dry-run. The live service is running. The repository does not establish which revision is deployed, so this page does not claim the current branch is production.
+
+The 1.x suite is not green on the current Signal 2.0 editorial branch. A run on this checkout produced 820 passing test cases and 89 failing entries, concentrated in watcher and Worker-router tests. That is evidence about an active feature branch, not evidence that the live 1.x release is broken.
+
+Signal 2.0 has 21 source test files, including integration tests against real PostgreSQL and a Playwright editorial-to-publication workflow. `docs/IMPLEMENTATION-STATUS.md` records 102 Vitest tests across 18 files and a verified Docker Compose workflow. A self-hosted Coolify deployment was verified on 9 November 2026 with sandbox publishing only.
+
+Not proven here: uptime, posting volume, cost per post, model quality or live Signal 2.0 publication. The Engage integration is planned once Signal 2.0 is ready. No Signal-to-Engage integration code exists in either inspected repository.
+
+## Lessons
+
+More code can mean less complexity. A larger system with named states, immutable revisions and modelled failure modes is easier to operate than a smaller one that discovers its edge cases in production. The second lesson is organisational: keep the live system isolated while the replacement earns trust.

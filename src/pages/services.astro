@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import { services } from "../data/site";
+
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://finneh.xyz/" },
+      { "@type": "ListItem", position: 2, name: "Services", item: "https://finneh.xyz/services/" },
+    ],
+  },
+  ...services.map((service) => ({
+    "@type": "Service",
+    name: service.title,
+    description: service.summary,
+    serviceType: service.title,
+    provider: { "@id": "https://finneh.xyz/#person" },
+    areaServed: [
+      { "@type": "City", name: "Melbourne" },
+      { "@type": "Country", name: "Australia" },
+    ],
+    url: `https://finneh.xyz/services/#${service.id}`,
+  })),
+];
+---
+
+<BaseLayout
+  title="Services: custom software, AI systems and integrations"
+  description="Four kinds of engineering work, what each includes, what it costs and what it is not. Independent engineer in Melbourne."
+  schema={schema}
+>
+  <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
+  </div>
+
+  <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <h1 class="text-h1 text-text">What I build</h1>
+    <p class="mt-4 max-w-[62ch] text-body-lg text-muted">
+      Four kinds of work. All of them end with something running and someone able to maintain it.
+    </p>
+
+    <div class="mt-12 space-y-4">
+      {
+        services.map((service, index) => (
+          <section id={service.id} class="scroll-mt-24 rounded-card border border-line bg-surface p-6 md:p-8">
+            <div class="grid gap-6 lg:grid-cols-[160px_minmax(0,1fr)] lg:gap-10">
+              <div>
+                <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">0{index + 1}</p>
+                <p class="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">{service.typical}</p>
+              </div>
+              <div>
+                <h2 class="text-h2 text-text">{service.title}</h2>
+                <p class="mt-3 max-w-[58ch] text-body text-muted">{service.summary}</p>
+                <div class="mt-5 border-t border-line pt-5">
+                  <p class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">You get</p>
+                  <p class="mt-1.5 max-w-[58ch] text-small text-text">{service.youGet}</p>
+                </div>
+                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">Proof</span>
+                  {service.proof.map((item) => (
+                    <a href={item.href} class="text-small text-accent hover:text-accent-hover">
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface" aria-labelledby="how-engagements-run">
+    <div class="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
+      <h2 id="how-engagements-run" class="text-h2 text-text">How engagements run</h2>
+      <ol class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {
+          [
+            ["A short call or written brief.", "No discovery workshop unless the problem needs one."],
+            ["A written scope.", "What is included, what is not, what it costs, when it lands."],
+            ["Working software each week.", "You can see progress without a status meeting."],
+            ["Handover.", "Repository, deployment access and documentation. You own the code."],
+          ].map(([title, body], index) => (
+            <li class="border-t border-line pt-4">
+              <span class="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-subtle">0{index + 1}</span>
+              <p class="mt-2 text-h3 text-text">{title}</p>
+              <p class="mt-1.5 text-small text-muted">{body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-h2 text-text">What this is not</h2>
+        <p class="mt-4 max-w-[54ch] text-body text-muted">
+          It is not an agency with account managers, a body shop, a 24/7 support desk or a design
+          studio. If a project needs a team, I will say so and help you find one.
+        </p>
+      </div>
+      <div class="rounded-card border border-line bg-surface p-6">
+        <p class="font-mono text-label uppercase tracking-[0.14em] text-subtle">Next step</p>
+        <p class="mt-3 text-body text-text">See the rate and the engagement models, or send a short brief.</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <Button href="/pricing/" analytics="See pricing" analyticsLocation="services">
+            See pricing
+            <Icon name="arrow-right" class="size-4" />
+          </Button>
+          <Button href="/contact/" variant="secondary" analytics="Start a conversation" analyticsLocation="services">
+            Start a conversation
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
