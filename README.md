@@ -2,7 +2,7 @@
 
 Personal site for Ethan Cornwill: case studies, services, pricing and writing. Built with Astro and deployed as a static site on Cloudflare Pages, with two small Pages Functions for enquiries and conversion events.
 
-Status: Phase 2 implementation is complete on `phase-2/human-systems`. Production is not deployed. See [`docs/phase-2/README.md`](./docs/phase-2/README.md).
+Status: Phase 2 implementation and the Phase 2.1 visual refinement are complete on `phase-2/human-systems`. Production is not deployed. See [`docs/phase-2/README.md`](./docs/phase-2/README.md) and [`docs/phase-2.1/README.md`](./docs/phase-2.1/README.md).
 
 ## Stack
 

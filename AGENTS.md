@@ -5,6 +5,7 @@ Project instructions for finneh.xyz, a static Astro site for Ethan Cornwill.
 ## Read first
 
 - `docs/phase-2/README.md` for the current architecture and implementation record.
+- `docs/phase-2.1/README.md` for the visual craft, motion system and before/after evidence.
 - `docs/phase-2/evidence-audit.md` before changing claims about projects.
 - `docs/phase-2/verification.md` before declaring work verified.
 - `docs/phase-2/approvals.md` before publishing pricing, GST, testimonials or release changes.
