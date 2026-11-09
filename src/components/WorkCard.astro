@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import Tag from "./Tag.astro";
 import Icon from "./Icon.astro";
 import WorkArt from "./WorkArt.astro";
+import { getStatusLabel } from "../utils/work";
 
 interface Props {
   work: CollectionEntry<"work">;
@@ -24,16 +25,7 @@ const {
 } = Astro.props;
 const { data } = work;
 const href = `/work/${work.id}/`;
-
-const statusLabels: Record<string, string> = {
-  live: "Live",
-  development: "In development",
-  "open-source": "Open source",
-  maintained: "Maintained",
-  archived: "Archived",
-};
-
-const statusLabel = data.statusLabel ?? statusLabels[data.status] ?? data.status;
+const statusLabel = getStatusLabel(data.status, data.statusLabel);
 ---
 
 <a

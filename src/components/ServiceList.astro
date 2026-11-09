@@ -1,6 +1,8 @@
 ---
+import { getCollection } from "astro:content";
 import Icon from "./Icon.astro";
-import { services } from "../data/site";
+import { services as baseServices } from "../data/site";
+import { resolveServiceProofs } from "../utils/work";
 
 interface Props {
   detailed?: boolean;
@@ -8,6 +10,9 @@ interface Props {
 }
 
 const { detailed = false, class: className } = Astro.props;
+
+const workEntries = await getCollection("work");
+const services = resolveServiceProofs(baseServices, workEntries);
 ---
 
 {

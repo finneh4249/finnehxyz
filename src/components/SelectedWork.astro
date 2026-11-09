@@ -4,22 +4,15 @@ import type { CollectionEntry } from "astro:content";
 import Icon from "./Icon.astro";
 import WorkCard from "./WorkCard.astro";
 import WorkArt from "./WorkArt.astro";
+import { sortWork, getStatusLabel } from "../utils/work";
 
 interface Props {
   items: CollectionEntry<"work">[];
 }
 
 const { items } = Astro.props;
-const ordered = [...items].sort((a, b) => a.data.order - b.data.order);
+const ordered = sortWork(items);
 const [lead, ...rest] = ordered;
-
-const statusLabels: Record<string, string> = {
-  live: "Live",
-  development: "In development",
-  "open-source": "Open source",
-  maintained: "Maintained",
-  archived: "Archived",
-};
 ---
 
 {
@@ -52,7 +45,7 @@ const statusLabels: Record<string, string> = {
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg/55 to-transparent lg:h-36"></div>
         <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-terminal/30 bg-bg/80 px-2.5 py-1 font-mono text-[0.58rem] tracking-[0.07em] text-terminal backdrop-blur-sm">
           <span class="size-1 rounded-full bg-terminal" aria-hidden="true"></span>
-          {lead.data.statusLabel ?? statusLabels[lead.data.status]}
+          {getStatusLabel(lead.data.status, lead.data.statusLabel)}
         </span>
       </div>
 

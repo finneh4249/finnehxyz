@@ -4,8 +4,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import WorkGrid from "../../components/WorkGrid.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import CallToAction from "../../components/CallToAction.astro";
+import { sortWork, formatWorkCount } from "../../utils/work";
 
-const work = await getCollection("work");
+const rawWork = await getCollection("work");
+const work = sortWork(rawWork);
+const counts = formatWorkCount(work.length);
 
 const schema = [
   {
@@ -18,24 +21,21 @@ const schema = [
   {
     "@type": "CollectionPage",
     name: "Work: software and AI systems I have shipped",
-    description:
-      "Eight case studies with the constraints, architecture and outcomes behind them.",
+    description: `${counts.caseStudiesPhrase} with the constraints, architecture and outcomes behind them.`,
     url: "https://finneh.xyz/work/",
-    hasPart: work
-      .sort((a, b) => a.data.order - b.data.order)
-      .map((entry) => ({
-        "@type": "CreativeWork",
-        name: entry.data.title,
-        description: entry.data.summary,
-        url: `https://finneh.xyz/work/${entry.id}/`,
-      })),
+    hasPart: work.map((entry) => ({
+      "@type": "CreativeWork",
+      name: entry.data.title,
+      description: entry.data.summary,
+      url: `https://finneh.xyz/work/${entry.id}/`,
+    })),
   },
 ];
 ---
 
 <BaseLayout
   title="Work: software and AI systems I have shipped"
-  description="Eight case studies with the constraints, architecture and outcomes behind them. TypeScript, Rust, Python, Postgres."
+  description={`${counts.caseStudiesPhrase} with the constraints, architecture and outcomes behind them. TypeScript, Rust, Python, Postgres.`}
   schema={schema}
 >
   <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
@@ -50,7 +50,7 @@ const schema = [
       </div>
       <div class="lg:col-span-4">
         <p class="max-w-[46ch] text-body-lg text-muted lg:text-right">
-          Eight systems, with the constraints and decisions that shaped them. Screenshots and code
+          {counts.systemsPhrase}, with the constraints and decisions that shaped them. Screenshots and code
           where the project allows it.
         </p>
       </div>

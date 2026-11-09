@@ -10,6 +10,8 @@ import WorkArt from "../../components/WorkArt.astro";
 import SignalArchitectureMap from "../../components/case/SignalArchitectureMap.astro";
 import CallToAction from "../../components/CallToAction.astro";
 
+import { getRelatedService } from "../../utils/work";
+
 export async function getStaticPaths() {
   const entries = await getCollection("work");
   return entries.map((entry) => ({
@@ -22,14 +24,7 @@ const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
-const serviceByDiscipline: Record<string, { href: string; label: string }> = {
-  Systems: { href: "/services/#integrations", label: "Integrations and data plumbing" },
-  AI: { href: "/services/#ai-systems", label: "AI systems and agentic workflows" },
-  Integrations: { href: "/services/#integrations", label: "Integrations and data plumbing" },
-  Product: { href: "/services/#custom-software", label: "Custom software and internal tools" },
-};
-
-const relatedService = serviceByDiscipline[data.discipline];
+const relatedService = getRelatedService(data.discipline, data.service);
 const contactHref = `/contact/?type=project&source=work/${entry.id}`;
 const isSignal = entry.id === "signal";
 

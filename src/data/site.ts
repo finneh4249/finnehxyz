@@ -34,6 +34,7 @@ export const services = [
     typical: "2 to 6 weeks",
     proof: [
       { label: "Signal", href: "/work/signal/" },
+      { label: "Agent Quality Gate", href: "/work/agent-quality-gate/" },
       { label: "Zetto", href: "/work/zetto/" },
     ],
   },

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import TopologyField from "./TopologyField.astro";
+import { getStatusLabel } from "../utils/work";
 
 interface Props {
   work: CollectionEntry<"work">;
@@ -10,14 +11,6 @@ interface Props {
 
 const { work, index = 0, large = false } = Astro.props;
 const { data } = work;
-
-const statusLabels: Record<string, string> = {
-  live: "Live",
-  development: "In development",
-  "open-source": "Open source",
-  maintained: "Maintained",
-  archived: "Archived",
-};
 ---
 
 <div class="work-art relative size-full overflow-hidden bg-surface-2" aria-hidden="true">
@@ -30,7 +23,7 @@ const statusLabels: Record<string, string> = {
     <div class="flex items-start justify-between gap-4 font-mono text-[0.62rem] tracking-[0.08em]">
       <span class="text-accent">{String(index + 1).padStart(2, "0")}</span>
       <span class:list={["text-right", data.status === "live" ? "text-terminal" : "text-muted"]}>
-        {data.statusLabel ?? statusLabels[data.status]}
+        {getStatusLabel(data.status, data.statusLabel)}
       </span>
     </div>
 

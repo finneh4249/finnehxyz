@@ -21,9 +21,10 @@ const work = defineCollection({
       live: z.url().optional(),
       methodology: z.url().optional(),
       featured: z.boolean().default(false),
-      order: z.number(),
+      order: z.number().default(999),
       year: z.number(),
       discipline: z.enum(["Systems", "AI", "Integrations", "Product"]),
+      service: z.enum(["custom-software", "ai-systems", "integrations", "modernisation"]).optional(),
       evidence: z.array(z.string()).default([]),
     }),
 });

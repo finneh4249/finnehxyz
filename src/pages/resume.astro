@@ -5,8 +5,10 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Icon from "../components/Icon.astro";
 import { education, history, skills } from "../data/history";
 import { site } from "../data/site";
+import { sortWork } from "../utils/work";
 
-const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const rawWork = await getCollection("work");
+const work = sortWork(rawWork).slice(0, 4);
 const engineering = history.filter((entry) => entry.category !== "operations");
 const operations = history.filter((entry) => entry.category === "operations");
 
