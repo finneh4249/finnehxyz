@@ -1,0 +1,91 @@
+---
+title: "AI Thinking Is a Scam"
+pubDate: 2027-01-01
+description: "Reasoning models work. But paying a model to repeatedly rediscover established knowledge is a systems architecture problem dressed up as intelligence."
+tags: ["Engineering", "AI", "Reasoning", "ICM", "Architecture"]
+featured: true
+---
+
+I spent part of New Year's Eve trying to get an AI agent to animate a robot.
+
+The agent could write Three.js. It could explain lighting, camera movement, inverse kinematics and character animation. Ask it why a scene looked lifeless and it could give you a perfectly respectable critique.
+
+Then it would render another lifeless scene.
+
+I've seen the same thing in software engineering for years. A model can explain exactly why a particular implementation is bad, then generate that implementation itself. An AI reviewer can describe excellent design principles and still approve mediocre work.
+
+For a while, I put this down to model capability. Maybe I needed a better model. Maybe I needed to increase the reasoning budget.
+
+I think I've been looking at the wrong problem.
+
+## What does an AI actually know?
+
+Language models absorb an enormous amount of information during training. Their weights encode facts, relationships and procedures. They can produce useful answers without spending minutes reasoning through them.
+
+But there is a fundamental difference between being able to articulate a piece of knowledge and having that knowledge reliably govern your behaviour.
+
+An experienced software engineer doesn't sit down and derive the concept of atomicity every time they write a database transaction. They recognise where atomicity is required and apply it. An experienced animator doesn't need to reconstruct animation theory before deciding that a character should shift their weight.
+
+An AI can produce the explanation. Whether it consistently applies that explanation to its work is another matter entirely.
+
+That's the distinction I care about. I'm interested in operational knowledge: established understanding that reliably influences execution.
+
+## Why reasoning models changed everything
+
+Reasoning models have been a genuine improvement. I've seen it firsthand.
+
+Give a model more inference time and it can explore approaches, identify contradictions and correct mistakes that a quicker response might miss. For a difficult architectural decision, that's incredibly valuable.
+
+The problem is what happens when the same agent needs to burn that reasoning budget on something we've already established.
+
+Suppose an agent generates a website with an inaccessible button. I tell it that interactive controls need accessible names. The agent agrees, explains why, and fixes the button.
+
+Next website. Same mistake.
+
+I can add the rule to a prompt. I can give the model more context. I can have another agent review the output. But as long as applying the rule depends entirely on probabilistic generation, I'm paying the system to make the same judgement over and over.
+
+That's an absurd way to engineer software.
+
+I'd rather wire the accessibility requirement into a component contract and a deterministic check. Now the agent can spend its reasoning budget on the interaction itself instead of remembering whether buttons need names.
+
+## Where ICM hits its ceiling
+
+I've spent a considerable amount of time building systems around AI models. SPARC brought structure to AI-assisted software development. More recently, I've been working with ICM to make execution less dependent on the particular model underneath it.
+
+Those approaches help. They give an agent context, procedures and boundaries. They reduce the amount of information it has to reconstruct from its training.
+
+But providing knowledge in context still leaves a problem. The model has to interpret it, decide when it applies and execute it correctly.
+
+A document explaining our animation standards is useful. A rig that already implements joint constraints is significantly more useful. A camera system with established shot types is more reliable than asking a model to reinvent cinematography for every scene.
+
+The same applies to software. A written explanation of an authorisation boundary is valuable. An enforced authorisation boundary is better.
+
+We should progressively turn validated knowledge into capabilities the system can execute.
+
+## Stop paying to rediscover the wheel
+
+The architectural direction I'm interested in is fairly straightforward.
+
+- Use models to identify and solve problems where the solution is genuinely uncertain.
+- Capture validated solutions as reusable procedures, contracts, components or tests.
+- Define when those solutions apply and what would invalidate them.
+- Execute and verify them without requiring a fresh judgement on every invocation.
+- Escalate to reasoning when the circumstances fall outside established knowledge.
+
+Some knowledge will always require interpretation. An animation director's aesthetic judgement can't be reduced to a unit test. And sometimes the established solution is wrong for a new situation. The system needs to recognise that uncertainty rather than blindly enforce a rule.
+
+This is why I want to measure how often agents rediscover existing decisions, how frequently they violate known constraints and how much inference is consumed doing routine work. Those are engineering metrics worth tracking alongside model benchmarks.
+
+If a smaller model operating inside a well-engineered system can deliver the same quality as a larger reasoning model, that's a win. It means the system has retained some of the work that would otherwise need to happen inside inference.
+
+## So, is AI thinking actually a scam?
+
+The capability is real. The idea that more thinking is the answer to every reliability problem is what I take issue with.
+
+We've become remarkably comfortable with a workflow where an agent repeatedly spends time and money simulating the application of expertise, even after we've established the correct procedure. Then we treat its ability to recover from the resulting mistakes as a measure of intelligence.
+
+I want AI systems that compound what they learn. Every verified decision should make the next comparable task cheaper, faster or more reliable. Reasoning should be reserved for the parts of the problem that still need to be solved.
+
+That's the hypothesis I want to test at Axion this year.
+
+The future of AI engineering might depend on how much thinking we can eliminate.
