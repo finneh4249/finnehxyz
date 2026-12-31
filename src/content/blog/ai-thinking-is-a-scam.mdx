@@ -56,15 +56,17 @@ Yet this is effectively what we accept from AI systems. We pay for the same reas
 
 We call the ability to eventually arrive at the correct answer intelligence. The system still hasn't retained the operational knowledge that would have made the answer obvious in the first place.
 
-## ICM has the same problem
+## ICM is the closest I've come to knowledge
 
-I've built SPARC. I've built systems around ICM. I've spent years trying to engineer the context in which these models operate.
+Of everything I've worked with, ICM is the best approximation of knowledge I've experienced to date.
 
-ICM can give a model access to the information it needs. It can establish processes and constrain behaviour. It can reduce our dependence on the underlying model.
+ICM gives information a durable home. Workflows, decisions, systems and procedures can exist independently of the model currently executing them. They're organised in a way that mimics how humans draw on accumulated experience: recognise a situation, retrieve the relevant knowledge and apply an established procedure.
 
-The model still has to reason about that information.
+That's a significant step forward. An agent can begin with the work we've already done rather than reconstructing everything from its training.
 
-Giving an AI a book on cinematography doesn't make it a cinematographer. Giving it a software engineering manual doesn't make it a senior engineer.
+The catch is that the model still has to retrieve, interpret and reason over that stored information. ICM gives it something resembling a body of knowledge, but applying that knowledge still costs inference.
+
+I want to push that abstraction further.
 
 I can put an accessibility requirement in a prompt and hope every agent remembers it. Or I can wire it into the component contract and make the build fail when it's violated.
 
@@ -82,7 +84,7 @@ Those capabilities need defined boundaries. When a problem falls outside them, b
 
 Every time we solve a problem, some of that intelligence should remain in the system. We should be able to measure the reduction in inference required to accomplish comparable work.
 
-That's where I want to take ICM.
+That's where I want to take ICM. It already gives us durable knowledge at the system level. The next step is making more of that knowledge directly executable.
 
 We've spent years trying to make AI think more like an expert. I want to give it the benefit of having already done the work.
 
