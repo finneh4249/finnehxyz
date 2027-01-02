@@ -1,99 +1,155 @@
 ---
 title: "Beyond Inference"
-summary: "A native, model-agnostic coding harness written in Blood with lossless context management and capability-isolated packages."
-outcome: "622 estimated tokens of fixed harness overhead, 2.20 MiB cold-start RSS, and live unscripted self-hosting."
-outcomeDetail: "Tests how much coding-agent reliability, memory, and safety can live outside model weights through strict state machines, append-only logs, and deterministic verification."
-role: "Architecture and implementation"
+summary: "A research initiative investigating whether effective artificial intelligence can be augmented outside model weights through memory, procedures, and deterministic orchestration."
+outcome: "Experimental apparatus built and verified; central hypothesis now entering controlled baseline evaluation."
+outcomeDetail: "Tests whether procedural knowledge, lossless memory, deterministic execution, and cognitive subsystems can let inexpensive models match outcomes normally requiring far larger models."
+role: "Research lead and systems engineer"
 timeline: "2026–2027, active research"
 status: "research"
-statusLabel: "Research harness"
-stack: ["Blood", "TLS 1.3 / AWS-LC", "JSON-RPC 2.0", "TUI", "Append-only LCM"]
+statusLabel: "Active research"
+stack: ["Systems Research", "Blood", "Event-Sourced LCM", "Deterministic Orchestration", "Evaluation"]
 repo: "https://github.com/Axion-AU/beyond-inference"
 featured: true
 order: 2
 year: 2027
-discipline: "Systems"
+discipline: "AI"
 service: "ai-systems"
 evidence:
-  - "Public repository at Axion-AU/beyond-inference"
-  - "84 passing deterministic tests (37 bi_* + 47 vendored ai/ai_http)"
-  - "Verified macOS arm64 live unscripted self-hosting run (gemini-3.5-flash-lite)"
-  - "Zero API key leaks across event and telemetry logs"
+  - "Public research repository at Axion-AU/beyond-inference"
+  - "ADRs 0001–0005 and ICM hypothesis & verification contracts"
+  - "84/84 deterministic apparatus tests; 622 est. token fixed overhead"
+  - "2 live unscripted zero-spend runs on gemini-3.5-flash-lite (central hypothesis unproven)"
 ---
 
 import CaseFigure from "../../components/case/CaseFigure.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
 import LayerStack from "../../components/case/LayerStack.astro";
 import FlowDiagram from "../../components/case/FlowDiagram.astro";
 import MetricsLedger from "../../components/case/MetricsLedger.astro";
-import CodeExcerpt from "../../components/case/CodeExcerpt.astro";
 import ConstraintNote from "../../components/case/ConstraintNote.astro";
 import DecisionIndex from "../../components/case/DecisionIndex.astro";
 
-## Problem
+## Research motivation and central hypothesis
 
-Most coding agents wrap an LLM in a heavy scripting runtime, stuff thousands of tokens of hidden system prompts into every call, and lose exact conversation history as soon as context compaction fires. When something goes wrong, it is hard to tell whether the failure came from the model weights or from a leaky harness.
+Modern AI engineering treats capability as something bought primarily inside model weights. When a system fails to remember an established procedure, repeats a mistake, or drifts outside constraints, the default answer is to spend more tokens on a larger model or a longer reasoning trace.
 
-Beyond Inference (`axion`) is a native, model-agnostic coding harness written in **Blood (`v0.0.30`)** to measure how much agent capability belongs in deterministic software outside the model: context management, permission boundaries, secret redaction, exact replay, and procedural bypass.
+As explored in [AI Thinking Is a Scam](/writing/ai-thinking-is-a-scam/), language models approximate expert behaviour on every call rather than retaining durable operational knowledge. Paying repeatedly for the same reasoning across sessions, tasks, and agents is expensive and brittle.
 
-<ConstraintNote label="Strict provenance rule">
-Every benchmark in the repository labels whether it ran deterministically against fixtures (scripted mock) or against a live model over TLS 1.3 (live unscripted). CLI cold-start numbers measure binary startup only, not live model latency.
+**Beyond Inference** investigates an alternative premise:
+
+> Can procedural knowledge, persistent memory, deterministic execution, verification, cognitive subsystems, and orchestration enable a system built around a relatively inexpensive or less capable model to achieve outcomes normally associated with substantially more capable models?
+
+The longer-term research ambition is to test whether capabilities we normally associate with intelligence can become increasingly a property of the surrounding architecture rather than exclusively a property of the inference model.
+
+<ConstraintNote label="Research status">
+The experimental apparatus and deterministic baseline are built and verified. The central hypothesis remains **unproven**: no cognitive memory or experiential learning module has yet been benchmarked against the baseline on held-out tasks. Engineering results, early live observations, and longer-term ambitions are separated strictly below.
 </ConstraintNote>
 
-<MetricsLedger
-  title="Measured harness baseline"
+<DecisionIndex
   items={[
-    { value: "622", label: "estimated fixed overhead tokens", scope: "with repo AGENTS.md (316 minimal)" },
-    { value: "2.20 MiB", label: "cold-start max RSS (--version)", scope: "vs 92.67 MiB OpenCode v2.4.4" },
-    { value: "84 / 84", label: "deterministic tests passing", scope: "37 bi_* + 47 vendored ai/ai_http" },
-    { value: "9 / 9", label: "live unscripted self-hosting tests", scope: "gemini-3.5-flash-lite, macOS arm64", tone: "terminal" },
+    { title: "Why model and system capability must be evaluated separately", href: "#why-model-capability-and-system-capability-must-be-evaluated-separately" },
+    { title: "Proposed mechanisms for augmenting effective intelligence", href: "#proposed-mechanisms-for-augmenting-effective-intelligence" },
+    { title: "The experimental apparatus and why it was built", href: "#the-experimental-apparatus-and-why-it-was-built" },
+    { title: "What has actually been demonstrated so far", href: "#what-has-actually-been-demonstrated-so-far" },
+    { title: "What remains unproven and how it will be tested", href: "#what-remains-unproven-and-how-it-will-be-tested" },
   ]}
 />
 
-## Architecture
+## Why model capability and system capability must be evaluated separately
 
-The workspace is split into a strict capability-isolated dependency DAG. Pure logic packages declare `caps: []` so codecs, permissions, context projection, and JSON-RPC framing cannot touch the filesystem, network, or clock.
+Conventional coding agents blur two distinct sources of performance. Heavy scripting runtimes, thousands of tokens of hidden system prompts, lossy context compaction, and provider-specific defaults all sit between the user and the underlying model. When a task succeeds or fails, it is hard to tell whether the outcome came from the model weights or from scaffolding around them.
+
+Beyond Inference enforces a clean architectural separation before running cognitive experiments:
+
+- **`InferenceResource`** treats any model endpoint—remote, local, recorded replay, or deterministic mock—as an interchangeable component rather than the centre of the system.
+- **`NullCognitive`** establishes an explicit zero-augmentation control baseline inside the same runtime.
+- **`OutcomeMetrics`** records multi-dimensional evidence (origin, provider-reported tokens, reasoning and cached tokens, cost, retries, tool errors, pacing wait, verification status, and wall latency) rather than collapsing runs into a single score.
 
 <CaseFigure
-  eyebrow="Capability isolation"
-  title="Zero-capability core under explicit I/O boundaries"
-  description="Blood enforces declared capabilities at the package boundary."
-  caption="Pure packages (vendor/ai, bi_core, bi_rpc) declare empty capabilities. Session storage, tools, and HTTP/SSE inference receive only the I/O capabilities they need. bi_app wires host OS access, AWS-LC TLS, and the terminal UI at the binary root."
+  eyebrow="Evaluation boundary"
+  title="Model capability vs system capability"
+  description="Separating what belongs inside weights from what can be engineered around them."
+  caption="Inference models contribute pattern synthesis and reasoning under ambiguity. Surrounding architecture contributes durable memory, validated procedures, policy enforcement, and objective verification. Evaluating both independently prevents harness noise from masquerading as model capability."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Inside model weights",
+        title: "Inference capability",
+        items: [
+          "Novel reasoning and generalisation across unfamiliar problem shapes.",
+          "Synthesis under ambiguous or incomplete requirements.",
+          "Interpreting natural language intent and proposing candidate edits.",
+          "Bounded by invocation: no continuity between calls on its own.",
+        ],
+      },
+      {
+        label: "Outside model weights",
+        title: "System capability",
+        accent: true,
+        tone: "accent",
+        items: [
+          "Durable procedural knowledge and zero-inference execution of validated workflows.",
+          "Lossless event-sourced history and deterministic context projection.",
+          "Explicit state transitions, path jails, secret redaction, and resource budgets.",
+          "Objective verification gates and outcome-driven capability allocation.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
+
+## Proposed mechanisms for augmenting effective intelligence
+
+The research programme examines five mechanisms that shift reliable capability out of repeated inference and into inspectable system structure.
+
+<CaseFigure
+  eyebrow="Research architecture"
+  title="Five mechanisms under investigation"
+  description="Each mechanism is designed to be enabled, disabled, or replaced independently."
+  caption="Rather than bundling speculative heuristics into one opaque prompt, Beyond Inference isolates procedural bypass, lossless memory, replaceable cognitive subsystems, deterministic orchestration, and outcome-driven allocation behind explicit architectural seams (ADRs 0002, 0004, and 0005)."
 >
   <LayerStack
     layers={[
       {
-        label: "caps: []",
-        title: "Pure core packages",
+        label: "Mechanism 01",
+        title: "Procedural knowledge and deterministic execution",
         items: [
-          "vendor/ai: sans-I/O provider codecs, agent loop, cost and usage math.",
-          "bi_core: event codecs, LCM projection, permissions, secret redaction, cognitive hooks.",
-          "bi_rpc: sans-I/O JSON-RPC 2.0 framing and routing types.",
+          "Encode validated decisions and repeatable workflows so they execute outside the model.",
+          "TurnState checks for deterministic procedure hits before spending an inference call, moving directly from CheckingProcedures to Verifying.",
         ],
         tone: "accent",
       },
       {
-        label: "Scoped I/O",
-        title: "Session, tools, and inference",
+        label: "Mechanism 02",
+        title: "Lossless Context Management and persistent memory (ADR 0002)",
         items: [
-          "bi_session: append-only chain-linked JSONL event log under .axion/sessions/.",
-          "bi_tools: workspace path jail, search/edit, linear IoChild shell with wall-clock timeout.",
-          "bi_inference: MockInference, ReplayInference, and live HTTP/SSE over AWS-LC TLS 1.3.",
+          "Append-only AuthoritativeEventLog (events.jsonl) preserves every prompt, tool call, output, and error verbatim.",
+          "Deterministic BoundedProjection trims model-facing views while citing exact omitted sequence numbers, preserving ground truth for derived summaries and episodic/semantic memory.",
         ],
       },
       {
-        label: "Orchestration",
-        title: "bi_engine",
+        label: "Mechanism 03",
+        title: "Replaceable cognitive subsystems (ADR 0005)",
         items: [
-          "Explicit TurnState machine independent of model output.",
-          "Research seam for CognitiveSubsystem with zero-overhead NullCognitive baseline.",
+          "CognitiveSubsystem service seam exposes extension points for procedural, semantic, and episodic memory, experiential learning, knowledge-gap detection, and planning.",
+          "Defaults to zero-overhead NullCognitive so future mechanisms can be ablated cleanly against an unaugmented control.",
         ],
       },
       {
-        label: "Binary root",
-        title: "bi_app (CLI, TUI, RPC)",
+        label: "Mechanism 04",
+        title: "Deterministic orchestration, policy boundaries, and verification",
         items: [
-          "Minimal terminal UI, headless run, NDJSON JSON-RPC 2.0 server, sessions, overhead, and bench.",
-          "Plaintext local HTTP refused unless --allow-http is passed explicitly.",
+          "Explicit TurnState machine governs lifecycle transitions independently of model output.",
+          "ExecutionPolicyBoundary enforces permissions, path jails, and secret redaction; executable checks establish pass/fail outcomes.",
+        ],
+      },
+      {
+        label: "Mechanism 05",
+        title: "Outcome-driven capability allocation",
+        items: [
+          "ResourceConstraint and CapabilityAllocation route tasks across interchangeable InferenceResources and reasoning efforts.",
+          "Hypothesised to outperform static model defaults once evaluated against verified OutcomeMetrics.",
         ],
         tone: "terminal",
       },
@@ -101,86 +157,103 @@ The workspace is split into a strict capability-isolated dependency DAG. Pure lo
   />
 </CaseFigure>
 
-## Decisions
+The governing rule from ADR 0005 is deliberate restraint: **do not add speculative cognitive mechanisms before baseline measurements exist.** Every future memory store, retrieval policy, or learning loop must plug into `CognitiveSubsystem` and prove its value in controlled ablations against `NullCognitive`.
 
-<DecisionIndex
+## The experimental apparatus and why it was built
+
+To test these hypotheses without confounding factors, the initiative needed a small, controllable measurement instrument. That apparatus—`axion`, a native, model-agnostic runtime written in **Blood (`v0.0.30`)**—is the test bench, **not** the central research contribution.
+
+Four design choices keep the instrument from distorting measurements:
+
+1. **Low fixed overhead:** The testable hypothesis sets a target below 1,500 fixed harness tokens so context budgets reflect task content and experimental mechanisms rather than bloated wrapper prompts.
+2. **Provider and domain independence:** No single model provider, pricing model, hardware topology, or UI is baked into the core. Software engineering is the *initial* workload solely because compilers and test suites give objective pass/fail verification; the abstractions are not restricted to coding.
+3. **Mock-first reproducibility (ADR 0004):** `InferenceMachine` exposes three interchangeable backends—`MockInference` (deterministic scripted scenarios), `ReplayInference` (byte-for-byte replay of recorded SSE streams), and `HttpInference` (live local or remote endpoints)—allowing repeatable, zero-spend apparatus tests.
+4. **Hard trust and capability boundaries:** Pure core logic packages declare empty capabilities (`caps: []`), keeping event codecs, context projection, permission rules, and cognitive seams isolated from filesystem, network, and clock access.
+
+As supporting engineering context (not evidence of intelligence), the compiled macOS arm64 binary starts `--version` in `0.00 s` with `2.20 MiB` max RSS (versus `0.37 s` and `92.67 MiB` for OpenCode `v2.4.4`), vendors `anomalyco/opencode` provider codecs cleanly without reimplementing wire formats, and uses AWS-LC TLS with strict header-only auth and secret redaction across logs.
+
+## What has actually been demonstrated so far
+
+The repository's verification contract separates deterministic apparatus checks (Tier 1), live unscripted feasibility runs (Tier 2), and pending controlled research evaluations (Tier 3). Every measurement explicitly labels its `execution_origin`.
+
+<MetricsLedger
+  title="Apparatus baseline & early observations"
   items={[
-    { title: "Lossless Context Management over lossy summarisation", href: "#lossless-context-management" },
-    { title: "Enforce permissions and path jails outside the model", href: "#deterministic-safety-and-secret-hygiene" },
-    { title: "Vendor upstream codecs cleanly with audited TLS", href: "#upstream-reuse-and-minimal-footprint" },
-    { title: "Verify against live unscripted self-hosting", href: "#live-unscripted-self-hosting" },
+    { value: "622", label: "est. fixed harness overhead tokens", scope: "with repo AGENTS.md (316 minimal) — deterministic" },
+    { value: "84 / 84", label: "deterministic apparatus tests", scope: "37 harness + 47 vendored codecs — Tier 1" },
+    { value: "9 / 9", label: "live unscripted self-hosting test pass", scope: "gemini-3.5-flash-lite — live_unscripted" },
+    { value: "Pending", label: "ablation vs NullCognitive baseline", scope: "Tier 3 held-out evaluation", tone: "warning" },
   ]}
 />
 
-### Lossless Context Management
+### Established apparatus engineering results (Tier 1 — deterministic, zero spend)
 
-Instead of overwriting history with lossy summaries, `LcmStore` persists every turn into a chain-linked, append-only `events.jsonl` log. Model-facing context stays bounded and cites the exact omitted sequence numbers, while `reconstruct_exact()` recovers 100% of the session verbatim—including token counts, tool calls, and `wall_ms`.
+- **Sub-1,500-token overhead:** `622` estimated fixed tokens with repository `AGENTS.md` (`316` estimated tokens in a minimal package).
+- **Exact lossless recovery:** Append-only `events.jsonl` chaining detects accidental truncation or corruption and reconstructs full session history—including `wall_ms`, tool outputs, and event counts—with zero inference calls.
+- **Zero-inference procedure bypass seam:** Deterministic unit tests in `bi_engine` verify the `CheckingProcedures -> Verifying` bypass path completes validated operations with zero model calls.
+- **Safety and cost invariants:** `zero_cost_only` and `allow_paid_fallback: false` enforce graceful suspension (`exit 75`) on quota exhaustion without silently falling back to paid endpoints; secret-redaction checks recorded zero leaked API key prefixes.
+- **Test coverage:** `84/84` deterministic unit, loopback, and vendored codec tests pass on macOS arm64.
+
+### Early live experimental observations (Tier 2 — `live_unscripted`, zero new spend)
+
+Two unscripted runs executed against Google AI Studio (`gemini-3.5-flash-lite`, chosen as a relatively inexpensive model under explicit client-side pacing and call caps) verify that the apparatus works end to end on real tasks:
+
+- **Isolated self-hosting (`live-selfhost-01`):** Given an isolated copy of its own `pkg/core` package containing a failing integer-truncation bug in `estimate_tokens` (`.env` excluded), the model located the bug, changed `len / 4u64` to `(len + 3u64) / 4u64`, passed `blood test` (`9/9`), and completed in `8` inference calls and `7` tool calls (`40.46 s` including 4.5s RPM pacing). Session recovery verified `chain_valid: true`, `67` events, exact `wall_ms`, and `0` leaked secrets.
+- **Synthetic coding task (`live-synth-02`):** On an isolated synthetic Blood package, the model authored an overflow-safe `ceil_div` fix that passed `blood test` (`2/2`), then hit the conservative `12`-call budget while inspecting `git diff`. Session recovery restored all `103` events and exact `wall_ms` verbatim.
+
+These two runs demonstrate **apparatus feasibility and clean observability**—not statistical proof that augmentation closes the gap with larger frontier models.
+
+## What remains unproven and how it will be tested
+
+The central research questions remain open and untested against held-out benchmarks:
+
+- **No cognitive mechanism has beaten `NullCognitive` yet:** Procedural memory, semantic/episodic retrieval, and experiential learning modules have not yet been implemented and ablated against the baseline.
+- **No controlled external comparison exists yet:** Head-to-head comparisons against OpenCode and Pi under matched models, versions, reasoning configurations, and caching controls remain pending.
+- **Cross-platform gate pending:** Verification so far is on macOS arm64; Linux x86-64 compilation and test verification remain to be completed.
+- **Known measurement limits:** Fixed overhead uses a conservative `(bytes + 3) / 4` estimator when provider usage is absent; event chaining uses FNV-1a 64-bit hashing for corruption detection (not cryptographic authentication); billing tier cannot be confirmed from an API key alone.
 
 <CaseFigure
-  eyebrow="Execution flow"
-  title="Explicit turn state and exact recovery"
-  description="Deterministic procedure checks run before spending an inference call."
-  caption="Each submitted turn enters the explicit TurnState machine, projects bounded context from the append-only LcmStore, checks for deterministic procedure hits (zero inference calls), runs jailed tools with secret redaction, and verifies chain integrity on recovery."
+  eyebrow="Evaluation protocol"
+  title="How the hypothesis will be tested (Tier 3)"
+  description="Controlled experiments before claiming system-level intelligence gains."
+  caption="Tier 3 evaluation locks a NullCognitive control baseline first, compares external harnesses on matched configurations, ablates one cognitive mechanism at a time behind CognitiveSubsystem, measures multi-dimensional OutcomeMetrics, and audits knowledge governance before allowing persistent agency."
 >
   <FlowDiagram
     steps={[
       {
-        from: "Submit turn",
-        to: "LCM projection",
-        text: "Projects bounded context from chain-linked events.jsonl while preserving omitted sequence citations.",
+        from: "Step 1",
+        to: "NullCognitive baseline",
+        text: "Run a held-out task corpus with matched model, version, reasoning settings, and cache controls to establish an unaugmented control.",
       },
       {
-        from: "Projection",
-        to: "Procedure hook",
-        text: "Checks CognitiveSubsystem for deterministic bypasses before making an inference call.",
+        from: "Step 2",
+        to: "External harness parity",
+        text: "Compare against OpenCode and Pi on identical workloads to isolate apparatus effects from model capability.",
+      },
+      {
+        from: "Step 3",
+        to: "Single-mechanism ablation",
+        text: "Enable procedural bypass, persistent memory, or verification-guided routing one at a time behind CognitiveSubsystem.",
         tone: "accent",
       },
       {
-        from: "Model call",
-        to: "Jailed tools",
-        text: "Streams over AWS-LC TLS 1.3 (header auth). Shell runs inside a path jail with timeout and cancellation.",
-      },
-      {
-        from: "Append event",
-        to: "LcmStore",
-        text: "Redacts secrets before persistence and chains event hashes for tamper-evident recovery.",
-      },
-      {
-        from: "Verify / recover",
-        to: "Exact state",
-        text: "reconstruct_exact() restores full history, event count, token accounting, and wall_ms verbatim.",
+        from: "Step 4",
+        to: "OutcomeMetrics analysis",
+        text: "Evaluate verified success, inference-call reduction, token cost, retries, and failure recovery—never a single collapsed score.",
         tone: "terminal",
+      },
+      {
+        from: "Step 5",
+        to: "Knowledge governance",
+        text: "Verify how retained operational knowledge is inspected, corrected, and revoked before granting persistent agency.",
+        tone: "warn",
       },
     ]}
   />
 </CaseFigure>
 
-<CodeExcerpt
-  title="Live self-hosting trace (live-selfhost-01)"
-  language="trace"
-  caption="Unscripted tool sequence executed by gemini-3.5-flash-lite against an isolated copy of pkg/core with zero .env present."
-  lines={[
-    { text: "1. shell_exec   blood test pkg/core/src/          // exit 1 (0 != 1)" },
-    { text: "2. search_files estimate_tokens in pkg/core/src" },
-    { text: "3. read_file    pkg/core/src/lcm.blood:1-40" },
-    { text: "4. edit_file    len / 4u64 -> (len + 3u64) / 4u64", tone: "accent" },
-    { text: "5. shell_exec   blood test pkg/core/src/          // exit 0 (9/9 passed)", tone: "accent", mark: true },
-    { text: "6. recover      chain_valid=true  events=67  wall_ms=40458  leaks=0" },
-  ]}
-/>
+### Long-term governance question
 
-### Deterministic safety and secret hygiene
+If surrounding systems successfully retain and apply operational knowledge across tasks, the safety profile changes too. As noted in [AI Thinking Is a Scam](/writing/ai-thinking-is-a-scam/), durable knowledge combined with persistent agency demands explicit ways to inspect, correct, and revoke what a system has learnt before expanding what it is allowed to act on autonomously.
 
-`.env` files are parsed as pure data, credentials stay in header auth over Blood's AWS-LC TLS bindings, and secret redaction scrubs telemetry before anything touches disk. Automated tests and live runs verified zero `AIza` leaks across all event logs. Free-tier guardrails enforce RPM pacing, bounded retries, and graceful suspension (`exit 75`) when quotas tighten.
-
-### Upstream reuse and minimal footprint
-
-Rather than re-implementing provider codecs from scratch, Beyond Inference vendors `anomalyco/opencode` `packages/ai-blood` directly under `vendor/ai` with zero edits on Blood `v0.0.30`. Measured with `/usr/bin/time -l` on `--version`, the compiled binary starts in `0.00 s` with `2.20 MiB` max RSS and `19.7M` instructions retired (versus `0.37 s`, `92.67 MiB`, and `802.8M` instructions for `opencode v2.4.4`).
-
-### Live unscripted self-hosting
-
-In `live-selfhost-01`, the compiled `axion` binary ran `gemini-3.5-flash-lite` against an isolated copy of its own `pkg/core` package containing a failing integer-truncation bug in `estimate_tokens`. In 8 inference calls and 7 tool calls (`40.46 s` including 4.5s RPM pacing), the agent located the bug, patched it to ceiling division, passed `blood test` `9/9`, and produced a hash-valid 67-event session log with zero leaked keys.
-
-## Next milestones
-
-Linux x86-64 compilation and controlled head-to-head task comparisons against OpenCode and Pi (matched model, reasoning config, and held-out corpus) are the next scheduled acceptance gates.
+The goal of Beyond Inference is to measure both sides honestly: how much capability can live reliably outside model weights, and what boundaries are required to keep it accountable.

@@ -8,3 +8,4 @@
 - All shared editorial and diagram components must perform fail-fast prop assertion checks so missing or malformed inputs fail with clear error messages rather than unhandled SSR `TypeError` crashes during production builds.
 - Collection item ordering should be flexible and non-cascading (`order: z.number().default(999)` with year/title tie-breakers), so inserting a project requires modifying only that project's file.
 - Derived counts (e.g. `formatWorkCount`) and dynamic service proof bindings eliminate manual synchronization debt across page headers, meta descriptions, and navigation cards.
+- When documenting a research project, read its ADRs and purpose/hypothesis docs first and clearly separate the experimental apparatus from the central research hypothesis—never let implementation details turn a research case study into a product page.
