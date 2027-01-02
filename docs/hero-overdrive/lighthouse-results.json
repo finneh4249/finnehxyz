@@ -1,0 +1,30 @@
+[
+  {
+    "run": "Optimized motion, before final SVG bounds correction",
+    "scores": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": "2.7\u00a0s",
+      "total-blocking-time": "50\u00a0ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  {
+    "run": "Final SVG bounds, high host load",
+    "scores": {
+      "performance": 52,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 92
+    },
+    "metrics": {
+      "largest-contentful-paint": "3.4\u00a0s",
+      "total-blocking-time": "6,680\u00a0ms",
+      "cumulative-layout-shift": "0"
+    }
+  }
+]

@@ -7,18 +7,16 @@ import SectionHeader from "../components/SectionHeader.astro";
 import SelectedWork from "../components/SelectedWork.astro";
 import ServiceList from "../components/ServiceList.astro";
 import Terminal from "../components/Terminal.astro";
-import TopologyField from "../components/TopologyField.astro";
+import LivingTopology from "../components/LivingTopology.astro";
 import CallToAction from "../components/CallToAction.astro";
 import AvailabilityBadge from "../components/AvailabilityBadge.astro";
 import Icon from "../components/Icon.astro";
 import headshot from "../assets/images/me.png";
 import { services, site } from "../data/site";
+import { getFeaturedWork } from "../utils/work";
 
 const work = await getCollection("work");
-const selected = work
-  .filter((entry) => entry.data.featured)
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
+const selected = getFeaturedWork(work, 3);
 
 const capabilities = [
   { label: "End-to-end delivery", line: "Architecture, implementation, deployment, operations." },
@@ -55,18 +53,12 @@ const schema = [
 >
   <section class="hero relative overflow-hidden border-b border-line">
     <div class="hero-glow atmosphere pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="hero-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true"></div>
+
 
     <div class="relative mx-auto max-w-content px-5 md:px-8">
-      <div class="grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
+      <div class="hero-composition grid gap-8 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
         <div class="lg:col-span-7">
-          <div class="flex items-center gap-3">
-            <span class="font-mono text-[0.82rem] text-accent">&gt;_</span>
-            <span class="h-px w-10 bg-line" aria-hidden="true"></span>
-            <span class="font-mono text-[0.66rem] tracking-[0.06em] text-subtle">Ethan Cornwill / Melbourne, AU</span>
-          </div>
-
-          <h1 class="mt-7 text-[clamp(2.85rem,6.1vw,5.15rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-text">
+          <h1 class="mt-0 text-[clamp(2.85rem,6.1vw,5.15rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-text">
             <span class="block">Senior Software</span>
             <span class="block">Engineer</span>
           </h1>
@@ -99,10 +91,7 @@ const schema = [
 
         <div class="relative lg:col-span-5">
           <div class="portrait-stage relative mx-auto w-full max-w-[23rem] sm:max-w-[27rem] lg:ml-auto lg:max-w-none">
-            <div class="absolute inset-0 scale-110 rounded-full bg-accent/10 blur-3xl" aria-hidden="true"></div>
-            <div class="absolute inset-0 opacity-80" aria-hidden="true">
-              <TopologyField variant="hero" class="size-full" />
-            </div>
+            <LivingTopology />
 
             <div class="portrait-tint pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
 
@@ -115,11 +104,11 @@ const schema = [
               quality={88}
               loading="eager"
               fetchpriority="high"
-              class="portrait-mask relative z-[5] aspect-[4/5] w-full object-cover object-[50%_24%] saturate-[1.02]"
+              class="hero-portrait portrait-mask relative z-[5] aspect-[4/5] w-full object-cover object-[50%_24%] saturate-[1.02]"
             />
 
             <div class="relative z-20 mt-1 flex items-center justify-between gap-3 border-t border-line/70 pt-3 font-mono text-[0.6rem] tracking-[0.06em] text-subtle">
-              <span>Independent since 2013</span>
+              <span>Ethan Cornwill / Independent since 2013</span>
               <span class="flex items-center gap-1.5 text-accent">
                 <span class="size-1 rounded-full bg-accent" aria-hidden="true"></span>
                 FDE
@@ -241,6 +230,19 @@ const schema = [
 <style>
   .portrait-stage {
     isolation: isolate;
+  }
+
+  .hero { isolation: isolate; }
+  .hero-glow { opacity: 0.85; }
+
+  @media (min-width: 1024px) {
+    .portrait-stage { transform: translateX(12px); }
+    .hero-composition { min-height: 720px; }
+  }
+  @media (max-width: 639px) {
+    .portrait-stage { max-width: 21rem; margin-top: 0; }
+    .hero-composition { padding-top: 2.5rem; gap: 1.25rem; }
+    .hero-portrait { aspect-ratio: 1 / 1; object-position: 50% 28%; }
   }
 
   .portrait-tint {

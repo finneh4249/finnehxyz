@@ -1,0 +1,95 @@
+---
+// The portrait occupies the quiet centre; currents divide around its silhouette.
+const currents = Array.from({ length: 18 }, (_, i) => {
+  const side = i < 9 ? -1 : 1;
+  const lane = i % 9;
+  const y = 390 + side * (60 + lane * 23);
+  const bend = side * (330 + lane * 12);
+  return { y, bend, d: `M -100 ${y + 70} C 90 ${y + 70}, 155 ${390 + bend}, 400 ${390 + bend} S 695 ${y - 70}, 900 ${y - 70}` };
+});
+---
+
+<svg class="living-topology" viewBox="0 0 800 800" fill="none" aria-hidden="true" data-living-topology>
+  <defs>
+    <linearGradient id="living-current" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="var(--color-accent)" stop-opacity="0" />
+      <stop offset="0.2" stop-color="var(--color-accent)" stop-opacity="0.55" />
+      <stop offset="0.52" stop-color="var(--color-accent-hover)" stop-opacity="0.85" />
+      <stop offset="0.82" stop-color="var(--color-accent)" stop-opacity="0.5" />
+      <stop offset="1" stop-color="var(--color-accent)" stop-opacity="0" />
+    </linearGradient>
+    <mask id="current-clearance" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1000" height="1000" style="mask-type: luminance">
+      <rect x="-100" y="-100" width="1000" height="1000" fill="white" />
+      <ellipse cx="400" cy="375" rx="200" ry="325" fill="black" />
+    </mask>
+  </defs>
+  <g mask="url(#current-clearance)">
+  {currents.map(({ y, bend, d }, i) => (
+    <g data-current data-y={y} data-bend={bend} style={`--lane:${i}; --travel:${13 + i % 5 * 2}s; --delay:-${i * 2.7}s`}>
+      <path class="current-bed" d={d} stroke="url(#living-current)" stroke-width={i % 4 === 0 ? 1.1 : 0.65} />
+      <path class="current-signal" d={d} pathLength="1000" stroke="var(--color-accent-hover)" stroke-width={i % 3 === 0 ? 2 : 1.2} stroke-linecap="round" />
+    </g>
+  ))}
+  </g>
+</svg>
+
+<style>
+  .living-topology { position: absolute; z-index: 15; inset: -18% -38%; width: 176%; max-width: none; height: 136%; overflow: visible; pointer-events: none; }
+  [data-current] { animation: current-breathe 9s ease-in-out infinite alternate; animation-delay: var(--delay); }
+  @keyframes current-breathe { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+  .current-bed { opacity: 0.75; }
+  .current-signal { stroke-dasharray: 1 160 12 827; opacity: 0.75; animation: current-travel var(--travel) linear infinite; animation-delay: var(--delay); }
+  [data-living-topology][data-paused="true"] :is(.current-signal, [data-current]) { animation-play-state: paused; }
+  @keyframes current-travel { to { stroke-dashoffset: -1000; } }
+  @media (prefers-reduced-motion: reduce) { [data-current] { animation: none; } .current-signal { animation: none; stroke-dashoffset: calc(var(--lane) * 53); opacity: 0.45; } }
+</style>
+
+<script>
+  const field = document.querySelector<SVGSVGElement>('[data-living-topology]');
+  const hero = field?.closest<HTMLElement>('.hero');
+  if (field && hero) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = matchMedia('(pointer: fine)');
+    const lanes = Array.from(field.querySelectorAll<SVGGElement>('[data-current]')).map(group => ({
+      paths: group.querySelectorAll('path'), y: Number(group.dataset.y), bend: Number(group.dataset.bend),
+    }));
+    let targetX = 0, targetY = 0, x = 0, y = 0, vx = 0, vy = 0;
+    let visible = false, frame = 0, previous = 0;
+    const draw = (now: number) => {
+      frame = 0;
+      if (!visible || document.hidden || reduced.matches) return;
+      const dt = Math.min((now - previous) / 1000 || 0.016, 0.032);
+      previous = now;
+      // Time-based damping keeps the return consistent across refresh rates.
+      vx += ((targetX - x) * 38 - vx * 12) * dt;
+      vy += ((targetY - y) * 38 - vy * 12) * dt;
+      x += vx * dt; y += vy * dt;
+      lanes.forEach((lane, i) => {
+        const crest = 390 + lane.bend + y * (0.5 + i % 3 * 0.15);
+        const d = `M -100 ${lane.y + 70} C ${90 + x} ${lane.y + 70}, ${155 + x} ${crest}, ${400 + x * 0.6} ${crest} S ${695 + x} ${lane.y - 70}, 900 ${lane.y - 70}`;
+        lane.paths.forEach(path => path.setAttribute('d', d));
+      });
+      if (Math.abs(targetX - x) + Math.abs(targetY - y) + Math.abs(vx) + Math.abs(vy) > 0.02) {
+        frame = requestAnimationFrame(draw);
+      } else { previous = 0; }
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame); frame = 0; previous = 0;
+      field.dataset.paused = String(!visible || document.hidden || reduced.matches);
+    };
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
+    hero.addEventListener('pointermove', event => {
+      if (!fine.matches || reduced.matches) return;
+      const rect = hero.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 48;
+      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 36;
+      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw);
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      targetX = 0; targetY = 0;
+      if (!frame && visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(draw);
+    });
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+  }
+</script>

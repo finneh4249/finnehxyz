@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "ambient": true,
+  "offscreenPause": true,
+  "reducedMotion": true,
+  "noJS": true
+}
