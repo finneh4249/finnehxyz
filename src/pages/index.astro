@@ -5,75 +5,113 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import SelectedWork from "../components/SelectedWork.astro";
-import ServiceList from "../components/ServiceList.astro";
-import Terminal from "../components/Terminal.astro";
 import LivingTopology from "../components/LivingTopology.astro";
 import CallToAction from "../components/CallToAction.astro";
 import AvailabilityBadge from "../components/AvailabilityBadge.astro";
 import Icon from "../components/Icon.astro";
 import headshot from "../assets/images/me.png";
-import { services, site } from "../data/site";
+import { site } from "../data/site";
 import { getFeaturedWork } from "../utils/work";
 
 const work = await getCollection("work");
-const selected = getFeaturedWork(work, 3);
+const selected = getFeaturedWork(work, 4);
 
-const capabilities = [
-  { label: "End-to-end delivery", line: "Architecture, implementation, deployment, operations." },
-  { label: "Complex systems", line: "AI workflows, integrations, data models." },
-  { label: "Modern engineering", line: "TypeScript, Rust, Python, Postgres." },
-  { label: "Independent", line: "Solve the problem, not the ticket." },
+const highlights = [
+  {
+    label: "Production systems",
+    line: "Live civic, publishing, and commercial software running on Cloudflare, PostgreSQL, and MongoDB.",
+  },
+  {
+    label: "AI & agent harnesses",
+    line: "Model-agnostic runtimes, automated codebase risk scanners, and deterministic verification gates.",
+  },
+  {
+    label: "Forward deployed",
+    line: "Grounded in real operations—diagnosing workflows before deciding what code is worth writing.",
+  },
+  {
+    label: "Axion Ventures",
+    line: "Founder of a Melbourne software engineering studio and code verification practice.",
+  },
+];
+
+const paths = [
+  {
+    label: "Studio & products",
+    title: "Axion Ventures",
+    body: "SlopCheck audits, prototype rescue, fixed-fee assessments, and ongoing studio delivery.",
+    href: site.axionUrl,
+    cta: "Visit axionventures.com.au",
+    external: true,
+    accent: false,
+  },
+  {
+    label: "Direct consulting",
+    title: `${site.rateExGst}/hr ex GST`,
+    body: `${site.rateIncGst}/hr incl. GST, or fixed scope quoted in writing for custom software, AI systems, and rescue work.`,
+    href: "/work-with-me/#consulting",
+    cta: "Work with me",
+    external: false,
+    accent: true,
+  },
+  {
+    label: "Full-time & embedded",
+    title: "Staff / FDE roles",
+    body: "Open to Staff, Senior, and Forward Deployed Engineer roles with high ownership in Melbourne or remote.",
+    href: "/resume/",
+    cta: "Read my resume",
+    external: false,
+    accent: false,
+  },
 ];
 
 const schema = [
   {
     "@type": "ProfessionalService",
     "@id": "https://finneh.xyz/#service",
-    name: "Ethan Cornwill, independent software engineer",
+    name: "Ethan Cornwill — Independent Software Engineering",
     description:
-      "Custom software, AI systems and integrations, delivered end to end from Melbourne.",
+      "Senior Software Engineer, Forward Deployed Engineer, and Founder of Axion Ventures in Melbourne.",
     url: "https://finneh.xyz/",
     image: "https://finneh.xyz/og/default.png",
-    priceRange: "A$150/hour",
+    priceRange: `${site.rateExGst}/hour ex GST`,
     areaServed: [
       { "@type": "City", name: "Melbourne" },
       { "@type": "Country", name: "Australia" },
     ],
     provider: { "@id": "https://finneh.xyz/#person" },
-    serviceType: services.map((service) => service.title),
   },
 ];
 ---
 
 <BaseLayout
-  title="Ethan Cornwill: Senior Software Engineer, Melbourne"
-  description="I build custom software, AI systems and integrations end to end. Independent engineer in Melbourne, available for projects and senior roles."
+  title="Ethan Cornwill — Senior Software Engineer & Forward Deployed Engineer"
+  description="Senior Software Engineer, Forward Deployed Engineer, and Founder of Axion Ventures in Melbourne. Production software, AI harnesses, and verification tooling."
   type="profile"
   schema={schema}
 >
   <section class="hero relative overflow-hidden border-b border-line">
     <div class="hero-glow atmosphere pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-
     <div class="relative mx-auto max-w-content px-5 md:px-8">
       <div class="hero-composition grid gap-8 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
         <div class="lg:col-span-7">
-          <h1 class="mt-0 text-[clamp(2.85rem,6.1vw,5.15rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-text">
-            <span class="block">Senior Software</span>
-            <span class="block">Engineer</span>
+          <h1 class="mt-0 text-[clamp(3rem,6.4vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-text">
+            <span class="block">Ethan</span>
+            <span class="block">Cornwill</span>
           </h1>
-          <p class="mt-5 flex items-center gap-3 font-mono text-[clamp(0.78rem,1.3vw,0.95rem)] tracking-[0.03em] text-muted">
+          <p class="mt-5 flex items-center gap-3 font-mono text-[clamp(0.76rem,1.25vw,0.92rem)] tracking-[0.02em] text-muted">
             <span class="h-px w-6 bg-accent/70" aria-hidden="true"></span>
-            Forward Deployed Engineer
+            {site.role}
           </p>
 
           <p class="mt-7 max-w-[54ch] text-body-lg text-muted">
-            I design, build and operate custom software, AI systems and integrations. Architecture
-            through to production, without handing you between five people.
+            I build production software, AI verification tooling, and native coding harnesses. I
+            also founded and operate <a href={site.axionUrl} target="_blank" rel="noopener noreferrer" class="text-text underline decoration-line underline-offset-4 transition-colors hover:decoration-accent">Axion Ventures</a> in Melbourne, combining autonomous agent workflows with deterministic checks and direct human accountability.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
-            <Button href="/contact/" analytics="Work with me" analyticsLocation="hero">
+            <Button href="/work-with-me/" analytics="Work with me" analyticsLocation="hero">
               Work with me
               <Icon name="arrow-right" class="size-4" />
             </Button>
@@ -83,7 +121,7 @@ const schema = [
           </div>
 
           <div class="mt-9 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-6">
-            <AvailabilityBadge />
+            <AvailabilityBadge label={site.availability} />
             <span class="hidden h-3 w-px bg-line sm:block" aria-hidden="true"></span>
             <span class="font-mono text-[0.66rem] tracking-[0.05em] text-subtle">Melbourne, AU</span>
           </div>
@@ -107,17 +145,9 @@ const schema = [
               class="hero-portrait portrait-mask relative z-[5] aspect-[4/5] w-full object-cover object-[50%_24%] saturate-[1.02]"
             />
 
-            <div class="relative z-20 mt-1 flex items-center justify-between gap-3 border-t border-line/70 pt-3 font-mono text-[0.6rem] tracking-[0.06em] text-subtle">
-              <span>Ethan Cornwill / Independent since 2013</span>
-              <span class="flex items-center gap-1.5 text-accent">
-                <span class="size-1 rounded-full bg-accent" aria-hidden="true"></span>
-                FDE
-              </span>
-            </div>
-
-            <div class="pointer-events-none absolute -right-1 top-[12%] z-20 hidden items-center gap-2 font-mono text-[0.56rem] tracking-[0.08em] text-subtle lg:flex" aria-hidden="true">
-              <span class="h-px w-10 bg-gradient-to-r from-transparent to-accent/60"></span>
-              <span class="size-1.5 rounded-full border border-accent/70 bg-accent/30"></span>
+            <div class="relative z-20 mt-1 flex items-center justify-between gap-3 border-t border-line/70 pt-3 font-mono text-[0.62rem] tracking-[0.04em] text-subtle">
+              <span>Founder, Axion Ventures</span>
+              <span>Melbourne</span>
             </div>
           </div>
         </div>
@@ -125,15 +155,14 @@ const schema = [
     </div>
   </section>
 
-  <section aria-label="Capabilities" class="border-b border-line bg-surface/55">
+  <section aria-label="Focus areas" class="border-b border-line bg-surface/55">
     <div class="mx-auto max-w-content px-5 md:px-8">
       <ul class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
         {
-          capabilities.map((item, index) => (
-            <li class:list={["px-0 py-5 sm:px-5 sm:py-6", index === 0 && "sm:pl-0", index === capabilities.length - 1 && "sm:pr-0"]}>
-              <p class="font-mono text-[0.62rem] tracking-[0.06em] text-accent">{String(index + 1).padStart(2, "0")}</p>
-              <p class="mt-2 text-small font-medium text-text">{item.label}</p>
-              <p class="mt-1 max-w-[30ch] text-small text-muted">{item.line}</p>
+          highlights.map((item, index) => (
+            <li class:list={["px-0 py-5 sm:px-5 sm:py-6", index === 0 && "sm:pl-0", index === highlights.length - 1 && "sm:pr-0"]}>
+              <p class="text-small font-medium text-text">{item.label}</p>
+              <p class="mt-1.5 max-w-[32ch] text-small text-muted">{item.line}</p>
             </li>
           ))
         }
@@ -144,10 +173,9 @@ const schema = [
   <section class="defer-render mx-auto max-w-content px-5 py-16 md:px-8 md:py-24" aria-labelledby="selected-work">
     <div class="reveal">
       <SectionHeader
-        eyebrow="Proof / 01"
         title="Selected work"
         href="/work/"
-        linkLabel="All work"
+        linkLabel="All work and project directory"
         id="selected-work"
       />
     </div>
@@ -156,74 +184,56 @@ const schema = [
     </div>
   </section>
 
-  <section class="defer-render border-y border-line bg-surface" aria-labelledby="what-i-work-on">
-    <div class="mx-auto grid max-w-content gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12 lg:gap-14">
-      <div class="reveal lg:col-span-4">
-        <div class="lg:sticky lg:top-24">
-          <SectionHeader
-            eyebrow="Services / 02"
-            title="What I work on"
-            id="what-i-work-on"
-          />
-        </div>
-      </div>
-      <div class="reveal reveal-late lg:col-span-8">
-        <ServiceList />
-        <a href="/services/" class="group mt-5 inline-flex min-h-11 items-center gap-2 text-small text-muted transition-colors hover:text-text">
-          How I work
-          <span class="grid size-7 place-items-center rounded-full border border-line transition-[border-color,background-color] duration-[var(--duration-base)] group-hover:border-accent/60 group-hover:bg-accent/10" aria-hidden="true">
-            <Icon name="arrow-right" class="size-3.5 text-accent" />
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="defer-render mx-auto max-w-content px-5 py-16 md:px-8 md:py-24" aria-labelledby="engagements">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-      <div class="reveal lg:col-span-5">
-        <SectionHeader eyebrow="Engagements / 03" title="Priced to the shape of the problem" id="engagements" />
-        <p class="mt-4 max-w-[46ch] text-body text-muted">
-          Hourly for work that is still taking shape. Fixed scope when the outcome is clear. Both
-          are written down before anything starts.
+  <section class="defer-render border-y border-line bg-surface" aria-labelledby="how-i-work">
+    <div class="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
+      <div class="reveal max-w-[68ch]">
+        <h2 id="how-i-work" class="text-h2 text-text">How I build and operate</h2>
+        <p class="mt-4 text-body-lg text-muted">
+          Most software fails at the boundaries: unclear ownership, unverified AI output, and tools
+          built without watching how operators actually work. I use coding agents heavily to move
+          fast, wrap them in deterministic checks and explicit failure states, and stay personally
+          accountable for the architecture, trade-offs, and shipped result.
         </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <Button href="/pricing/" analytics="Pricing and engagement models" analyticsLocation="home-pricing">
-            Pricing and engagement models
-            <Icon name="arrow-right" class="size-4" />
-          </Button>
-        </div>
       </div>
-      <div class="reveal reveal-late lg:col-span-7">
-        <div class="relative">
-          <div class="pointer-events-none absolute inset-0 rounded-[2rem] bg-accent/[0.06] blur-2xl" aria-hidden="true"></div>
-          <Terminal
-            title="rate --live"
-            class="relative"
-            lines={[
-              { prompt: "$", text: "rate --standard" },
-              { text: "A$150 / hour", tone: "terminal" },
-              { prompt: "$", text: "rate --project" },
-              { text: "Custom quote based on scope and requirements" },
-              { prompt: "$", text: "availability" },
-              { text: "Open for projects and senior engineering roles", tone: "muted" },
-            ]}
-          />
-        </div>
+
+      <div class="reveal reveal-late mt-10 grid gap-5 lg:grid-cols-3">
+        {
+          paths.map((path) => (
+            <a
+              href={path.href}
+              target={path.external ? "_blank" : undefined}
+              rel={path.external ? "noopener noreferrer" : undefined}
+              class:list={[
+                "group flex flex-col rounded-card border bg-bg p-6 transition-colors card-interactive",
+                path.accent ? "border-accent/45" : "border-line",
+              ]}
+              data-analytics="cta_click"
+              data-analytics-label={path.title}
+              data-analytics-location="home-paths"
+            >
+              <p class="font-mono text-[0.66rem] tracking-[0.04em] text-subtle">{path.label}</p>
+              <h3 class="mt-3 text-h3 text-text transition-colors group-hover:text-accent-hover">{path.title}</h3>
+              <p class="mt-2.5 text-small leading-relaxed text-muted">{path.body}</p>
+              <span class="link-arrow mt-auto pt-6 text-small">
+                {path.cta}
+                <Icon name={path.external ? "arrow-up-right" : "arrow-right"} class="size-4" />
+              </span>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
 
   <CallToAction
-    eyebrow="Start here / 04"
-    title="Start a project, or ask me something."
-    body="A short brief is enough. I reply within two business days."
+    title="Have a hard build or a role worth discussing?"
+    body="Send a short brief or email me directly. I reply within two business days."
     primaryHref="/contact/"
-    primaryLabel="Work with me"
-    secondaryHref={`mailto:${site.email}`}
-    secondaryLabel={site.email}
+    primaryLabel="Get in touch"
+    secondaryHref="/work-with-me/"
+    secondaryLabel="Work with me"
     location="home-footer"
-    meta="Melbourne, AU / Response within two business days"
+    meta="Melbourne, AU · Response within two business days"
   />
 </BaseLayout>
 
@@ -237,7 +247,7 @@ const schema = [
 
   @media (min-width: 1024px) {
     .portrait-stage { transform: translateX(12px); }
-    .hero-composition { min-height: 720px; }
+    .hero-composition { min-height: 700px; }
   }
   @media (max-width: 639px) {
     .portrait-stage { max-width: 21rem; margin-top: 0; }

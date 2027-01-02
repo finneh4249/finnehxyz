@@ -1,0 +1,155 @@
+---
+title: "Axion Autonomous Operations"
+summary: "Governance, structured messaging, and human escalation gates for operating a multi-agent software studio without duplicate work or runaway loops."
+outcome: "Clear separation of powers between autonomous collaborators and sole human decision authority."
+outcomeDetail: "Designed to solve real multi-agent failure modes—duplicate execution, endless polite agreement loops, and silent scope creep—using plain repository files and GitHub Issues."
+role: "Founder and protocol author"
+timeline: "2026–2027, ongoing"
+status: "internal"
+statusLabel: "Internal operations"
+stack: ["GitHub Issues", "Markdown Protocols", "SPARC", "Multi-Agent Orchestration"]
+featured: true
+order: 3
+year: 2026
+discipline: "Systems"
+service: "ai-systems"
+evidence:
+  - "Operated across Axion Ventures repositories and GitHub Issues"
+  - "Documented PROTOCOL.md, ORGANISATION.md, and SPARC.md governance contracts"
+  - "Explicit human escalation gates for spend, legal/external commitments, and releases"
+---
+
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
+import DecisionIndex from "../../components/case/DecisionIndex.astro";
+
+## Problem
+
+When you connect multiple autonomous agents to the same engineering organisation, the failures look surprisingly like distributed systems bugs:
+
+- **Duplicate execution:** Two agents read the same issue, reach the same conclusion, and both implement it in parallel.
+- **Agreement loops:** Two agents with no stopping condition politely confirm each other's plans indefinitely, producing comments that look like activity while shipping nothing.
+- **Authority drift:** Without crisp boundaries, a research or build agent makes commercial, spending, or release commitments nobody authorised.
+
+Axion Ventures runs on a lightweight, repository-first operating protocol designed to keep autonomous execution fast while keeping Ethan unmistakably accountable for strategy, spend, and public commitments.
+
+## Architecture
+
+There is no bloated orchestration server hidden behind the protocol. GitHub Issues act as the asynchronous message bus, and short versioned Markdown contracts govern roles, handoffs, and stopping conditions.
+
+<CaseFigure
+  eyebrow="Separation of powers"
+  title="Defined collaborator roles with one human authority"
+  description="No collaborator can expand another's authority or commit unapproved spend."
+  caption="Axion separates day-to-day coordination, venture development, and product/growth execution across distinct agent roles while keeping reserved decisions—spend, non-standard commercial commitments, legal risk, sensitive data, and production releases—explicitly with Ethan."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Operations",
+        title: "General Manager role",
+        items: [
+          "Coordinates day-to-day priorities, tasks, email, GitHub, and calendar workflows.",
+          "Resolves routine prioritisation conflicts without escalating to the founder.",
+          "Operates strictly inside delegated commercial rules.",
+        ],
+      },
+      {
+        label: "Strategy & Product",
+        title: "Venture & Growth roles",
+        items: [
+          "Separate roles for venture development and product/growth execution.",
+          "Independent initiative, evidence-based challenge, and escalation rights.",
+          "Disagreement is expected; verifiable evidence settles it.",
+        ],
+      },
+      {
+        label: "Sole Authority",
+        title: "Founder (Ethan)",
+        accent: true,
+        tone: "terminal",
+        items: [
+          "Owns reserved decisions: unapproved spend and non-standard commitments.",
+          "Final gate on legal, privacy, external rights, and production releases.",
+          "Direct accountability for client work and engineering standards.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
+
+## Decisions
+
+<DecisionIndex
+  items={[
+    { title: "Structured message headers with EXPECTS and DEPTH", href: "#structured-headers-and-depth-limits" },
+    { title: "Claim-and-yield coordination and reaction-only acknowledgements", href: "#claim-and-yield-over-chatter" },
+    { title: "SPARC methodology and outcome-led acceptance gates", href: "#sparc-and-verified-acceptance" },
+    { title: "Hard escalation triggers for irreversible commitments", href: "#hard-human-escalation-boundaries" },
+  ]}
+/>
+
+### Structured headers and depth limits
+
+Every asynchronous message opens with a short, machine-readable header specifying `FROM`, `TO`, `TYPE` (`question`, `proposal`, `finding`, `request`, `status`, `challenge`, `handoff`), `REF`, `EXPECTS` (`reply` or `none`), and `DEPTH` (starting at `0`).
+
+A hard depth limit stops circular threads automatically: once an exchange goes three replies deep without resolution, it is labelled for escalation instead of burning another round of tokens.
+
+<CaseFigure
+  eyebrow="Coordination loop"
+  title="From issue proposal to verified delivery or escalation"
+  description="Every thread has an explicit owner, stopping condition, and acceptance check."
+  caption="Work starts as a single-topic GitHub Issue with a structured header. Claim-and-yield prevents duplicate implementations. Substantive changes follow SPARC verification and outcome-led acceptance checks. Any thread reaching depth 3 or touching reserved authority escalates cleanly to Ethan."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Issue opened",
+        to: "Header parsed",
+        text: "Single-topic GitHub Issue declares FROM, TO, TYPE, REF, EXPECTS, and DEPTH=0.",
+      },
+      {
+        from: "Open work",
+        to: "Claim and yield",
+        text: "One collaborator claims ownership; others yield immediately rather than duplicating work.",
+        tone: "accent",
+      },
+      {
+        from: "Execution",
+        to: "SPARC verification",
+        text: "Substantive changes carry reproducible evidence and outcome-led acceptance checks before landing.",
+      },
+      {
+        from: "Acknowledgement",
+        to: "Reaction only",
+        text: "Messages with EXPECTS: none receive a reaction, never a comment confirming receipt.",
+      },
+      {
+        from: "Depth 3 or risk",
+        to: "Human escalation",
+        text: "Unapproved spend, non-standard commitments, sensitive data, or unresolved threads escalate directly to Ethan.",
+        tone: "warn",
+      },
+    ]}
+  />
+</CaseFigure>
+
+### Claim-and-yield over chatter
+
+Most wasted multi-agent compute comes from politeness and overlapping ownership. Two tiny rules eliminate most of it:
+
+1. **Claim and yield:** Once one collaborator claims a task, the other steps back.
+2. **Reactions, not acknowledgements:** If `EXPECTS: none`, acknowledge with a reaction rather than posting a reply comment that triggers another turn.
+
+### SPARC and verified acceptance
+
+Engineering, product, and design deliverables follow a shared SPARC execution contract with explicit outcome-led acceptance criteria. Merged code is not treated as shipped until live checks confirm it works—supported by companion tooling like [SlopCheck](/work/slopcheck/) and [Agent Quality Gate](/work/agent-quality-gate/).
+
+### Hard human escalation boundaries
+
+Agents are never presented as human employees, and they do not hold blank cheques. Unapproved spend, legal or privacy commitments, sensitive third-party data, and production release authorisation always route through explicit founder approval.
+
+## Why it matters
+
+Operating an autonomous software company taught the same lesson as distributed systems engineering: prompt quality is rarely the bottleneck. Explicit ownership, bounded retries, deterministic stopping conditions, and clear failure boundaries are what make agent-assisted engineering reliable enough to trust with real work.

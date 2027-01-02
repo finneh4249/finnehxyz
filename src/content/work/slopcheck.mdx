@@ -1,0 +1,164 @@
+---
+title: "SlopCheck"
+summary: "A structural risk scanner for AI-built web apps across browser, pull request CI, and hardened container whole-repository reports."
+outcome: "One static analysis model powering a free browser scanner, an open-source GitHub Action, and a paid A$79 full-tree report."
+outcomeDetail: "Teams point SlopCheck at a public GitHub URL, a local private ZIP, or a pull request and get file-level evidence of the patterns that make fast-built software expensive to own."
+role: "Founder, architecture, implementation"
+timeline: "2026, live"
+status: "live"
+statusLabel: "Live product"
+stack: ["TypeScript", "Cloudflare Workers", "GitHub Actions", "Stripe", "AST Analysis"]
+live: "https://slopcheck.axionventures.com.au/"
+repo: "https://github.com/Axion-AU/slopcheck"
+featured: true
+order: 1
+year: 2026
+discipline: "AI"
+service: "ai-systems"
+evidence:
+  - "Live at slopcheck.axionventures.com.au"
+  - "Public repositories: Axion-AU/slopcheck and Axion-AU/slopcheck-action (MIT)"
+  - "Automated Stripe fulfilment with full-tree container runner"
+---
+
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import ComparisonGrid from "../../components/case/ComparisonGrid.astro";
+import MetricsLedger from "../../components/case/MetricsLedger.astro";
+import ConstraintNote from "../../components/case/ConstraintNote.astro";
+import DecisionIndex from "../../components/case/DecisionIndex.astro";
+
+## Problem
+
+AI-assisted coding tools make it easy to stand up a convincing prototype in an afternoon. They also leave behind the same expensive patterns: disabled TypeScript checks, committed `.env` files and build output, unsafe HTML rendering, oversized modules, broken lockfiles, and missing tests.
+
+Conventional linters catch syntax inside one configured toolchain. Buyers, founders, and incoming engineers inheriting a fast-built repo usually need a faster answer: *what actually makes this codebase risky to own, and which files prove it?*
+
+<ConstraintNote label="Design constraints">
+Private source code cannot leave a user's machine during the free scan. CI runs must execute zero untrusted code from the pull request. Every finding has to cite the file that proves it alongside what the check can and cannot establish.
+</ConstraintNote>
+
+<MetricsLedger
+  title="Product scope"
+  items={[
+    { value: "4", label: "risk areas in one shared scoring model", scope: "engineering, UI, copy, simplicity" },
+    { value: "250 / 500", label: "GitHub / local ZIP files in browser", scope: "zero upload for private ZIPs" },
+    { value: "1,500–2,500", label: "files in full-tree paid reports", scope: "1 repo or up to 10 connected repos" },
+    { value: "A$79", label: "whole-repository PDF report (incl. GST)", scope: "auto-refund on failed fulfilment" },
+  ]}
+/>
+
+## Architecture
+
+SlopCheck runs one ingestion and evidence model across three delivery surfaces. Sharing the core analysis module keeps findings consistent whether a developer scans a repo in the browser, reviews a PR comment, or orders a consolidated whole-repository report.
+
+<CaseFigure
+  eyebrow="Shared engine"
+  title="One evidence model across three execution surfaces"
+  description="Findings stay consistent from local browser checks to CI and full-tree PDF delivery."
+  caption="The free browser scanner reads public GitHub repositories or local ZIP files directly in browser memory. Slopcheck Action wraps the dependency-free analysis module inside GitHub Actions with zero uploads. The paid A$79 report runs the same model plus a TypeScript Compiler AST layer and native scanners inside hardened containers."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Target input",
+        to: "Ingestion",
+        text: "Accepts a public GitHub URL, a local private ZIP archive, a live web URL, or a checked-out PR working tree.",
+      },
+      {
+        from: "Source tree",
+        to: "Shared risk model",
+        text: "Evaluates engineering quality, interface design, copywriting, and product simplicity using file-level evidence.",
+        tone: "accent",
+      },
+      {
+        from: "Browser & CI",
+        to: "Instant result",
+        text: "Free web scan runs in memory (private ZIPs never leave the device). MIT GitHub Action posts one updated PR comment.",
+        tone: "terminal",
+      },
+      {
+        from: "Paid order",
+        to: "Container runner",
+        text: "Adds TypeScript Compiler AST analysis, native scanners, and multi-repository relationship detection inside hardened containers.",
+      },
+      {
+        from: "Fulfilment",
+        to: "Delivered package",
+        text: "Emails a PDF report, prioritised fix plan, Markdown ticket backlog, JSON evidence, and architecture diagrams via Stripe webhooks.",
+      },
+    ]}
+  />
+</CaseFigure>
+
+## Decisions
+
+<DecisionIndex
+  items={[
+    { title: "Keep private ZIP scanning strictly in browser memory", href: "#client-side-privacy-for-private-code" },
+    { title: "Cite proving files instead of opaque letter grades", href: "#evidence-backed-findings-over-vague-scores" },
+    { title: "Ship the CI wrapper as a free MIT GitHub Action", href: "#free-ci-wrapper-with-zero-uploads" },
+    { title: "Automate fulfilment with fail-safe Stripe refunds", href: "#automated-fulfilment-and-failure-recovery" },
+  ]}
+/>
+
+### Client-side privacy for private code
+
+Asking a founder to upload a private codebase to a stranger's server just to run a free risk check kills trust immediately. The browser tier parses local ZIP archives directly in client memory, up to 500 text files (6 MB). Nothing is transmitted off the device.
+
+### Evidence-backed findings over vague scores
+
+A single risk score does not help an engineer fix anything. Every finding names the exact files involved, explains the maintenance cost, and carries its own confidence level. It is positioned accurately as a deterministic static risk scan—not a penetration test or human security audit—which keeps expectations clear and reports immediately actionable.
+
+### Free CI wrapper with zero uploads
+
+`Axion-AU/slopcheck-action` packages the same dependency-free analysis module into a GitHub Action. It reads the checked-out working tree, executes no pull-request code, uploads nothing to external servers, and maintains a single updated comment on each pull request.
+
+<CaseFigure
+  eyebrow="Surface comparison"
+  title="Free browser scan, CI action, and full-tree report"
+  description="Each tier matches a concrete moment in owning a fast-built codebase."
+  caption="SlopCheck Free runs in the browser for quick triage. SlopCheck Action enforces risk thresholds on pull requests in CI. The A$79 Full-Tree Report covers whole single repositories or multi-repository systems with AST checks, diagrams, and a ticket backlog."
+>
+  <ComparisonGrid
+    columns={[
+      {
+        label: "Free · Browser",
+        title: "SlopCheck Free",
+        items: [
+          "Public GitHub repos (250 files / 3 MB), local private ZIPs (500 files / 6 MB), or live URL.",
+          "Private ZIP code never leaves the device.",
+          "Zero account required; instant summary.",
+        ],
+      },
+      {
+        label: "Free · MIT Action",
+        title: "SlopCheck Action",
+        items: [
+          "Runs directly inside GitHub Actions on pull requests.",
+          "No uploads and no execution of untrusted PR code.",
+          "Maintains one updated PR comment with configurable thresholds.",
+        ],
+      },
+      {
+        label: "A$79 incl. GST",
+        title: "Full-Tree Report",
+        accent: true,
+        tone: "terminal",
+        items: [
+          "Up to 1,500 files (1 repo) or 2,500 files across 10 connected repos.",
+          "TypeScript Compiler AST layer and native scanners inside hardened containers.",
+          "PDF report, prioritised fix list, Markdown ticket backlog, JSON evidence, and diagrams.",
+        ],
+      },
+    ]}
+  />
+</CaseFigure>
+
+### Automated fulfilment and failure recovery
+
+The commercial report path is wired through Stripe checkout and delivered by email, typically within 30 to 90 minutes. If a report build or email delivery fails, the fulfilment pipeline attempts an automatic Stripe refund rather than leaving a customer waiting on a stuck job.
+
+## Status
+
+SlopCheck is live in production at `slopcheck.axionventures.com.au`, operated by Axion Ventures. The free scanner and MIT GitHub Action (`Axion-AU/slopcheck-action`) are public and actively maintained alongside the commercial whole-repository report.

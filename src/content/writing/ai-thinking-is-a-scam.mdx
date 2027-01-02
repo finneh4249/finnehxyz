@@ -1,0 +1,143 @@
+---
+title: "AI Thinking Is a Scam"
+pubDate: 2027-01-01
+description: "Do AIs actually know anything, or have we built algorithms that convincingly approximate knowing things?"
+tags: ["Engineering", "AI", "Reasoning", "ICM", "Architecture"]
+featured: true
+---
+
+Do AIs actually *know* anything? Or are they just really fancy algorithms that convincingly approximate knowing things?
+
+I think it's the second.
+
+I spent New Year's Eve trying to get an AI to animate a robot.
+
+It could write Three.js. It could explain lighting, cinematography, inverse kinematics and character animation. It could tell me exactly why a scene felt lifeless.
+
+Then it rendered another lifeless scene.
+
+I've been experiencing the same thing in software engineering for years. An agent can explain why an implementation is terrible and proceed to write it. A reviewer can recite every design principle in the book and still approve absolute slop.
+
+And then it clicked.
+
+I've been confusing the ability to simulate knowledge with the possession of knowledge.
+
+## The cost of knowing nothing
+
+An experienced software engineer doesn't derive the principles of database atomicity from scratch every time they write a transaction. They recognise the problem. They know what to do.
+
+An experienced animator knows how a character should move. They don't need to conduct an internal research project on the fundamentals of human movement every time somebody stands up from a chair.
+
+That's what expertise buys you. You've already done the thinking.
+
+A language model has learned to approximate the behaviour of somebody who knows things. Its training encodes patterns and information into parameters. When you ask it a question, it computes a response. When you give it a task, it computes another.
+
+The illusion is so convincing that we expect the knowledge it demonstrated in the first response to govern the second.
+
+And when it doesn't, we throw more compute at the problem.
+
+Which brings us to reasoning models.
+
+We gave the machine more time to think. The results improved dramatically. Of course they did. We gave it more opportunities to approximate the process an expert would use to solve the problem.
+
+Then we started charging for the thinking.
+
+## The wheel has already been invented
+
+Imagine I hire a senior engineer. Every morning, before writing a single line of code, they spend twenty minutes researching what a foreign key is.
+
+I explain foreign keys to them. They understand. They use them correctly.
+
+Tomorrow morning, we do it again.
+
+At some point I'm going to ask what the hell I'm paying them for.
+
+Yet this is effectively what we accept from AI systems. We pay for the same reasoning repeatedly, across different sessions, different tasks and different agents.
+
+We call the ability to eventually arrive at the correct answer intelligence. The system still hasn't retained the operational knowledge that would have made the answer obvious in the first place.
+
+## The limits of novelty
+
+This also explains why I think AI struggles when we ask it to solve genuinely unfamiliar problems.
+
+An engineer can take principles acquired in one domain, recognise their counterparts in another and build something they haven't encountered before. Their knowledge gives them a foundation from which to reason.
+
+Models can generate novel combinations and generalise beyond their training examples. I've seen them do it. But I've also seen how quickly that apparent expertise can fall apart when a problem departs from familiar patterns.
+
+The system has to reconstruct the relevant principles from its training, establish whether they apply and reason towards a solution. The further it gets from familiar territory, the more important that reconstruction becomes.
+
+What interests me is the possibility of giving a system an established body of knowledge from which it can reason, draw analogies and discover new applications.
+
+Imagine what that would do for its ability to invent.
+
+## ICM is the closest I've come to knowledge
+
+Of everything I've worked with, ICM is the best approximation of knowledge I've experienced to date.
+
+ICM gives information a durable home. Workflows, decisions, systems and procedures can exist independently of the model currently executing them. They're organised in a way that mimics how humans draw on accumulated experience: recognise a situation, retrieve the relevant knowledge and apply an established procedure.
+
+That's a significant step forward. An agent can begin with the work we've already done rather than reconstructing everything from its training.
+
+The catch is that the model still has to retrieve, interpret and reason over that stored information. ICM gives it something resembling a body of knowledge, but applying that knowledge still costs inference.
+
+I want to push that abstraction further.
+
+I can put an accessibility requirement in a prompt and hope every agent remembers it. Or I can wire it into the component contract and make the build fail when it's violated.
+
+I can tell an animation agent how joints work. Or I can build a rig that already knows the constraints.
+
+I've eliminated a decision from the model's workload. Permanently.
+
+## Engineering knowledge
+
+I want to build systems where solving a problem once makes the next iteration cheaper.
+
+A validated decision becomes a rule. A successful procedure becomes a capability. A recurring mistake becomes a test. A domain constraint becomes part of the architecture.
+
+Those capabilities need defined boundaries. When a problem falls outside them, bring the reasoning model back in.
+
+Every time we solve a problem, some of that intelligence should remain in the system. We should be able to measure the reduction in inference required to accomplish comparable work.
+
+That's where I want to take ICM. It already gives us durable knowledge at the system level. The next step is making more of that knowledge directly executable.
+
+## The part that worries me
+
+There's a reason I think we should be talking about this openly.
+
+The moment we close the gap between simulating knowledge and possessing it, we've changed the capabilities of the machine.
+
+An agent that can reason its way through a problem today is impressive. An agent that can retain what it learnt, incorporate it into its existing knowledge and apply it tomorrow without having to work through the same problem is something considerably more powerful.
+
+Now imagine that happening across domains, across agents and across successive generations of models. Expertise accumulates. The next problem starts where the previous one ended.
+
+For all the people in the industry who insist that today's models are already superintelligent, I think we're missing a potentially far more consequential breakthrough.
+
+If we crack knowledge, we could build systems that become substantially more capable without needing a fundamentally better underlying model.
+
+That prospect is exciting. It's also dangerous.
+
+Consider cybersecurity. People can already use AI to assist attacks against companies and government systems. Models can help analyse software, generate code and work through technical problems at a speed that makes them useful to an attacker.
+
+Much of that capability is still directed by people or by an orchestration layer somebody built. A model has no continuous independent existence between invocations. The continuity belongs to the surrounding system.
+
+And we're already struggling with containment as we give these systems tools, permissions and access to the outside world.
+
+Now combine three things: durable knowledge, the ability to apply that knowledge, and persistent agency.
+
+A system could carry expertise forward from one task to the next and initiate work based on what it has accumulated, rather than waiting for someone to tell it what to do at every step.
+
+The consequences of a bad decision change substantially when the decision-maker can remember the outcome, adapt its behaviour and continue acting.
+
+I've always understood the artificial in artificial intelligence to mean something closer to a simulation of intelligence. But what happens when the artificial part refers only to the fact that the intelligence exists inside a computer?
+
+That's a question worth asking before we build our way into the answer.
+
+A system that retains and applies what it learns needs boundaries around what it is allowed to learn, what it is allowed to act on, and who gets to decide. We need to understand how to inspect, correct and revoke what it has learnt before we give it the authority to operate independently.
+
+I'd rather have that conversation while we're still engineering the architecture.
+
+We've spent years trying to make AI think more like an expert. I want to give it the benefit of having already done the work.
+
+I don't want my agents burning tokens rediscovering database transactions, accessibility or how to move a bloody camera.
+
+The future of AI engineering might depend on how much thinking we can eliminate.

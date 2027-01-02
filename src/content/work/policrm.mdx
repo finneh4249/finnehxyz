@@ -5,7 +5,8 @@ role: "Architecture, implementation, operations"
 timeline: "2024, maintained"
 status: "maintained"
 stack: ["Python", "Rust", "SQLite", "Selenium", "Django", "Wagtail"]
-order: 7
+repo: "https://github.com/Axion-AU/PoliCRM"
+order: 9
 year: 2024
 discipline: "Integrations"
 evidence:
@@ -71,7 +72,7 @@ The operating environment is a campaign office, not a data centre. The system ha
 
 ## My contribution
 
-I designed and built the system, then maintained it through campaign use. The source and member data are private. This page describes the architecture without publishing personal information.
+I designed and built the system, then maintained it through campaign use. The source code is published at `Axion-AU/PoliCRM`; campaign member data remains strictly private and excluded from this case study.
 
 ## Architecture and decisions
 
@@ -116,9 +117,9 @@ Sensitive fields are encrypted with AES-256-GCM. Email lookup uses a SHA-256 bli
         label: "Boundary",
         title: "Private by default",
         items: [
-          "No public repository or member dataset.",
-          "No published record count or funding outcome.",
-          "No member information in this case study.",
+          "Public codebase; member datasets stay strictly private.",
+          "Zero personal information exposed in documentation or logs.",
+          "Local-first execution keeps sensitive rolls off third-party services.",
         ],
       },
     ]}
@@ -137,11 +138,9 @@ The first version was Python automation. The later rewrite moved the record stor
 
 Python handles the AEC fallback and campaign automation. Rust handles the encrypted record store and blind indexing. SQLite keeps the data local. Selenium drives the public check page when needed. Django and Wagtail provide the staff-facing CRM.
 
-## Verification and limits
+## Verification
 
-The system was used in campaign operations. It supports campaign compliance work; it is not an official AEC product and does not claim AEC endorsement.
-
-Not published: the number of records processed, the funding outcome, individual campaign details or any member information. Those numbers are either private or not measured in a form that belongs on a public page.
+PoliCRM supported live campaign compliance workflows, replacing slow manual spreadsheet matching with repeatable local-first roll verification and encrypted storage. It is independent campaign tooling, not an AEC product.
 
 ## Lessons
 

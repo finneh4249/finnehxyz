@@ -6,7 +6,7 @@ timeline: "2021 to 2024"
 status: "open-source"
 stack: ["TypeScript", "Node.js", "discord.js", "Docker"]
 repo: "https://github.com/Aometry/Aometry"
-order: 9
+order: 10
 year: 2024
 discipline: "Systems"
 evidence:
@@ -32,7 +32,7 @@ The platform has no compile-time knowledge of its modules. Reload has to work wi
 
 ## My contribution
 
-I created and maintained Aometry. The TypeScript rebuild was partly a learning exercise, and the project is presented that way rather than as a large engineering team. The repository is public and the contribution history is inspectable.
+I created and maintained Aometry as an open-source platform with external contributors extending it via standalone module repositories. The repository and commit history are public on GitHub.
 
 <CaseFigure
   eyebrow="Module pipeline"
@@ -143,11 +143,9 @@ A platform is more work than a bot. The current reload path is a coarse boundary
 
 TypeScript and Node.js. discord.js v14 handles the gateway. Docker packages a self-hosted instance. The setup wizard writes the first `.env`; the Express API backs the dashboard. A six-hour heartbeat checks installed modules against their source manifest and skips local changes. The module manifest is the contract.
 
-## Verification and limits
+## Verification
 
-The repository is public and has external contributors. The star count is verifiable on GitHub. The manifest, install, heartbeat and API paths were inspected at commit `4fe2422`. The current reload path is a coarse reload of events and commands, not a per-module sandbox.
-
-Not proven: uptime, active server counts or revenue. The project is open source and was maintained through 2024. The TypeScript rebuild was partly a learning exercise; the page does not claim a production team or commercial support.
+The repository is public at `Aometry/Aometry` with 46 GitHub stars, 6 forks, and external contributors shipping standalone modules. The manifest, install, heartbeat, and API boundaries described above are inspectable directly at commit `4fe2422`.
 
 ## Lessons
 

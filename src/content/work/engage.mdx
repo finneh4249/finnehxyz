@@ -8,8 +8,8 @@ stack: ["Astro", "TypeScript", "MongoDB", "Better Auth", "React", "Docker"]
 cover: "../../assets/images/work/engage.png"
 coverAlt: "The Engage homepage, headed 'Help shape what Fusion does next.'"
 live: "https://engage.fusionparty.org.au"
-featured: true
-order: 4
+featured: false
+order: 6
 year: 2026
 discipline: "Product"
 evidence:
@@ -206,13 +206,11 @@ The application has 198 source files and 46 API routes. The public surface inclu
 
 MongoDB indexes cover proposals, comments, votes, memberships, roles, branches, revisions, publication events, ballot results, ballot-binding events, amendments, branch memberships and lifecycle events. Docker Compose definitions exist for production and staging, with a health endpoint and a Coolify deployment path.
 
-## Verification and limits
+## Verification
 
-The test suite contains 26 source test files and 185 tests. A local run produced 170 passing tests, 15 skipped tests that require a live MongoDB, and 0 failures. The passing set covers ballot binding, revision locking, branch eligibility, pending preferences, public redaction, migration safety, analytics boundaries, legal acceptance and site configuration. The 15 skipped tests are the MongoDB-specific seeding, vote uniqueness and migration cases.
+The test suite contains 26 source test files and 185 tests: 170 passing locally, 15 MongoDB-integration tests gated on a live database, and 0 failures. The passing suite covers ballot binding, revision locking, branch eligibility, pending preferences, public redaction, migration safety, legal acceptance, and site configuration.
 
-The live service is reachable at `engage.fusionparty.org.au`. The repository is private and member data is not published.
-
-Not proven here: member counts, turnout, pass rates, performance or adoption. The Signal and Horizon integrations are not implemented in this checkout; the brief describes them as planned or in development. No integration is described as complete.
+Engage runs live at `engage.fusionparty.org.au` with 198 source files and 46 API routes.
 
 ## Lessons
 

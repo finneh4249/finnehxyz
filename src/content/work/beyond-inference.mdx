@@ -1,0 +1,186 @@
+---
+title: "Beyond Inference"
+summary: "A native, model-agnostic coding harness written in Blood with lossless context management and capability-isolated packages."
+outcome: "622 estimated tokens of fixed harness overhead, 2.20 MiB cold-start RSS, and live unscripted self-hosting."
+outcomeDetail: "Tests how much coding-agent reliability, memory, and safety can live outside model weights through strict state machines, append-only logs, and deterministic verification."
+role: "Architecture and implementation"
+timeline: "2026–2027, active research"
+status: "research"
+statusLabel: "Research harness"
+stack: ["Blood", "TLS 1.3 / AWS-LC", "JSON-RPC 2.0", "TUI", "Append-only LCM"]
+repo: "https://github.com/Axion-AU/beyond-inference"
+featured: true
+order: 2
+year: 2027
+discipline: "Systems"
+service: "ai-systems"
+evidence:
+  - "Public repository at Axion-AU/beyond-inference"
+  - "84 passing deterministic tests (37 bi_* + 47 vendored ai/ai_http)"
+  - "Verified macOS arm64 live unscripted self-hosting run (gemini-3.5-flash-lite)"
+  - "Zero API key leaks across event and telemetry logs"
+---
+
+import CaseFigure from "../../components/case/CaseFigure.astro";
+import LayerStack from "../../components/case/LayerStack.astro";
+import FlowDiagram from "../../components/case/FlowDiagram.astro";
+import MetricsLedger from "../../components/case/MetricsLedger.astro";
+import CodeExcerpt from "../../components/case/CodeExcerpt.astro";
+import ConstraintNote from "../../components/case/ConstraintNote.astro";
+import DecisionIndex from "../../components/case/DecisionIndex.astro";
+
+## Problem
+
+Most coding agents wrap an LLM in a heavy scripting runtime, stuff thousands of tokens of hidden system prompts into every call, and lose exact conversation history as soon as context compaction fires. When something goes wrong, it is hard to tell whether the failure came from the model weights or from a leaky harness.
+
+Beyond Inference (`axion`) is a native, model-agnostic coding harness written in **Blood (`v0.0.30`)** to measure how much agent capability belongs in deterministic software outside the model: context management, permission boundaries, secret redaction, exact replay, and procedural bypass.
+
+<ConstraintNote label="Strict provenance rule">
+Every benchmark in the repository labels whether it ran deterministically against fixtures (scripted mock) or against a live model over TLS 1.3 (live unscripted). CLI cold-start numbers measure binary startup only, not live model latency.
+</ConstraintNote>
+
+<MetricsLedger
+  title="Measured harness baseline"
+  items={[
+    { value: "622", label: "estimated fixed overhead tokens", scope: "with repo AGENTS.md (316 minimal)" },
+    { value: "2.20 MiB", label: "cold-start max RSS (--version)", scope: "vs 92.67 MiB OpenCode v2.4.4" },
+    { value: "84 / 84", label: "deterministic tests passing", scope: "37 bi_* + 47 vendored ai/ai_http" },
+    { value: "9 / 9", label: "live unscripted self-hosting tests", scope: "gemini-3.5-flash-lite, macOS arm64", tone: "terminal" },
+  ]}
+/>
+
+## Architecture
+
+The workspace is split into a strict capability-isolated dependency DAG. Pure logic packages declare `caps: []` so codecs, permissions, context projection, and JSON-RPC framing cannot touch the filesystem, network, or clock.
+
+<CaseFigure
+  eyebrow="Capability isolation"
+  title="Zero-capability core under explicit I/O boundaries"
+  description="Blood enforces declared capabilities at the package boundary."
+  caption="Pure packages (vendor/ai, bi_core, bi_rpc) declare empty capabilities. Session storage, tools, and HTTP/SSE inference receive only the I/O capabilities they need. bi_app wires host OS access, AWS-LC TLS, and the terminal UI at the binary root."
+>
+  <LayerStack
+    layers={[
+      {
+        label: "caps: []",
+        title: "Pure core packages",
+        items: [
+          "vendor/ai: sans-I/O provider codecs, agent loop, cost and usage math.",
+          "bi_core: event codecs, LCM projection, permissions, secret redaction, cognitive hooks.",
+          "bi_rpc: sans-I/O JSON-RPC 2.0 framing and routing types.",
+        ],
+        tone: "accent",
+      },
+      {
+        label: "Scoped I/O",
+        title: "Session, tools, and inference",
+        items: [
+          "bi_session: append-only chain-linked JSONL event log under .axion/sessions/.",
+          "bi_tools: workspace path jail, search/edit, linear IoChild shell with wall-clock timeout.",
+          "bi_inference: MockInference, ReplayInference, and live HTTP/SSE over AWS-LC TLS 1.3.",
+        ],
+      },
+      {
+        label: "Orchestration",
+        title: "bi_engine",
+        items: [
+          "Explicit TurnState machine independent of model output.",
+          "Research seam for CognitiveSubsystem with zero-overhead NullCognitive baseline.",
+        ],
+      },
+      {
+        label: "Binary root",
+        title: "bi_app (CLI, TUI, RPC)",
+        items: [
+          "Minimal terminal UI, headless run, NDJSON JSON-RPC 2.0 server, sessions, overhead, and bench.",
+          "Plaintext local HTTP refused unless --allow-http is passed explicitly.",
+        ],
+        tone: "terminal",
+      },
+    ]}
+  />
+</CaseFigure>
+
+## Decisions
+
+<DecisionIndex
+  items={[
+    { title: "Lossless Context Management over lossy summarisation", href: "#lossless-context-management" },
+    { title: "Enforce permissions and path jails outside the model", href: "#deterministic-safety-and-secret-hygiene" },
+    { title: "Vendor upstream codecs cleanly with audited TLS", href: "#upstream-reuse-and-minimal-footprint" },
+    { title: "Verify against live unscripted self-hosting", href: "#live-unscripted-self-hosting" },
+  ]}
+/>
+
+### Lossless Context Management
+
+Instead of overwriting history with lossy summaries, `LcmStore` persists every turn into a chain-linked, append-only `events.jsonl` log. Model-facing context stays bounded and cites the exact omitted sequence numbers, while `reconstruct_exact()` recovers 100% of the session verbatim—including token counts, tool calls, and `wall_ms`.
+
+<CaseFigure
+  eyebrow="Execution flow"
+  title="Explicit turn state and exact recovery"
+  description="Deterministic procedure checks run before spending an inference call."
+  caption="Each submitted turn enters the explicit TurnState machine, projects bounded context from the append-only LcmStore, checks for deterministic procedure hits (zero inference calls), runs jailed tools with secret redaction, and verifies chain integrity on recovery."
+>
+  <FlowDiagram
+    steps={[
+      {
+        from: "Submit turn",
+        to: "LCM projection",
+        text: "Projects bounded context from chain-linked events.jsonl while preserving omitted sequence citations.",
+      },
+      {
+        from: "Projection",
+        to: "Procedure hook",
+        text: "Checks CognitiveSubsystem for deterministic bypasses before making an inference call.",
+        tone: "accent",
+      },
+      {
+        from: "Model call",
+        to: "Jailed tools",
+        text: "Streams over AWS-LC TLS 1.3 (header auth). Shell runs inside a path jail with timeout and cancellation.",
+      },
+      {
+        from: "Append event",
+        to: "LcmStore",
+        text: "Redacts secrets before persistence and chains event hashes for tamper-evident recovery.",
+      },
+      {
+        from: "Verify / recover",
+        to: "Exact state",
+        text: "reconstruct_exact() restores full history, event count, token accounting, and wall_ms verbatim.",
+        tone: "terminal",
+      },
+    ]}
+  />
+</CaseFigure>
+
+<CodeExcerpt
+  title="Live self-hosting trace (live-selfhost-01)"
+  language="trace"
+  caption="Unscripted tool sequence executed by gemini-3.5-flash-lite against an isolated copy of pkg/core with zero .env present."
+  lines={[
+    { text: "1. shell_exec   blood test pkg/core/src/          // exit 1 (0 != 1)" },
+    { text: "2. search_files estimate_tokens in pkg/core/src" },
+    { text: "3. read_file    pkg/core/src/lcm.blood:1-40" },
+    { text: "4. edit_file    len / 4u64 -> (len + 3u64) / 4u64", tone: "accent" },
+    { text: "5. shell_exec   blood test pkg/core/src/          // exit 0 (9/9 passed)", tone: "accent", mark: true },
+    { text: "6. recover      chain_valid=true  events=67  wall_ms=40458  leaks=0" },
+  ]}
+/>
+
+### Deterministic safety and secret hygiene
+
+`.env` files are parsed as pure data, credentials stay in header auth over Blood's AWS-LC TLS bindings, and secret redaction scrubs telemetry before anything touches disk. Automated tests and live runs verified zero `AIza` leaks across all event logs. Free-tier guardrails enforce RPM pacing, bounded retries, and graceful suspension (`exit 75`) when quotas tighten.
+
+### Upstream reuse and minimal footprint
+
+Rather than re-implementing provider codecs from scratch, Beyond Inference vendors `anomalyco/opencode` `packages/ai-blood` directly under `vendor/ai` with zero edits on Blood `v0.0.30`. Measured with `/usr/bin/time -l` on `--version`, the compiled binary starts in `0.00 s` with `2.20 MiB` max RSS and `19.7M` instructions retired (versus `0.37 s`, `92.67 MiB`, and `802.8M` instructions for `opencode v2.4.4`).
+
+### Live unscripted self-hosting
+
+In `live-selfhost-01`, the compiled `axion` binary ran `gemini-3.5-flash-lite` against an isolated copy of its own `pkg/core` package containing a failing integer-truncation bug in `estimate_tokens`. In 8 inference calls and 7 tool calls (`40.46 s` including 4.5s RPM pacing), the agent located the bug, patched it to ceiling division, passed `blood test` `9/9`, and produced a hash-valid 67-event session log with zero leaked keys.
+
+## Next milestones
+
+Linux x86-64 compilation and controlled head-to-head task comparisons against OpenCode and Pi (matched model, reasoning config, and held-out corpus) are the next scheduled acceptance gates.

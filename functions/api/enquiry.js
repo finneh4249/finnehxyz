@@ -12,7 +12,7 @@ const MAX = {
   context: 200,
 };
 
-const allowedTypes = new Set(["project", "career"]);
+const allowedTypes = new Set(["project", "axion", "career"]);
 const allowedBudgets = new Set(["", "under-3k", "3k-10k", "10k-30k", "30k-plus"]);
 
 function clean(value, max) {
@@ -157,7 +157,7 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  const subjectType = type === "career" ? "Role" : "Project";
+  const subjectType = type === "career" ? "Role" : type === "axion" ? "Axion" : "Project";
   const subject = `[${subjectType}] Enquiry from ${name}`;
   const text = [
     `Name: ${name}`,

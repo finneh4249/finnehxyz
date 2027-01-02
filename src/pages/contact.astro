@@ -23,8 +23,8 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Contact Ethan Cornwill"
-  description="Send a short brief about a project, or email about a role. I reply within two business days."
+  title="Contact | Ethan Cornwill"
+  description="Get in touch about a consulting project, an Axion Ventures engagement, or a Staff, Senior, or Forward Deployed Engineer role."
   schema={schema}
 >
   <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
@@ -36,11 +36,10 @@ const schema = [
     <div class="relative mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
       <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-16">
         <div>
-          <p class="eyebrow mb-4">Contact</p>
-          <h1 class="max-w-[16ch] text-h1 text-text">What are you trying to build?</h1>
+          <h1 class="max-w-[16ch] text-h1 text-text">Get in touch</h1>
           <p class="mt-4 max-w-[58ch] text-body-lg text-muted">
-            A short brief is enough. If you are not sure yet, describe the problem and I will tell
-            you whether it is a fit.
+            Tell me what you are building, trying to rescue, or hiring for. A few sentences is
+            enough—I reply within two business days.
           </p>
 
           <div
@@ -57,7 +56,7 @@ const schema = [
 
         <aside class="defer-render space-y-7 lg:sticky lg:top-24">
           <div class="border-t border-line pt-5">
-            <p class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">Direct</p>
+            <p class="font-mono text-[0.66rem] tracking-[0.04em] text-subtle">Direct</p>
             <a
               href={`mailto:${site.email}`}
               class="mt-3 inline-flex min-h-11 items-center gap-2 font-mono text-body text-text transition-colors duration-[var(--duration-fast)] hover:text-accent-hover"
@@ -67,13 +66,32 @@ const schema = [
               <Icon name="mail" class="size-4 text-muted" />
               {site.email}
             </a>
-            <p class="mt-2 text-small text-muted">I reply within two business days.</p>
+            <p class="mt-2 text-small text-muted">Response within {site.responseTime}.</p>
           </div>
 
           <div class="border-t border-line pt-5">
-            <p class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">Hiring for a role?</p>
+            <p class="font-mono text-[0.66rem] tracking-[0.04em] text-subtle">Axion Ventures</p>
             <p class="mt-3 text-small text-muted">
-              Email me with the role, the team and the problem the team is trying to solve.
+              For SlopCheck audits, prototype rescue, fixed-fee technical assessments, or studio
+              delivery.
+            </p>
+            <a
+              href={site.axionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex min-h-11 items-center gap-2 text-small font-medium text-text hover:text-accent-hover"
+              data-analytics="outbound_link"
+              data-analytics-location="contact-aside"
+            >
+              axionventures.com.au
+              <Icon name="arrow-up-right" class="size-4" />
+            </a>
+          </div>
+
+          <div class="border-t border-line pt-5">
+            <p class="font-mono text-[0.66rem] tracking-[0.04em] text-subtle">Hiring for a role?</p>
+            <p class="mt-3 text-small text-muted">
+              Share the role, the team, and the problem you want someone owning.
             </p>
             <a
               href={`mailto:${site.email}?subject=Role%20enquiry`}
@@ -88,10 +106,10 @@ const schema = [
           </div>
 
           <div id="privacy" class="scroll-mt-24 border-t border-line pt-5">
-            <p class="font-mono text-[0.64rem] tracking-[0.05em] text-subtle">Privacy</p>
+            <p class="font-mono text-[0.66rem] tracking-[0.04em] text-subtle">Privacy</p>
             <p class="mt-3 text-small text-muted">
-              Your message goes to my inbox and nowhere else. I do not add you to a list. The site
-              uses no cookies and no advertising trackers.
+              Your message goes to my inbox and nowhere else. No cookies, no mailing lists, and no
+              advertising trackers.
             </p>
             <a href="/privacy/" class="mt-2 inline-flex min-h-9 items-center text-small text-muted underline decoration-line underline-offset-4 hover:text-text hover:decoration-accent">
               Read the privacy note
@@ -99,7 +117,7 @@ const schema = [
           </div>
 
           <div class="border-t border-line pt-5">
-            <AvailabilityBadge />
+            <AvailabilityBadge label={site.availability} />
             <p class="mt-3 font-mono text-[0.62rem] tracking-[0.04em] text-subtle">Melbourne, AU</p>
           </div>
         </aside>

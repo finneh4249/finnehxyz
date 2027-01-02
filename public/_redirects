@@ -14,8 +14,8 @@
 # Project pages that map to a new case study.
 /projects/transport-inequality-engine/ /work/transport-inequality-engine/ 301
 /projects/transport-inequality-engine /work/transport-inequality-engine/ 301
-/projects/zetto/ /work/zetto/ 301
-/projects/zetto /work/zetto/ 301
+/projects/zetto/ /work/ 301
+/projects/zetto /work/ 301
 /projects/policrm/ /work/policrm/ 301
 /projects/policrm /work/policrm/ 301
 /projects/aometry/ /work/aometry/ 301
@@ -28,8 +28,8 @@
 /projects/engage /work/engage/ 301
 /projects/horizon/ /work/horizon/ 301
 /projects/horizon /work/horizon/ 301
-/projects/underground-crm/ /work/underground-crm/ 301
-/projects/underground-crm /work/underground-crm/ 301
+/projects/underground-crm/ /work/horizon/ 301
+/projects/underground-crm /work/horizon/ 301
 
 # Retired projects with no dedicated page.
 /projects/finnehspoof/ /work/ 301
@@ -66,6 +66,8 @@
 /blog/westgate-discovery-day /notes/westgate-discovery-day/ 301
 
 # Engineering posts move to /writing/.
+/blog/ai-thinking-is-a-scam/ /writing/ai-thinking-is-a-scam/ 301
+/blog/ai-thinking-is-a-scam /writing/ai-thinking-is-a-scam/ 301
 /blog/i-wrote-3000-lines-of-prompts/ /writing/i-wrote-3000-lines-of-prompts/ 301
 /blog/i-wrote-3000-lines-of-prompts /writing/i-wrote-3000-lines-of-prompts/ 301
 /blog/temperature-settings-prompt-engineering/ /writing/temperature-settings-prompt-engineering/ 301

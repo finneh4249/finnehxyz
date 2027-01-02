@@ -20,22 +20,28 @@ const { data } = post;
 const { Content } = await render(post);
 
 const relatedBySlug: Record<string, { work: string; workLabel: string; service: string; serviceLabel: string }> = {
+  "ai-thinking-is-a-scam": {
+    work: "/work/beyond-inference/",
+    workLabel: "Beyond Inference",
+    service: "/work-with-me/#consulting",
+    serviceLabel: "AI systems and agent harnesses",
+  },
   "i-wrote-3000-lines-of-prompts": {
-    work: "/work/signal/",
-    workLabel: "Signal",
-    service: "/services/#ai-systems",
-    serviceLabel: "AI systems and agentic workflows",
+    work: "/work/axion-autonomous-operations/",
+    workLabel: "Axion Autonomous Operations",
+    service: "/work-with-me/#consulting",
+    serviceLabel: "AI systems and agent harnesses",
   },
   "temperature-settings-prompt-engineering": {
-    work: "/work/zetto/",
-    workLabel: "Zetto",
-    service: "/services/#ai-systems",
-    serviceLabel: "AI systems and agentic workflows",
+    work: "/work/signal/",
+    workLabel: "Signal",
+    service: "/work-with-me/#consulting",
+    serviceLabel: "AI systems and agent harnesses",
   },
   "the-last-wrench-turners": {
     work: "/work/transport-inequality-engine/",
     workLabel: "Transport Inequality Engine",
-    service: "/services/#modernisation",
+    service: "/work-with-me/#consulting",
     serviceLabel: "Modernisation and rescue",
   },
 };

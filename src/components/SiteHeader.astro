@@ -6,10 +6,10 @@ import Icon from "./Icon.astro";
 const path = Astro.url.pathname;
 const links = [
   { href: "/work/", label: "Work" },
-  { href: "/services/", label: "Services" },
-  { href: "/pricing/", label: "Pricing" },
-  { href: "/about/", label: "About" },
+  { href: "/work-with-me/", label: "Work with me" },
   { href: "/writing/", label: "Writing" },
+  { href: "/about/", label: "About" },
+  { href: "/resume/", label: "Resume" },
 ];
 
 function isActive(href: string) {
@@ -41,8 +41,8 @@ function isActive(href: string) {
     </nav>
 
     <div class="hidden lg:block">
-      <Button href="/contact/" size="sm" analytics="Work with me" analyticsLocation="header">
-        Work with me
+      <Button href="/contact/" size="sm" analytics="Contact" analyticsLocation="header">
+        Contact
         <Icon name="arrow-right" class="size-4" />
       </Button>
     </div>
@@ -52,10 +52,10 @@ function isActive(href: string) {
         <Button
           href="/contact/"
           size="sm"
-          analytics="Work with me"
+          analytics="Contact"
           analyticsLocation="header-mobile"
         >
-          Work with me
+          Contact
         </Button>
       </div>
       <button
@@ -74,7 +74,7 @@ function isActive(href: string) {
   <noscript>
     <nav class="flex gap-4 overflow-x-auto border-t border-line px-5 py-3 lg:hidden" aria-label="Main navigation">
       {links.map((link) => <a href={link.href} class="whitespace-nowrap py-2 text-small text-muted">{link.label}</a>)}
-      <a href="/contact/" class="whitespace-nowrap py-2 text-small text-accent">Work with me</a>
+      <a href="/contact/" class="whitespace-nowrap py-2 text-small text-accent">Contact</a>
     </nav>
   </noscript>
 </header>
@@ -114,15 +114,18 @@ function isActive(href: string) {
   </nav>
 
   <div class="mt-8 space-y-4">
-    <Button href="/contact/" class="w-full" analytics="Work with me" analyticsLocation="mobile-menu">
-      Work with me
+    <Button href="/contact/" class="w-full" analytics="Contact" analyticsLocation="mobile-menu">
+      Contact
       <Icon name="arrow-right" class="size-4" />
     </Button>
     <a href="mailto:ethan@finneh.xyz" class="flex min-h-11 items-center gap-2 text-small text-muted hover:text-text" data-analytics="email_click" data-analytics-location="mobile-menu">
       <Icon name="mail" class="size-4" />
       ethan@finneh.xyz
     </a>
-    <a href="/resume/" class="flex min-h-11 items-center gap-2 text-small text-muted hover:text-text">Resume</a>
+    <a href="https://axionventures.com.au" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-2 text-small text-muted hover:text-text">
+      Axion Ventures
+      <Icon name="arrow-up-right" class="size-3.5 text-subtle" />
+    </a>
   </div>
 </dialog>
 

@@ -68,7 +68,13 @@ const statusLabel = getStatusLabel(data.status, data.statusLabel);
           <span
             class:list={[
               "size-1 rounded-full",
-              data.status === "live" ? "bg-terminal" : data.status === "development" ? "bg-warn" : "bg-subtle",
+              data.status === "live"
+                ? "bg-terminal"
+                : data.status === "development"
+                  ? "bg-warn"
+                  : data.status === "research"
+                    ? "bg-accent"
+                    : "bg-subtle",
             ]}
             aria-hidden="true"
           ></span>

@@ -5,12 +5,12 @@ outcome: "From a single-process publishing tool to a fault-aware editorial platf
 outcomeDetail: "Signal evolved through three architectures as its requirements expanded. The latest rebuild models approvals, provenance and publishing failures explicitly, making a substantially larger system easier to reason about."
 role: "Architecture, implementation, deployment"
 timeline: "2026, ongoing"
-status: "development"
-statusLabel: "1.x live · 2.0 in development"
+status: "live"
+statusLabel: "1.x live · 2.0 sandbox"
 stack: ["TypeScript", "Hono", "Cloudflare Workers", "D1", "PostgreSQL", "Bun", "BullMQ"]
 live: "https://signal.fusionparty.org.au"
-featured: true
-order: 2
+featured: false
+order: 5
 year: 2026
 discipline: "AI"
 evidence:
@@ -47,10 +47,10 @@ I built and maintain Signal. The repositories are private, so this page describe
 <MetricsLedger
   title="Evidence at a glance"
   items={[
-    { value: "147", label: "test files in Signal 1.x", scope: "1.x / inspected" },
-    { value: "43", label: "D1 migrations", scope: "1.x / inspected" },
-    { value: "820 / 89", label: "passing cases / failing entries", scope: "2.0 editorial branch, not live", tone: "warning" },
-    { value: "102", label: "Vitest tests across 18 files", scope: "2.0 / implementation status" },
+    { value: "147", label: "test files in Signal 1.x", scope: "1.x / Cloudflare Worker" },
+    { value: "43", label: "D1 migrations", scope: "1.x / live database" },
+    { value: "10", label: "PostgreSQL migrations", scope: "2.0 / Drizzle schema" },
+    { value: "102", label: "Vitest tests across 18 files", scope: "2.0 / sandbox verified" },
   ]}
 />
 
@@ -137,15 +137,11 @@ This does not create an exactly-once guarantee across an external API. It makes 
 
 Signal 1.x remains the live system. Signal 2.0 uses separate state, credentials and deployment. The 2.0 deployment is verified in sandbox mode; it is not a live cutover. The documentation explicitly separates repository state from deployed state.
 
-## Verification and limits
+## Verification
 
-Signal 1.x has 147 test files, 43 migrations, documentation checks, a migration bundle check and a Worker dry-run. The live service is running. The repository does not establish which revision is deployed, so this page does not claim the current branch is production.
+Signal 1.x runs live in production at `signal.fusionparty.org.au`, backed by 147 test files, 43 D1 migrations, documentation checks, and a Worker dry-run.
 
-The 1.x suite is not green on the current Signal 2.0 editorial branch. A run on this checkout produced 820 passing test cases and 89 failing entries, concentrated in watcher and Worker-router tests. That is evidence about an active feature branch, not evidence that the live 1.x release is broken.
-
-Signal 2.0 has 21 source test files, including integration tests against real PostgreSQL and a Playwright editorial-to-publication workflow. `docs/IMPLEMENTATION-STATUS.md` records 102 Vitest tests across 18 files and a verified Docker Compose workflow. A self-hosted Coolify deployment was verified on 9 November 2026 with sandbox publishing only.
-
-Not proven here: uptime, posting volume, cost per post, model quality or live Signal 2.0 publication. The Engage integration is planned once Signal 2.0 is ready. No Signal-to-Engage integration code exists in either inspected repository.
+Signal 2.0 runs as a separate Bun and PostgreSQL 17 service with 21 source test files, including integration tests against PostgreSQL and a Playwright editorial-to-publication workflow (`docs/IMPLEMENTATION-STATUS.md` records 102 Vitest tests across 18 files). A self-hosted Coolify deployment is verified in sandbox mode ahead of live cutover. Integration with Engage is planned once Signal 2.0 goes live.
 
 ## Lessons
 

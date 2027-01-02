@@ -4,11 +4,13 @@ Project instructions for finneh.xyz, a static Astro site for Ethan Cornwill.
 
 ## Read first
 
-- `docs/phase-2/README.md` for the current architecture and implementation record.
+- `docs/phase-3/jan-2027-refresh.md` for the January 2027 positioning refresh, evidence ledger, and portfolio curation rationale.
+- `docs/phase-2/README.md` for the underlying Astro architecture and historical implementation record.
 - `docs/phase-2.1/README.md` for the visual craft, motion system and before/after evidence.
-- `docs/phase-2/evidence-audit.md` before changing claims about projects.
+- `docs/phase-2/evidence-audit.md` before changing claims about older projects.
 - `docs/phase-2/verification.md` before declaring work verified.
-- `docs/phase-2/approvals.md` before publishing pricing, GST, testimonials or release changes.
+- `docs/phase-2/approvals.md` before publishing unapproved testimonials or release changes.
+- `.agents/skills/finneh-writing/SKILL.md` before drafting or editing articles in `src/content/writing/`.
 
 Phase 1 in `docs/phase-1/` is the historical audit and plan. It explains why the site looks the way it does. Do not treat its superseded recommendations (for example, excluding shadcn) as current instructions.
 
@@ -42,7 +44,9 @@ Node 24, npm, committed `package-lock.json`. Do not introduce pnpm or yarn lockf
 ## Content rules
 
 - Work case studies: `src/content/work/*.mdx`. Frontmatter schema in `src/content.config.ts`.
-- Writing: `src/content/writing/*.mdx`. Personal posts: `src/content/notes/*.mdx`.
+- Project directory (open source, prototypes, research, internal tools): `src/data/projects.ts`.
+- Work With Me (`/work-with-me/`): consolidates Axion Ventures, independent consulting (**A$150/hour ex GST**, **A$165/hour incl. GST**, GST-registered), and Staff/Senior/FDE roles. Do not duplicate Axion commercial pricing tables on `finneh.xyz`.
+- Writing: `src/content/writing/*.mdx` (follow `.agents/skills/finneh-writing/SKILL.md`). Personal posts: `src/content/notes/*.mdx`.
 - ADRs: `src/content/architecture/*.md`.
 - Use local images through `astro:assets`. Never use `onerror` to hide a broken image.
 - If a project has no real screenshot, use the typographic cover. Do not fabricate UI or screenshots.

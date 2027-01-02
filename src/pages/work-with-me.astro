@@ -1,0 +1,243 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import { services, site } from "../data/site";
+
+const schema = [
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://finneh.xyz/" },
+      { "@type": "ListItem", position: 2, name: "Work with me", item: "https://finneh.xyz/work-with-me/" },
+    ],
+  },
+  {
+    "@type": "ProfessionalService",
+    "@id": "https://finneh.xyz/#service",
+    name: "Ethan Cornwill — Independent Software Engineering",
+    description:
+      "Senior Software Engineer and Forward Deployed Engineer available for independent consulting, fixed-scope projects, and Staff/FDE roles. Founder of Axion Ventures.",
+    url: "https://finneh.xyz/work-with-me/",
+    priceRange: `${site.rateExGst}/hour ex GST`,
+    areaServed: [
+      { "@type": "City", name: "Melbourne" },
+      { "@type": "Country", name: "Australia" },
+    ],
+    provider: { "@id": "https://finneh.xyz/#person" },
+    serviceType: services.map((service) => service.title),
+  },
+];
+---
+
+<BaseLayout
+  title="Work with me | Ethan Cornwill"
+  description="Engage Axion Ventures, hire Ethan Cornwill for independent consulting (A$150/hr ex GST or fixed scope), or reach out about Staff, Senior, and Forward Deployed Engineer roles."
+  schema={schema}
+>
+  <div class="mx-auto max-w-content px-5 pt-8 md:px-8">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Work with me" }]} />
+  </div>
+
+  <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
+    <div class="max-w-[66ch]">
+      <h1 class="text-h1 text-text">Work with me</h1>
+      <p class="mt-4 text-body-lg text-muted">
+        Three straightforward ways to work together, depending on whether you need my studio, my
+        direct engineering time, or someone joining your team.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-3">
+      <article id="axion" class="flex scroll-mt-24 flex-col rounded-card border border-line bg-surface p-6 md:p-7">
+        <p class="font-mono text-[0.68rem] tracking-[0.04em] text-accent">Studio &amp; products</p>
+        <h2 class="mt-3 text-h2 text-text">Through Axion Ventures</h2>
+        <p class="mt-3 text-body text-muted">
+          I founded and run <strong class="font-medium text-text">Axion Ventures</strong>, a
+          Melbourne software engineering studio and code verification practice. If you are looking
+          for SlopCheck audits, prototype rescue, fixed-fee technical assessments, or ongoing
+          studio delivery, start there.
+        </p>
+        <p class="mt-4 text-small text-subtle">
+          Axion's products, service tiers, and commercial pricing live on the company site rather
+          than being duplicated here.
+        </p>
+        <div class="mt-auto pt-7">
+          <Button
+            href={site.axionUrl}
+            analytics="Visit Axion Ventures"
+            analyticsLocation="work-with-me-axion"
+            class="w-full justify-between"
+          >
+            Visit axionventures.com.au
+            <Icon name="arrow-up-right" class="size-4" />
+          </Button>
+        </div>
+      </article>
+
+      <article id="consulting" class="flex scroll-mt-24 flex-col rounded-card border border-accent/45 bg-surface p-6 md:p-7">
+        <p class="font-mono text-[0.68rem] tracking-[0.04em] text-terminal">Direct consulting</p>
+        <h2 class="mt-3 text-h2 text-text">Independent consulting</h2>
+        <p class="mt-3 text-body text-muted">
+          Hire me directly for custom software, AI systems and agent harnesses, integrations, or
+          rescuing a codebase that needs senior judgement and hands-on delivery.
+        </p>
+        <div class="mt-5 border-t border-line pt-4">
+          <p class="font-mono text-[1.75rem] font-medium leading-none tracking-[-0.03em] text-text">
+            {site.rateExGst}<span class="ml-1.5 text-small font-normal text-muted">/ hour ex GST</span>
+          </p>
+          <p class="mt-1.5 font-mono text-[0.72rem] text-subtle">
+            {site.rateIncGst}/hour incl. GST · Registered for GST
+          </p>
+          <p class="mt-3 text-small text-muted">
+            Fixed-scope engagements are quoted separately in writing before work starts.
+          </p>
+        </div>
+        <div class="mt-auto pt-7">
+          <Button
+            href="/contact/?type=project&source=work-with-me"
+            variant="secondary"
+            analytics="Send a project brief"
+            analyticsLocation="work-with-me-consulting"
+            class="w-full justify-between"
+          >
+            Send a project brief
+            <Icon name="arrow-right" class="size-4" />
+          </Button>
+        </div>
+      </article>
+
+      <article id="roles" class="flex scroll-mt-24 flex-col rounded-card border border-line bg-surface p-6 md:p-7">
+        <p class="font-mono text-[0.68rem] tracking-[0.04em] text-muted">Full-time &amp; embedded</p>
+        <h2 class="mt-3 text-h2 text-text">Engineering roles</h2>
+        <p class="mt-3 text-body text-muted">
+          Open to <strong class="font-medium text-text">Staff Software Engineer</strong>,
+          <strong class="font-medium text-text">Senior Software Engineer</strong>, and
+          <strong class="font-medium text-text">Forward Deployed Engineer</strong> roles in
+          Melbourne or remote.
+        </p>
+        <p class="mt-4 text-small text-muted">
+          Best fit: high-ownership teams working close to customers, real operational constraints,
+          and production software.
+        </p>
+        <div class="mt-auto flex flex-col gap-2.5 pt-7">
+          <Button
+            href={`mailto:${site.email}?subject=Role%20enquiry`}
+            variant="secondary"
+            analytics="Email about a role"
+            analyticsLocation="work-with-me-roles"
+            class="w-full justify-between"
+          >
+            Email about a role
+            <Icon name="mail" class="size-4" />
+          </Button>
+          <a
+            href="/resume/"
+            class="inline-flex min-h-10 items-center justify-center gap-1.5 text-small text-muted transition-colors hover:text-text"
+          >
+            Read my resume
+            <Icon name="arrow-right" class="size-3.5" />
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface">
+    <div class="mx-auto max-w-content px-5 py-14 md:px-8 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-4">
+          <h2 class="text-h2 text-text">Where I help most</h2>
+          <p class="mt-3 max-w-[38ch] text-body text-muted">
+            Direct consulting usually falls into one of four shapes.
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <div class="divide-y divide-line border-t border-line">
+            {
+              services.map((service) => (
+                <article id={service.id} class="scroll-mt-24 py-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="text-h3 text-text">{service.title}</h3>
+                    <span class="font-mono text-[0.68rem] text-subtle">{service.typical}</span>
+                  </div>
+                  <p class="mt-2 max-w-[64ch] text-body text-muted">{service.summary}</p>
+                  <p class="mt-2 max-w-[64ch] text-small text-subtle">{service.youGet}</p>
+                  <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                    {service.proof.slice(0, 3).map((item) => (
+                      <a href={item.href} class="link-arrow text-small">
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 py-14 md:px-8 md:py-20">
+    <div class="grid gap-8 md:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-h3 text-text">How direct engagements run</h2>
+        <ul class="mt-4 space-y-2.5 text-body text-muted">
+          <li class="flex gap-3">
+            <Icon name="check" class="mt-1 size-4 shrink-0 text-terminal" />
+            <span>Written scope, cost, and boundaries agreed before any work starts.</span>
+          </li>
+          <li class="flex gap-3">
+            <Icon name="check" class="mt-1 size-4 shrink-0 text-terminal" />
+            <span>Working software shipped regularly, with direct access to progress.</span>
+          </li>
+          <li class="flex gap-3">
+            <Icon name="check" class="mt-1 size-4 shrink-0 text-terminal" />
+            <span>You own the code, repositories, and cloud accounts on final payment.</span>
+          </li>
+          <li class="flex gap-3">
+            <Icon name="check" class="mt-1 size-4 shrink-0 text-terminal" />
+            <span>Clean handover notes so another engineer can pick it up without me.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-h3 text-text">Practical notes</h2>
+        <dl class="mt-4 space-y-4 text-small text-muted">
+          <div>
+            <dt class="font-medium text-text">Billing and GST</dt>
+            <dd class="mt-1">
+              Hourly consulting is {site.rateExGst}/hour ex GST ({site.rateIncGst}/hour incl. GST),
+              invoiced fortnightly. Fixed-scope work is quoted before anything begins.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-text">Location</dt>
+            <dd class="mt-1">
+              Melbourne-based, working remotely across Australia and internationally. On-site days
+              available in Victoria and interstate when useful.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-medium text-text">Exclusions</dt>
+            <dd class="mt-1">
+              Hosting, third-party subscriptions, and post-handover support retainers are separate
+              unless agreed in writing.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-8">
+      <Button href="/contact/" analytics="Start a conversation" analyticsLocation="work-with-me-bottom">
+        Start a conversation
+        <Icon name="arrow-right" class="size-4" />
+      </Button>
+      <Button href="/work/" variant="secondary">Browse case studies</Button>
+    </div>
+  </section>
+</BaseLayout>

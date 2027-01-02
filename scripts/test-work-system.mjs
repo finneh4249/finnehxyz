@@ -84,7 +84,7 @@ test("getRelatedService: maps discipline to correct service URL and label", () =
   const aiService = getRelatedService("AI");
   assert.ok(aiService);
   assert.equal(aiService.id, "ai-systems");
-  assert.equal(aiService.href, "/services/#ai-systems");
+  assert.equal(aiService.href, "/work-with-me/#consulting");
 
   const systemsService = getRelatedService("Systems");
   assert.ok(systemsService);

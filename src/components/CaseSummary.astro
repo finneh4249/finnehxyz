@@ -6,7 +6,7 @@ interface Props {
   role: string;
   timeline: string;
   stack: string[];
-  status: "live" | "development" | "open-source" | "maintained" | "archived";
+  status: "live" | "open-source" | "research" | "development" | "maintained" | "internal" | "archived";
   statusLabel?: string;
   repo?: string;
   live?: string;
@@ -14,14 +14,29 @@ interface Props {
 }
 
 const { role, timeline, stack, status, statusLabel, repo, live, methodology } = Astro.props;
-const statusClass = status === "live" ? "text-terminal" : status === "development" ? "text-warn" : "text-muted";
+const statusClass =
+  status === "live"
+    ? "text-terminal"
+    : status === "development"
+      ? "text-warn"
+      : status === "research"
+        ? "text-accent"
+        : "text-muted";
+const dotClass =
+  status === "live"
+    ? "bg-terminal"
+    : status === "development"
+      ? "bg-warn"
+      : status === "research"
+        ? "bg-accent"
+        : "bg-subtle";
 ---
 
 <div class="rounded-card border border-line bg-surface p-5">
   <div class="flex items-center justify-between gap-3 border-b border-line pb-4">
     <p class="font-mono text-[0.62rem] tracking-[0.05em] text-subtle">At a glance</p>
     <span class:list={["flex items-center gap-1.5 font-mono text-[0.6rem] tracking-[0.03em]", statusClass]}>
-      <span class:list={["size-1 rounded-full", status === "live" ? "bg-terminal" : status === "development" ? "bg-warn" : "bg-subtle"]} aria-hidden="true"></span>
+      <span class:list={["size-1 rounded-full", dotClass]} aria-hidden="true"></span>
       {getStatusLabel(status, statusLabel)}
     </span>
   </div>

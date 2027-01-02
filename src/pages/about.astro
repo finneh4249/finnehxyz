@@ -25,8 +25,8 @@ const schema = [
 ---
 
 <BaseLayout
-  title="About Ethan Cornwill, independent software engineer"
-  description="13 years building software, mostly independently. Melbourne. Open to projects and senior roles."
+  title="About Ethan Cornwill"
+  description="Senior Software Engineer, Forward Deployed Engineer, and Founder of Axion Ventures in Melbourne."
   type="profile"
   schema={schema}
 >
@@ -37,73 +37,86 @@ const schema = [
   <section class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-16">
       <div>
-        <p class="eyebrow mb-4">About</p>
         <h1 class="text-h1 text-text">Ethan Cornwill</h1>
-        <p class="mt-5 max-w-[58ch] text-body-lg text-text">
-          Independent software engineer in Melbourne. I build systems that have to work when
-          someone else is depending on them.
+        <p class="mt-4 max-w-[58ch] text-body-lg text-text">
+          I build production software, AI verification tooling, and native coding harnesses from
+          Melbourne. I also founded and operate <a href={site.axionUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 transition-colors hover:decoration-accent">Axion Ventures</a>.
         </p>
 
         <div class="mt-8 max-w-[68ch] space-y-5 text-body text-muted">
           <p>
-            I have been building software since 2013. Most of it independent: products, open
-            source, and production systems for political and community organisations. I also spent
-            ten years running high-volume retail operations, which is where the reliability
-            instinct comes from. When a POS terminal fails on a Friday night, you do not get to
-            write a postmortem and move on. You fix it, then you make sure it does not happen
-            again.
+            Over the past decade I have built software across TypeScript, Rust, Python, and Blood:
+            from <a href="/work/slopcheck/" class="text-text underline decoration-line underline-offset-4 hover:decoration-accent">SlopCheck</a>
+            (an automated risk scanner for AI-built repositories) and
+            <a href="/work/beyond-inference/" class="text-text underline decoration-line underline-offset-4 hover:decoration-accent">Beyond Inference</a>
+            (a native, model-agnostic coding harness) to live civic publishing and ballot systems
+            (<a href="/work/signal/" class="text-text underline decoration-line underline-offset-4 hover:decoration-accent">Signal</a>,
+            <a href="/work/engage/" class="text-text underline decoration-line underline-offset-4 hover:decoration-accent">Engage</a>,
+            and <a href="/work/transport-inequality-engine/" class="text-text underline decoration-line underline-offset-4 hover:decoration-accent">Transport Inequality Engine</a>).
+            Before focusing full-time on Axion, I worked as a Senior Software Engineer at MagnetLab
+            building voice and chat intake agents, and as an AI Code Analyst and Evaluator at
+            DataAnnotation.
           </p>
+
           <p>
-            I work across the stack because the problems I take on do not arrive neatly separated.
-            A transport scoring tool needs a Rust data pipeline, a static frontend, a geocoding
-            decision that keeps addresses private, and a methodology a hostile reader can
-            reproduce. A publishing system needs a data model, an editorial process and an AI
-            integration that knows when to stop. The common thread is boundaries: what each part
-            owns, what happens when it fails, and what the next engineer needs to know.
+            I do not pretend agents are human staff, and I do not build everything by hand either.
+            At Axion Ventures, autonomous agents carry scoped execution under versioned Markdown
+            protocols—claim-and-yield ownership, bounded thread depths, and deterministic checks—while
+            I own architecture, trade-offs, commercial commitments, and final release authority.
+            The interesting engineering problem is rarely the prompt; it is designing boundaries,
+            verification gates, and failure handling so fast execution stays trustworthy.
           </p>
+
           <p>
-            I work alone, which sets the shape of what I take on. One person from first
-            conversation to production means fewer handoffs and faster decisions. It also means I
-            say no to work that needs a team. If that is what you need, I will tell you early.
+            The other half of why I work effectively as a Forward Deployed Engineer happened outside
+            conventional tech offices. Ten years running high-volume hospitality and retail
+            operations—including maintaining POS and store technology across roughly 11 McDonald's
+            sites and running shifts at ALDI—gave me firsthand experience of operational friction,
+            commercial constraints, and the gap between what software developers assume a business
+            needs and what frontline staff actually deal with on a Friday night. It makes it much
+            easier to walk into an unfamiliar operation, tell whether technology is even the right
+            fix, and build something people genuinely use.
           </p>
         </div>
 
         <div class="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
           <div>
-            <h2 class="font-mono text-label tracking-[0.05em] text-subtle">How I work</h2>
+            <h2 class="font-mono text-label tracking-[0.04em] text-subtle">How I work</h2>
             <ul class="mt-3 space-y-2 text-small text-muted">
-              <li>Written scope before anything is built.</li>
-              <li>Working software each week.</li>
-              <li>Boundaries and failure states modelled, not discovered later.</li>
-              <li>Handover: repository, deployment access and documentation.</li>
+              <li>Start from the real operational bottleneck, not the fashionable stack.</li>
+              <li>Written scope, boundaries, and costs before building.</li>
+              <li>Deterministic checks around AI-assisted execution.</li>
+              <li>Clean ownership and handover documentation at the end.</li>
             </ul>
           </div>
           <div>
-            <h2 class="font-mono text-label tracking-[0.05em] text-subtle">What I am not</h2>
+            <h2 class="font-mono text-label tracking-[0.04em] text-subtle">What I am focused on now</h2>
             <p class="mt-3 text-small text-muted">
-              An agency, a design studio, a 24/7 support desk, or a junior team with a senior name
-              on the invoice.
+              Operating Axion Ventures, refining Beyond Inference and SlopCheck, and taking on
+              select consulting work or a high-ownership Staff, Senior, or Forward Deployed
+              Engineer role.
             </p>
-            <h2 class="mt-6 font-mono text-label tracking-[0.05em] text-subtle">Currently</h2>
-            <p class="mt-3 text-small text-muted">
-              Building Signal, Engage and Horizon. Available for projects and senior engineering
-              roles.
+            <p class="mt-4 text-small">
+              <a href="/work-with-me/" class="text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover hover:decoration-accent">
+                See ways to work together
+              </a>
             </p>
           </div>
         </div>
 
         <div class="mt-10 border-t border-line pt-6">
-          <h2 class="text-h3 text-text">Open to roles</h2>
+          <h2 class="text-h3 text-text">Open to roles and consulting</h2>
           <p class="mt-2 max-w-[58ch] text-small text-muted">
-            Senior software engineer, forward deployed engineer, or technical lead in a small team
-            that needs someone to own delivery. Melbourne or remote.
+            Staff Software Engineer, Senior Software Engineer, or Forward Deployed Engineer in
+            Melbourne or remote—plus direct consulting at {site.rateExGst}/hr ex GST or fixed scope.
           </p>
-          <div class="mt-4 flex flex-wrap gap-3">
+          <div class="mt-5 flex flex-wrap gap-3">
             <Button href={`mailto:${site.email}?subject=Role%20enquiry`} analytics="Email about a role" analyticsLocation="about">
               <Icon name="mail" class="size-4" />
               Email me about a role
             </Button>
             <Button href="/resume/" variant="secondary">Resume</Button>
+            <Button href="/work/" variant="ghost">See the work</Button>
           </div>
         </div>
       </div>
@@ -123,10 +136,14 @@ const schema = [
           />
         </div>
         <div class="mt-4">
-          <AvailabilityBadge />
+          <AvailabilityBadge label={site.availability} />
         </div>
         <div class="mt-5 space-y-1 border-t border-line pt-4">
           <a href="/resume/" class="flex min-h-9 items-center text-small text-muted hover:text-text">Resume</a>
+          <a href={site.axionUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-9 items-center gap-2 text-small text-muted hover:text-text" data-analytics="outbound_link" data-analytics-location="about">
+            Axion Ventures
+            <Icon name="arrow-up-right" class="size-3.5 text-subtle" />
+          </a>
           <a href={site.github} target="_blank" rel="noopener noreferrer" class="flex min-h-9 items-center gap-2 text-small text-muted hover:text-text" data-analytics="outbound_link" data-analytics-location="about">
             <Icon name="github" class="size-4" />
             GitHub

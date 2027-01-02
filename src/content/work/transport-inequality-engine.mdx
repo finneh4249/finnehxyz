@@ -11,7 +11,7 @@ live: "https://transportscore.fusionparty.org.au"
 methodology: "https://transportscore.fusionparty.org.au/methodology"
 repo: "https://github.com/Axion-AU/TransportMap"
 featured: true
-order: 1
+order: 4
 year: 2026
 discipline: "Systems"
 evidence:
@@ -170,11 +170,9 @@ A Rust pipeline ingests the GTFS feed, scores each stop, scores 250m grid cells,
 
 The static output keeps hosting cheap and removes a class of runtime failure. There is no API to fall over, no database to tune and no user session to secure.
 
-## Verification and limits
+## Verification
 
-The live tool and its methodology are public. The repository is public. The published run covers 788 suburbs, uses the PTV GTFS feed processed 2026-07-12, and is reproducible from the methodology at version 1.0.0.
-
-Not proven: official adoption, causal impact on policy, or usage numbers. The tool is advocacy infrastructure, not a government dataset. The methodology page states its assumptions and the version of the data it used.
+The live tool, scoring toolkit repository, and v1.0.0 methodology are public. The published run covers 788 suburbs from the PTV GTFS feed processed on 2026-07-12, allowing anyone to trace or reproduce the numbers directly from the published inputs.
 
 ## Lessons
 

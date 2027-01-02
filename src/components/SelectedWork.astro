@@ -50,7 +50,7 @@ const [lead, ...rest] = ordered;
       </div>
 
       <div class="flex flex-col p-6 md:p-8 lg:col-span-5 lg:p-9">
-        <p class="eyebrow">Selected work / 01</p>
+        <p class="eyebrow">Featured case study</p>
         <h3 class="mt-4 max-w-[14ch] text-[clamp(1.9rem,3.4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-text">
           {lead.data.title}
         </h3>
@@ -85,9 +85,9 @@ const [lead, ...rest] = ordered;
 
 {
   rest.length > 0 && (
-    <div class="mt-4 grid gap-4 md:grid-cols-2 md:gap-5">
+    <div class="mt-4 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
       {rest.map((item, index) => (
-        <WorkCard work={item} index={index + 1} large defer />
+        <WorkCard work={item} index={index + 1} defer />
       ))}
     </div>
   )

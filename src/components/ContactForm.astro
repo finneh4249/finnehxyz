@@ -3,7 +3,7 @@ import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
-  defaultType?: "project" | "career";
+  defaultType?: "project" | "axion" | "career";
 }
 
 const { defaultType = "project" } = Astro.props;
@@ -67,8 +67,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       name="type"
       class="field"
     >
-      <option value="project" selected={defaultType === "project"}>A project or piece of work</option>
-      <option value="career" selected={defaultType === "career"}>A role or hiring conversation</option>
+      <option value="project" selected={defaultType === "project"}>Independent consulting or freelance project</option>
+      <option value="axion" selected={defaultType === "axion"}>Axion Ventures or team engagement</option>
+      <option value="career" selected={defaultType === "career"}>Staff, Senior, or Forward Deployed Engineer role</option>
     </select>
   </div>
 
@@ -177,7 +178,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     const params = new URLSearchParams(window.location.search);
     const requestedType = params.get("type");
     const typeField = form.elements.namedItem("type") as HTMLSelectElement | null;
-    if (typeField && (requestedType === "project" || requestedType === "career")) {
+    if (typeField && (requestedType === "project" || requestedType === "axion" || requestedType === "career")) {
       typeField.value = requestedType;
     }
     const contextField = form.querySelector<HTMLInputElement>("[data-context]");

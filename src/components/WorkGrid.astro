@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import WorkCard from "./WorkCard.astro";
+import { sortWork } from "../utils/work";
 
 interface Props {
   items: CollectionEntry<"work">[];
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { items, featuredFirst = true } = Astro.props;
-const ordered = [...items].sort((a, b) => a.data.order - b.data.order);
+const ordered = sortWork(items);
 ---
 
 <div class="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">

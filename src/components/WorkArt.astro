@@ -22,7 +22,18 @@ const { data } = work;
   <div class="relative flex h-full flex-col justify-between p-5 md:p-6">
     <div class="flex items-start justify-between gap-4 font-mono text-[0.62rem] tracking-[0.08em]">
       <span class="text-accent">{String(index + 1).padStart(2, "0")}</span>
-      <span class:list={["text-right", data.status === "live" ? "text-terminal" : "text-muted"]}>
+      <span
+        class:list={[
+          "text-right",
+          data.status === "live"
+            ? "text-terminal"
+            : data.status === "research"
+              ? "text-accent"
+              : data.status === "development"
+                ? "text-warn"
+                : "text-muted",
+        ]}
+      >
         {getStatusLabel(data.status, data.statusLabel)}
       </span>
     </div>

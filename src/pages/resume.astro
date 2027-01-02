@@ -8,7 +8,7 @@ import { site } from "../data/site";
 import { sortWork } from "../utils/work";
 
 const rawWork = await getCollection("work");
-const work = sortWork(rawWork).slice(0, 4);
+const work = sortWork(rawWork).slice(0, 6);
 const engineering = history.filter((entry) => entry.category !== "operations");
 const operations = history.filter((entry) => entry.category === "operations");
 
@@ -29,8 +29,8 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Resume: Ethan Cornwill, senior software engineer"
-  description="Resume for Ethan Cornwill: senior software engineer and forward deployed engineer in Melbourne."
+  title="Resume | Ethan Cornwill"
+  description="Resume for Ethan Cornwill — Senior Software Engineer, Forward Deployed Engineer, and Founder of Axion Ventures in Melbourne."
   schema={schema}
 >
   <div class="mx-auto max-w-content px-5 pt-8 print-hidden md:px-8">
@@ -40,16 +40,16 @@ const schema = [
   <div class="mx-auto max-w-content px-5 py-10 md:px-8 md:py-16">
     <header class="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <p class="font-mono text-label tracking-[0.05em] text-accent">Resume</p>
+        <p class="font-mono text-label tracking-[0.04em] text-accent">Resume</p>
         <h1 class="mt-3 text-h1 text-text">Ethan Cornwill</h1>
         <p class="mt-2 text-body-lg text-muted">{site.role}</p>
-        <p class="mt-2 text-small text-muted">Melbourne, Australia · Remote-friendly</p>
+        <p class="mt-2 text-small text-muted">Melbourne, Australia · Remote-friendly · Founder, Axion Ventures</p>
       </div>
       <div class="flex flex-col gap-3 sm:items-end">
         <button
           type="button"
           data-print
-          class="print-hidden inline-flex min-h-9 items-center justify-center gap-2 rounded-control border border-line px-3.5 text-small font-medium text-text transition-colors hover:border-accent hover:bg-surface-2 print-hidden"
+          class="print-hidden inline-flex min-h-9 items-center justify-center gap-2 rounded-control border border-line px-3.5 text-small font-medium text-text transition-colors hover:border-accent hover:bg-surface-2"
         >
           Print this page
           <Icon name="print" class="size-4" />
@@ -57,6 +57,7 @@ const schema = [
         <div class="text-small text-muted sm:text-right">
           <a href={`mailto:${site.email}`} class="block min-h-8 hover:text-text">{site.email}</a>
           <a href="https://finneh.xyz" class="block min-h-8 hover:text-text">finneh.xyz</a>
+          <a href={site.axionUrl} class="block min-h-8 hover:text-text">axionventures.com.au</a>
           <a href={site.github} class="block min-h-8 hover:text-text">github.com/finneh4249</a>
           <a href={site.linkedin} class="block min-h-8 hover:text-text">linkedin.com/in/ethancornwill</a>
         </div>
@@ -64,25 +65,25 @@ const schema = [
     </header>
 
     <section class="mt-8 border-b border-line pb-8">
-      <h2 class="font-mono text-label tracking-[0.05em] text-subtle">Summary</h2>
+      <h2 class="font-mono text-label tracking-[0.04em] text-subtle">Summary</h2>
       <p class="mt-3 max-w-[80ch] text-body text-muted">
-        Independent senior software engineer with 13 years of building software, mostly for
-        products, open source and political or community organisations. End-to-end delivery:
-        architecture, implementation, deployment and operations. Ten years of high-volume retail
-        operations informs the reliability and handover work. Available for projects and senior
-        engineering roles.
+        Senior Software Engineer, Forward Deployed Engineer, and Founder of Axion Ventures with 13
+        years building production software, AI verification tooling, native coding harnesses, and
+        civic platforms. Strong bias towards explicit state models, deterministic checks, and
+        solving real operational problems end to end. Available for Staff, Senior, and FDE roles
+        as well as direct consulting.
       </p>
     </section>
 
     <section class="mt-8 border-b border-line pb-8">
-      <h2 class="font-mono text-label tracking-[0.05em] text-subtle">Engineering and independent work</h2>
+      <h2 class="font-mono text-label tracking-[0.04em] text-subtle">Engineering and studio leadership</h2>
       <div class="mt-4 space-y-6">
         {
           engineering.map((entry) => (
             <div>
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="text-h3 text-text">{entry.company}</h3>
-                <p class="font-mono text-[0.64rem] tracking-[0.04em] text-subtle">{entry.period}</p>
+                <p class="font-mono text-[0.66rem] tracking-[0.03em] text-subtle">{entry.period}</p>
               </div>
               {entry.employer && <p class="text-small text-subtle">{entry.employer}</p>}
               <div class="mt-3 space-y-3">
@@ -101,7 +102,7 @@ const schema = [
 
     <section class="mt-8 grid gap-8 border-b border-line pb-8 md:grid-cols-2">
       <div>
-        <h2 class="font-mono text-label tracking-[0.05em] text-subtle">Selected work</h2>
+        <h2 class="font-mono text-label tracking-[0.04em] text-subtle">Selected work</h2>
         <ul class="mt-4 space-y-2">
           {
             work.map((entry) => (
@@ -115,7 +116,7 @@ const schema = [
         </ul>
       </div>
       <div>
-        <h2 class="font-mono text-label tracking-[0.05em] text-subtle">Education</h2>
+        <h2 class="font-mono text-label tracking-[0.04em] text-subtle">Education</h2>
         <p class="mt-4 text-small font-medium text-text">{education.program}</p>
         <p class="text-small text-muted">{education.institution}, {education.year}</p>
         <p class="text-small text-subtle">{education.detail}</p>
@@ -123,7 +124,7 @@ const schema = [
     </section>
 
     <section class="mt-8 border-b border-line pb-8">
-      <h2 class="font-mono text-label tracking-[0.05em] text-subtle">Skills</h2>
+      <h2 class="font-mono text-label tracking-[0.04em] text-subtle">Skills</h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-3">
         {
           skills.map((group) => (
@@ -137,14 +138,18 @@ const schema = [
     </section>
 
     <section class="mt-8">
-      <h2 class="font-mono text-label tracking-[0.05em] text-subtle">Operations</h2>
-      <div class="mt-4 space-y-6">
+      <h2 class="font-mono text-label tracking-[0.04em] text-subtle">Operations and commercial leadership</h2>
+      <p class="mt-2 max-w-[78ch] text-small text-subtle">
+        Firsthand frontline experience in commercial constraints, peak-trade fault resolution, and
+        store systems that informs how I scope and deploy software for real operators.
+      </p>
+      <div class="mt-5 space-y-6">
         {
           operations.map((entry) => (
             <div>
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="text-h3 text-text">{entry.company}</h3>
-                <p class="font-mono text-[0.64rem] tracking-[0.04em] text-subtle">{entry.period}</p>
+                <p class="font-mono text-[0.66rem] tracking-[0.03em] text-subtle">{entry.period}</p>
               </div>
               {entry.employer && <p class="text-small text-subtle">{entry.employer}</p>}
               <div class="mt-3 space-y-3">
@@ -162,7 +167,7 @@ const schema = [
     </section>
 
     <footer class="mt-10 flex flex-wrap gap-4 border-t border-line pt-6 text-small print-hidden">
-      <a href="/contact/" class="text-accent hover:text-accent-hover">Work with me</a>
+      <a href="/work-with-me/" class="text-accent hover:text-accent-hover">Work with me</a>
       <a href="/work/" class="text-muted hover:text-text">Work</a>
       <a href="/about/" class="text-muted hover:text-text">About</a>
     </footer>

@@ -25,19 +25,19 @@ export const DISCIPLINE_TO_SERVICE_ID: Record<string, string> = {
 export const SERVICE_METADATA: Record<string, { label: string; href: string }> = {
   "custom-software": {
     label: "Custom software and internal tools",
-    href: "/services/#custom-software",
+    href: "/work-with-me/#consulting",
   },
   "ai-systems": {
-    label: "AI systems and agentic workflows",
-    href: "/services/#ai-systems",
+    label: "AI systems and agent harnesses",
+    href: "/work-with-me/#consulting",
   },
   integrations: {
-    label: "Integrations and data plumbing",
-    href: "/services/#integrations",
+    label: "Integrations and data pipelines",
+    href: "/work-with-me/#consulting",
   },
   modernisation: {
     label: "Modernisation and rescue",
-    href: "/services/#modernisation",
+    href: "/work-with-me/#consulting",
   },
 };
 
@@ -45,7 +45,9 @@ export const STATUS_LABELS: Record<string, string> = {
   live: "Live",
   development: "In development",
   "open-source": "Open source",
+  research: "Research",
   maintained: "Maintained",
+  internal: "Internal tooling",
   archived: "Archived",
 };
 

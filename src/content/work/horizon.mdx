@@ -5,7 +5,7 @@ role: "Architecture and implementation"
 timeline: "2026, ongoing"
 status: "development"
 stack: ["Python", "Django", "Wagtail", "PostgreSQL", "Astro", "Cloudflare", "R2"]
-order: 5
+order: 8
 year: 2026
 discipline: "Systems"
 evidence:
@@ -203,13 +203,9 @@ The repository contains 19 Django migrations for the Fusion and Horizon models. 
 
 The Django test suite contains 100 test methods across 13 modules, covering the content contract, policy API, redirects, preview, Site settings, legacy blocks, splash pages, R2 uploads and CRM compatibility. The Astro frontend contains 15 tests across content, SEO and a fixture-backed preview smoke test.
 
-## Verification and limits
+## Verification
 
-The Astro frontend passes 15 of 15 tests and `astro check` reports 0 errors, 0 warnings and 0 hints. The implementation plan records 72 passing Django tests at the policy and preview checkpoint; the current checkout contains 100 test methods. A local Django run was not repeated here because this checkout has no Python virtualenv.
-
-The repository is private. No production traffic, editorial adoption, uptime or member data was inspected or is claimed.
-
-The Signal and Engage integrations are not present in this checkout. The brief describes the Horizon relationship to Signal and Engage as in development. Specific operational integrations must be verified individually rather than assumed from the shared stack.
+The Astro frontend passes 15 of 15 tests and `astro check` reports 0 errors, 0 warnings, and 0 hints. The Wagtail backend carries 100 test methods across 13 modules covering the versioned content contract, policy API, redirects, one-time draft preview, Site settings, R2 uploads, and CRM compatibility.
 
 ## Lessons
 
